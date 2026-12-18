@@ -1,859 +1,526 @@
-<!-- REDIRECIONADOR PRÓPRIO COM CUSTO 0 -->
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://i.imgur.com; media-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src https://*.google.com; object-src 'none'; base-uri 'none'; form-action 'none';">
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#292015">
-  <title>Agro do Jair | Agropecuária em Tramandaí - RS</title>
-  <meta name="description" content="Agro do Jair - Agropecuária em Tramandaí - RS. Nos siga no Instagram e acesse nossos links úteis!" />
-  <meta name="google-site-verification" content="OUknZEb3OgHxA8tD8bmEAPS1BetmZcs9Q0CLvuBCMBM" />
-  <meta property="og:type" content="website" />
-  <meta property="og:locale" content="pt_BR" />
-  <meta property="og:title" content="Nos siga no Instagram!" />
-  <meta property="og:description" content="Clique e acesse nossos links úteis!" />
-  <meta property="og:image" content="https://agrodojair.github.io/links/images/cover-meta.jpg" />
-  <meta property="og:url" content="https://agrodojair.github.io/links" />
-  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
-  <link rel="preload" href="fonts/tommy-regular.otf" as="font" type="font/otf" crossorigin>
-  <link rel="preload" href="fonts/tommy-light.otf" as="font" type="font/otf" crossorigin>
-  <link rel="preload" href="images/bg_img.webp" as="image">
+  <title>Agro do Jair | Links oficiais</title>
+  <meta name="description" content="Agro do Jair - Agropecuária em Tramandaí - RS. Acesse nossos links úteis!">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Agro do Jair">
+  <meta property="og:description" content="Acesse nossos links úteis!">
+  <meta property="og:image" content="">
   <style>
-    @font-face {
-      font-family: "tommy-light";
-      src: url(fonts/tommy-light.otf);
-      font-display: swap;
-    }
+    @font-face{font-family:tommy-light;src:url("fonts/tommy-light.otf");font-display:swap}
+    @font-face{font-family:tommy-regular;src:url("fonts/tommy-regular.otf");font-display:swap}
+    :root{--font1:tommy-light,Arial,sans-serif;--font2:tommy-regular,Arial,sans-serif;--bege:#e0d7cc;--marrom:#634e33;--texto:#292015;--verde:#2e7d32;--verde-escuro:#0d5c2f;--raio:20px;--sombra:3px 3px 0 var(--marrom);--coluna:440px}
+    *{box-sizing:border-box;margin:0;padding:0;font-family:var(--font1);-webkit-tap-highlight-color:transparent}
+    html{background:var(--texto);color-scheme:light}
+    body{min-height:100vh;min-height:100dvh;padding:20px max(20px,env(safe-area-inset-right)) 20px max(20px,env(safe-area-inset-left));background:var(--texto);color:var(--texto)}
+    body:before{content:"";position:fixed;inset:-30px;z-index:-1;background-image:var(--bg-image, url("images/bg_img.webp"));background-position:center top;background-size:cover;background-repeat:no-repeat;filter:blur(var(--bg-blur,6px))}
+    a{text-decoration:none;color:inherit}
+    .page{max-width:var(--coluna);margin:0 auto}
+    .logo-top{display:flex;justify-content:center;align-items:center;margin-top:clamp(20px,5vh,44px)}
+    .logo-wrap{width:min(220px,62vw);height:min(220px,62vw);border-radius:44px;background:var(--bege);border:3px solid var(--bege);box-shadow:0 6px 22px #0007;overflow:hidden}
+    .logo-wrap img,.logo-wrap video{width:100%;height:100%;object-fit:cover;display:block}
+    .store-info{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:14px;color:#fff;text-shadow:0 1px 3px #000b,0 0 14px #0007}
+    .info-flex{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+    .store-info h1{font: bold clamp(2.2rem,10vw,3rem)/1.05 var(--font2)}
+    .verified{width:28px;height:28px;object-fit:contain}
+    .store-info h2{font-size:1.05rem;font-weight:400;margin-top:8px;opacity:.95}
+    .buttons{display:flex;flex-direction:column;gap:14px;margin-top:26px}
+    .link-card{display:grid;grid-template-columns:38px 1fr;align-items:center;column-gap:14px;width:100%;min-height:64px;padding:12px 16px;background:var(--bege);border:2px solid var(--marrom);border-radius:var(--raio);box-shadow:var(--sombra);color:var(--texto);font-size:19px;line-height:1.2;transition:translate .15s,box-shadow .15s;cursor:pointer}
+    .link-card .link-icon{width:38px;height:38px;display:grid;place-items:center;padding:6px;border-radius:12px;background:#634e331f;font-size:23px;overflow:hidden}
+    .link-icon img{width:100%;height:100%;object-fit:contain}.link-icon svg{width:100%;height:100%;max-width:29px;max-height:29px}.emoji-preview svg{width:27px;height:27px;max-width:100%;max-height:100%}
+    .link-card .link-label{font-family:var(--font2);overflow-wrap:anywhere}
+    .link-description{grid-column:2;margin-top:2px;font-size:14px;line-height:1.35;color:var(--texto)}
+    .link-card.primary{background:var(--verde);color:#fff;font-size:21px}
+    .link-card.primary .link-icon{background:#ffffff33}
+    .link-card.primary .link-description{color:#fff}
+    @media(hover:hover){.link-card:hover{translate:-1px -1px;box-shadow:4px 4px 0 var(--marrom)}}
+    .link-card:active{translate:3px 3px;box-shadow:0 0 0 var(--marrom)}
+    .section-card{width:100%;padding:14px;background:var(--bege);border:2px solid var(--marrom);border-radius:var(--raio);box-shadow:var(--sombra)}
+    .section-heading{display:flex;align-items:center;gap:12px;font:19px var(--font2);cursor:pointer}
+    .section-heading .emoji{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:12px;background:#634e331f;font-size:21px}
+    .section-heading:after{content:"";margin-left:auto;width:9px;height:9px;border-right:2.5px solid var(--marrom);border-bottom:2.5px solid var(--marrom);rotate:45deg}
+    .section-card.open .section-heading:after{rotate:225deg}
+    .section-content{display:none;margin-top:14px}
+    .section-card.open .section-content{display:block}
+    .section-content label{display:block;font-size:15px;margin:10px 0 5px}
+    .section-content input,.section-content select{width:100%;min-height:44px;padding:9px 11px;border:1px solid var(--marrom);border-radius:10px;font-size:16px;background:white;color:var(--texto)}
+    .action-btn{width:100%;min-height:44px;margin-top:10px;border:0;border-radius:11px;background:var(--verde);color:#fff;font-size:16px;cursor:pointer;padding:10px}
+    .result{margin-top:12px}
+    .map-frame{height:240px;background:#d9cfc1;border-radius:14px;overflow:hidden}
+    .map-frame iframe{width:100%;height:100%;border:0}
+    .map-info{margin:12px 0 0;padding:14px;background:#ede7de;border:1px solid var(--marrom);border-radius:14px}
+    .map-info h3{font:22px var(--font2)}
+    .map-info p{font-size:14px;line-height:1.4;margin-top:4px;white-space:pre-line}
+    .map-info a{display:block;text-align:center;margin-top:12px;padding:12px;background:var(--verde);color:white;border-radius:10px}
+    footer{text-align:center;margin:28px 0;padding-bottom:env(safe-area-inset-bottom);font-size:14px;color:white;text-shadow:0 1px 3px #000b;opacity:.45}
+    .fade{animation:fade .65s both;animation-delay:calc(var(--i,0)*65ms)}
+    @keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+    #loading{color:white;text-align:center;margin:30px 0}
+    .admin-entry{position:fixed;right:10px;bottom:10px;z-index:10;opacity:.12;color:white;font-size:11px}
+    .admin-entry:hover{opacity:.8}
+    /* Admin */
+    #adminApp{display:none;max-width:1050px;margin:0 auto;color:#f8f5ef}
+    .admin-shell{background:#201a14;border:1px solid #66543d;border-radius:18px;padding:20px;box-shadow:0 12px 45px #0008}
+    .admin-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+    .admin-top h1{font:25px var(--font2);color:#fff}
+    .admin-sub{color:#c9bca9;font-size:13px;margin-top:4px}
+    .admin-grid{display:grid;grid-template-columns:220px 1fr;gap:18px}
+    .admin-nav{display:flex;flex-direction:column;gap:8px}
+    .admin-nav button,.admin-btn{border:1px solid #6c5941;background:#34291e;color:#f8f5ef;border-radius:10px;padding:11px;text-align:left;cursor:pointer;font-size:14px}
+    .admin-nav button.active{background:#715637}
+    .admin-panel{background:#2b231b;border:1px solid #584630;border-radius:13px;padding:16px;min-width:0}
+    .admin-panel h2{font:20px var(--font2);margin-bottom:14px}
+    .admin-panel h3{font-size:15px;margin:18px 0 8px;color:#e8d6bd}
+    .admin-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+    .field{min-width:0}.field.full{grid-column:1/-1}
+    .field label{display:block;font-size:12px;color:#d5c7b4;margin-bottom:5px}
+    .field input,.field textarea,.field select{width:100%;padding:10px;border:1px solid #786348;border-radius:8px;background:#f8f5ef;color:#241d16;font:14px Arial,sans-serif;min-width:0}
+    .field textarea{min-height:75px;resize:vertical}
+    .admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+    .admin-btn.primary{background:#2e7d32;border-color:#2e7d32}.admin-btn.danger{background:#7d3028;border-color:#7d3028}.admin-btn:disabled{opacity:.5;cursor:not-allowed}
+    .item-editor{border:1px solid #66543d;border-radius:11px;padding:12px;margin:10px 0;background:#241d16}
+    .item-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+    .item-head strong{font-size:14px}
+    .item-controls{display:flex;gap:5px;flex-wrap:wrap}
+    .item-controls button{border:1px solid #786348;background:#493a2a;color:#fff;border-radius:7px;padding:6px 9px;cursor:pointer}
+    .status{font-size:13px;color:#d8c6ad;margin-top:10px;min-height:18px}
+    .login-card{max-width:430px;margin:12vh auto;background:#201a14;border:1px solid #66543d;border-radius:16px;padding:25px;color:#fff;text-align:center}
+    .login-card h1{font:25px var(--font2);margin-bottom:8px}.login-card p{color:#c9bca9;margin-bottom:18px;font-size:14px}
+    .login-card button{background:#fff;color:#222;border:0;border-radius:9px;padding:12px 18px;font-size:15px;cursor:pointer}
+    .hidden{display:none!important}
+    @media(max-width:720px){.admin-grid{grid-template-columns:1fr}.admin-nav{display:grid;grid-template-columns:repeat(2,1fr)}.admin-form{grid-template-columns:1fr}.field.full{grid-column:auto}.admin-shell{padding:12px}}
+
+    /* Painel renovado: visual leve, organizado e responsivo */
+    #adminApp{max-width:1180px;margin:0 auto;padding:clamp(8px,2vw,24px);color:#f8f5ef;font-family:Inter,Arial,sans-serif}
+    #adminApp *{font-family:Inter,Arial,sans-serif}
+    .admin-shell{background:linear-gradient(145deg,#211a13f5,#17130ff7);border:1px solid #ffffff18;border-radius:26px;padding:clamp(16px,2.5vw,30px);box-shadow:0 24px 80px #0009;backdrop-filter:blur(18px);animation:adminEnter .45s cubic-bezier(.2,.8,.2,1) both}
+    @keyframes adminEnter{from{opacity:0;transform:translateY(16px) scale(.99)}to{opacity:1;transform:none}}
+    .admin-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid #ffffff13}
+    .admin-top h1{font:700 clamp(23px,3vw,30px)/1.15 var(--font2);letter-spacing:-.5px;color:#fff}
+    .admin-sub{color:#bdb09f;font-size:13px;line-height:1.55;margin-top:6px}
+    .admin-top .admin-sub:before{content:'●';color:#7fc68a;margin-right:7px;font-size:10px}
+    .admin-grid{display:grid;grid-template-columns:230px minmax(0,1fr);gap:20px;align-items:start}
+    .admin-nav{display:flex;flex-direction:column;gap:7px;position:sticky;top:18px;padding:9px;background:#ffffff08;border:1px solid #ffffff10;border-radius:18px}
+    .admin-nav button,.admin-btn{border:1px solid transparent;background:transparent;color:#d8cbbb;border-radius:12px;padding:12px 14px;text-align:left;cursor:pointer;font-size:13px;font-weight:600;transition:background .2s,border .2s,color .2s,transform .2s,box-shadow .2s}
+    .admin-nav button{display:flex;align-items:center;gap:10px;min-height:46px}
+    .admin-nav button:before{font-size:17px;opacity:.9}
+    .admin-nav button[data-tab="general"]:before{content:'✦'} .admin-nav button[data-tab="buttons"]:before{content:'▤'} .admin-nav button[data-tab="map"]:before{content:'⌖'} .admin-nav button[data-tab="calculator"]:before{content:'✳'} .admin-nav button[data-tab="footer"]:before{content:'⚙'}
+    .admin-nav button:hover{background:#ffffff0c;color:#fff;transform:translateX(2px)}
+    .admin-nav button.active{background:linear-gradient(100deg,#80613c55,#b18b5730);border-color:#c4a06b55;color:#fff;box-shadow:inset 3px 0 #d6b27c}
+    .admin-panel{background:#ffffff08;border:1px solid #ffffff13;border-radius:20px;padding:clamp(16px,2.2vw,26px);min-width:0;min-height:490px}
+    .admin-panel h2{font:700 22px var(--font2);margin-bottom:7px;color:#fff;letter-spacing:-.3px}
+    .admin-panel h3{font-size:14px;margin:20px 0 9px;color:#e8d6bd}
+    .admin-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+    .field{min-width:0}.field.full{grid-column:1/-1}
+    .field label{display:block;font-size:11px;color:#cdbda8;margin-bottom:7px;font-weight:700;letter-spacing:.35px;text-transform:uppercase}
+    .field input,.field textarea,.field select{width:100%;padding:12px 13px;border:1px solid #ffffff20;border-radius:11px;background:#17130f;color:#fff;font:14px Arial,sans-serif;min-width:0;outline:none;transition:border .2s,box-shadow .2s,background .2s}
+    .field input:focus,.field textarea:focus,.field select:focus{border-color:#c6a16c;box-shadow:0 0 0 3px #c6a16c24;background:#211a13}
+    .field input[type=color]{height:44px;padding:5px;cursor:pointer}.field textarea{min-height:86px;resize:vertical}
+    .admin-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+    .admin-btn{background:#ffffff0c;border-color:#ffffff20;padding:11px 15px;text-align:center}
+    .admin-btn:hover{background:#ffffff18;border-color:#ffffff35;transform:translateY(-1px)}
+    .admin-btn.primary{background:linear-gradient(135deg,#39834b,#246536);border-color:#4d9b60;color:#fff;box-shadow:0 5px 16px #1b6b3433}.admin-btn.primary:hover{box-shadow:0 8px 22px #1b6b3455}
+    .admin-btn.danger{background:#8b352c22;border-color:#b9584c66;color:#ffb6ac}.admin-btn:disabled{opacity:.5;cursor:not-allowed}
+    .item-editor{position:relative;border:1px solid #ffffff18;border-radius:17px;padding:17px;margin:13px 0;background:linear-gradient(145deg,#ffffff0c,#ffffff05);transition:border .2s,box-shadow .2s,transform .2s;overflow:visible}
+    .item-editor:hover{border-color:#c4a06b66;box-shadow:0 10px 28px #0002}
+    .item-editor.dragging{opacity:.42;transform:scale(.985);border:1px dashed #e5bd82}
+    .item-editor.drop-target{border-color:#d5b17d;box-shadow:0 0 0 3px #d5b17d22;transform:translateY(-3px)}
+    .item-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+    .item-head strong{font-size:14px;color:#fff;display:flex;align-items:center;gap:9px}
+    .item-head strong:before{content:'⋮⋮';font-size:16px;letter-spacing:-3px;color:#c9a675;cursor:grab;margin-right:4px}
+    .item-controls{display:flex;gap:5px;flex-wrap:wrap}
+    .item-controls button{border:1px solid #ffffff1b;background:#ffffff0b;color:#eee1d0;border-radius:9px;padding:7px 10px;cursor:pointer;font-size:12px;transition:.18s}
+    .item-controls button:hover{background:#ffffff1b;transform:translateY(-1px)}
+    .item-controls button[data-action=delete]:hover{background:#9e392e55;border-color:#c75b4f}
+    .item-icon-row{display:flex;gap:8px;align-items:center}.item-icon-row input{flex:1;min-width:0}
+    .emoji-preview{width:45px;height:43px;flex:none;display:grid;place-items:center;border:1px solid #ffffff20;border-radius:11px;background:#ffffff0d;font-size:24px}
+    .emoji-open{white-space:nowrap!important}
+    .emoji-picker{margin-top:10px;padding:12px;border:1px solid #ffffff20;border-radius:14px;background:#17130f;box-shadow:0 14px 35px #0007;animation:adminEnter .18s ease both}
+    .emoji-picker[hidden]{display:none}.emoji-picker input{width:100%;padding:10px;border-radius:9px;border:1px solid #ffffff20;background:#ffffff0c;color:#fff;margin-bottom:9px}
+    .emoji-cats{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px}.emoji-cats button{border:1px solid #ffffff18;background:#ffffff0a;color:#fff;border-radius:8px;padding:6px 9px;cursor:pointer}
+    .emoji-cats button.active{background:#85633e;border-color:#c5a06d}
+    .emoji-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;max-height:180px;overflow:auto}
+    .emoji-grid button{border:0;background:transparent;border-radius:8px;font-size:23px;aspect-ratio:1;cursor:pointer;transition:background .15s,transform .15s}.emoji-grid button:hover{background:#ffffff18;transform:scale(1.16)}
+    .status{font-size:13px;color:#c9b99f;margin-top:13px;min-height:18px}
+    .login-card{max-width:460px;margin:12vh auto;background:linear-gradient(145deg,#261e16,#17130f);border:1px solid #ffffff20;border-radius:24px;padding:32px;color:#fff;text-align:center;box-shadow:0 25px 80px #0009;animation:adminEnter .45s ease both}
+    .login-card h1{font:700 26px var(--font2);margin-bottom:9px}.login-card p{color:#c9bca9;margin-bottom:18px;font-size:14px;line-height:1.5}
+    .login-card button{background:linear-gradient(135deg,#fff,#e9e3d9);color:#222;border:0;border-radius:12px;padding:13px 20px;font-size:15px;font-weight:700;cursor:pointer;transition:transform .2s,box-shadow .2s}.login-card button:hover{transform:translateY(-2px);box-shadow:0 8px 22px #0005}
+    @media(max-width:760px){#adminApp{padding:8px}.admin-grid{grid-template-columns:1fr}.admin-nav{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.admin-nav button{font-size:12px;padding:10px;min-height:42px}.admin-nav button:before{font-size:15px}.admin-panel{min-height:0}.admin-shell{padding:14px}.item-editor{padding:12px}.item-head{align-items:flex-start;flex-direction:column}.emoji-grid{grid-template-columns:repeat(7,minmax(0,1fr))}}
+    @media(max-width:440px){.admin-form{grid-template-columns:1fr}.field.full{grid-column:auto}.admin-top{align-items:flex-start}.admin-top .admin-actions{width:100%;margin-top:0}.admin-top .admin-btn{flex:1}.emoji-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+    @media(prefers-reduced-motion:reduce){#adminApp *,#adminApp *:before{animation:none!important;transition:none!important}}
 
-    @font-face {
-      font-family: "tommy-regular";
-      src: url(fonts/tommy-regular.otf);
-      font-display: swap;
-    }
-
-    :root{
-      --font1: "tommy-light", sans-serif;
-      --font2: "tommy-regular", sans-serif;
-
-      --bege: rgb(224, 215, 204);
-      --marrom: #634e33;
-      --texto: #292015;
-      --verde: #2E7D32;
-      --verde-escuro: #0d5c2f;
-
-      --raio: 20px;
-      --sombra: 3px 3px 0 var(--marrom);
-      --coluna: 440px;
-      color-scheme: light;
-    }
-
-    *{
-      box-sizing: border-box;
-      padding: 0;
-      margin: 0;
-      font-family: var(--font1);
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html{
-      background: var(--texto);
-      -webkit-text-size-adjust: 100%;
-      text-size-adjust: 100%;
-    }
-
-    body{
-      padding: 20px;
-      padding-left: max(20px, env(safe-area-inset-left));
-      padding-right: max(20px, env(safe-area-inset-right));
-      min-height: 100vh;
-      min-height: 100dvh;
-      background-image: url("images/bg_img.webp");
-      background-color: var(--texto);
-    }
-    /* Fundo com blur: a imagem fica numa camada própria atrás do conteúdo.
-       Para mudar a intensidade, altere o valor de blur(...) */
-    body::before{
-      content: "";
-      position: fixed;
-      inset: -30px;                 /* sobra para as bordas não clarearem com o blur */
-      z-index: -1;
-      background-image: url("images/bg_img.webp");
-      background-repeat: no-repeat;
-      background-position: top center;
-      background-size: cover;
-      filter: blur(6px);
-    }
-
-    p, a, h1, h2, h5, h3, span{
-      -webkit-user-select: none;
-      user-select: none;
-    }
-
-    a{ text-decoration: none; color: inherit; }
-
-    .conteudo-total{
-      position: relative;
-      max-width: var(--coluna);
-      margin: 0 auto;
-    }
-
-    /* ---------- Entrada (uma única sequência ao carregar) ---------- */
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    .fade-item{
-      opacity: 0;
-      animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      animation-delay: calc(var(--i, 0) * 80ms);
-    }
-
-    @media (prefers-reduced-motion: reduce){
-      .fade-item{ animation: none; opacity: 1; }
-      .calc-content, .calc-header::after{ transition: none !important; }
-    }
-
-    /* ---------- Topo ---------- */
-    .logo-top{
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin-top: clamp(20px, 5vh, 44px);
-    }
-
-    /* externo = sombra/moldura; interno = recorte (evita o bug de cantos do <video> no iOS) */
-    .logo-wrap{
-      width: min(220px, 62vw);
-      height: min(220px, 62vw);
-      border-radius: 44px;
-      background: var(--bege);
-      border: 3px solid var(--bege);
-      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
-    }
-
-    .logo-clip{
-      width: 100%;
-      height: 100%;
-      border-radius: 41px;
-      overflow: hidden;
-      -webkit-mask-image: -webkit-radial-gradient(white, black);
-      transform: translateZ(0);
-    }
-
-    .logo-clip video{
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      pointer-events: none;
-    }
-
-    .store-info{
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      margin-top: 14px;
-      color: #fff;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, .7), 0 0 14px rgba(0, 0, 0, .45);
-    }
-
-    .info-flex{
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .store-info h1{
-      font-size: clamp(2.2rem, 10vw, 3rem);
-      font-family: var(--font2);
-      font-weight: bold;
-      line-height: 1.05;
-    }
-
-    .info-flex img{
-      width: 28px;
-      height: 28px;
-      flex: none;
-    }
-
-    .store-info h2{
-      font-size: 1.05rem;
-      font-weight: 400;
-      margin-top: 8px;
-      opacity: .95;
-    }
-
-    /* ---------- Lista de links ---------- */
-    .buttons{
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin-top: 26px;
-    }
-
-    .buttons > a{
-      display: block;
-      border-radius: var(--raio);
-    }
-
-    .whatsapp-container{ width: 100%; }
-
-    .custom-button,
-    .custom-button-map,
-    .whatsapp-button{
-      position: relative;
-      width: 100%;
-      padding: 12px 16px;
-      background-color: var(--bege);
-      border: 2px solid var(--marrom);
-      border-radius: var(--raio);
-      box-shadow: var(--sombra);
-      color: var(--texto);
-      font-size: 19px;
-      line-height: 1.2;
-      transition: translate .15s ease, box-shadow .15s ease;
-    }
-
-    /* Botão de link: ícone em "azulejo" à esquerda + texto */
-    .buttons > a > .custom-button,
-    .whatsapp-button{
-      display: grid;
-      grid-template-columns: 38px 1fr;
-      align-items: center;
-      column-gap: 14px;
-      min-height: 64px;
-      cursor: pointer;
-    }
-
-    .buttons > a > .custom-button > span,
-    .whatsapp-button > span{
-      font-family: var(--font2);
-      overflow-wrap: anywhere;
-    }
-
-    .buttons > a > .custom-button > svg,
-    .buttons > a > .custom-button > img,
-    .whatsapp-button > svg{
-      width: 38px;
-      height: 38px;
-      padding: 7px;
-      border-radius: 12px;
-      background: rgba(99, 78, 51, .12);
-      fill: var(--texto);
-      object-fit: contain;
-    }
-
-    /* Ação principal */
-    .whatsapp-button{
-      background-color: var(--verde);
-      color: #fff;
-      font-size: 21px;
-    }
-
-    .whatsapp-button > svg{ background: rgba(255, 255, 255, .2); }
-    .whatsapp-button > svg path{ fill: #fff; }
-
-    #dif_racoes svg{ grid-row: 1 / span 2; }
-
-    #dif_racoes p{
-      grid-column: 2;
-      margin-top: 2px;
-      font-size: 14px;
-      line-height: 1.35;
-      color: var(--texto);
-    }
-
-    /* Interação: o cartão "afunda" no próprio sombreado */
-    @media (hover: hover){
-      .buttons > a:hover .custom-button,
-      .buttons > a:hover .whatsapp-button{
-        translate: -1px -1px;
-        box-shadow: 4px 4px 0 var(--marrom);
-      }
-    }
-
-    .buttons > a:active .custom-button,
-    .buttons > a:active .whatsapp-button{
-      translate: 3px 3px;
-      box-shadow: 0 0 0 var(--marrom);
-    }
-
-    .buttons > a:focus-visible{ outline: none; }
-    .buttons > a:focus-visible .custom-button,
-    .buttons > a:focus-visible .whatsapp-button{
-      outline: 3px solid #fff;
-      outline-offset: 3px;
-    }
-
-    /* ---------- Calculadora ---------- */
-    .calc-expand{
-      display: block;
-      overflow: hidden;
-      cursor: pointer;
-    }
-
-    .calc-header{
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      min-height: 40px;
-      font-family: var(--font2);
-      font-size: 19px;
-      line-height: 1.2;
-    }
-
-    .calc-header > span:not(.emoji){
-      font-family: var(--font2);
-    }
-
-    .calc-header .emoji{
-      display: grid;
-      place-items: center;
-      flex: none;
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: rgba(99, 78, 51, .12);
-      font-size: 20px;
-    }
-
-    .calc-header::after{
-      content: "";
-      flex: none;
-      margin-left: auto;
-      width: 9px;
-      height: 9px;
-      border-right: 2.5px solid var(--marrom);
-      border-bottom: 2.5px solid var(--marrom);
-      rotate: 45deg;
-      margin-top: -4px;
-      transition: rotate .3s ease, margin .3s ease;
-    }
-
-    .calc-expand.active .calc-header::after{
-      rotate: -135deg;
-      margin-top: 4px;
-    }
-
-    .calc-content{
-      max-height: 0;
-      overflow: hidden;
-      visibility: hidden;            /* fechado: não recebe foco do teclado */
-      cursor: auto;
-      font-weight: bolder;
-      transition: max-height .4s ease, visibility 0s linear .4s;
-    }
-
-    .calc-expand.active .calc-content{
-      max-height: 2000px;
-      margin-top: 15px;
-      visibility: visible;
-      transition: max-height .4s ease, visibility 0s;
-    }
-
-    .calc-content label{ font-size: 16px; }
-
-    .calc-content input[type="number"]{
-      display: block;
-      width: 100%;
-      min-height: 46px;
-      margin: 6px 0 14px;
-      padding: 8px 12px;
-      font-size: 16px;               /* 16px evita o zoom automático no iPhone */
-      color: var(--texto);
-      background: #fff;
-      border: 1px solid var(--marrom);
-      border-radius: 12px;
-    }
-
-    .calc-content input[type="number"]:focus{
-      outline: 2px solid var(--verde);
-      outline-offset: 1px;
-    }
-
-    .calc-content button{
-      width: 100%;
-      min-height: 46px;
-      margin: 6px 0 6px;
-      font-size: 17px;
-      color: #fff;
-      background: var(--verde);
-      border: none;
-      border-radius: 12px;
-      cursor: pointer;
-      transition: background-color .2s ease;
-    }
-
-    .calc-content button:active{ background: var(--verde-escuro); }
-
-    @media (hover: hover){
-      .calc-content button:hover{ background: var(--verde-escuro); }
-    }
-
-    .radio-group{
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin: 8px 0 18px;
-    }
-
-    .radio-option{
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-height: 46px;
-      padding: 8px 12px;
-      cursor: pointer;
-      border: 1px solid rgba(99, 78, 51, .45);
-      border-radius: 12px;
-      background: rgba(255, 255, 255, .45);
-      transition: background-color .2s ease, border-color .2s ease;
-    }
-
-    .radio-option:has(input:checked){
-      background: #fff;
-      border-color: var(--verde);
-    }
-
-    .radio-option span{
-      font-family: var(--font1);
-      font-size: 17px;
-    }
-
-    input[type="radio"]{
-      appearance: none;
-      -webkit-appearance: none;
-      flex: none;
-      width: 22px;
-      height: 22px;
-      border: 2px solid var(--texto);
-      border-radius: 50%;
-      position: relative;
-      cursor: pointer;
-      transition: .2s ease;
-    }
-
-    input[type="radio"]::before{
-      content: "";
-      position: absolute;
-      inset: 3px;
-      border-radius: 50%;
-      background: var(--verde);
-      transform: scale(0);
-      transition: .2s ease;
-    }
-
-    input[type="radio"]:checked::before{ transform: scale(1); }
-
-    input[type="radio"]:focus-visible{
-      outline: 2px solid var(--verde);
-      outline-offset: 2px;
-    }
-
-    /* Resultado da calculadora (gerado pelo app.js) */
-    .cards-container {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 15px;
-    }
-
-    .card-destaque {
-      position: relative;
-    }
-
-    .card-destaque .selo {
-      position: absolute;
-      top: -10px;
-      left: -10px;
-      z-index: 5;
-    }
-
-    .card-destaque .selo img {
-      width: 180px;
-      height: auto;
-    }
-
-    .produto-card {
-      background: white;
-      border-radius: 18px;
-      box-shadow: 0 6px 14px rgba(0,0,0,0.08);
-      text-align: center;
-      transition: transform 0.2s ease;
-      overflow: visible;
-      position: relative;
-    }
-
-    .produto-card:hover {
-      transform: translateY(-4px);
-    }
-
-    .produto-card img {
-      all: unset;
-      display: block;
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-    }
-
-    .produto-img {
-      background: #f7f7f7;
-      padding: 16px;
-      border-radius: 18px;
-      aspect-ratio: 1 / 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .produto-img img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-    }
-
-    .produto-info {
-      background: #0d5c2f;
-      color: white;
-      padding: 14px;
-      border-radius: 18px;
-    }
-
-    .produto-info h4 {
-      margin: 0;
-      font-size: 18px;
-    }
-
-    .produto-info p {
-      margin: 5px 0;
-      font-size: 14px;
-    }
-
-    .produto-info strong {
-      background: #2E7D32;
-      color: white;
-      margin-top: 50px;
-      padding: 6px;
-      border-radius: 5px;
-      font-size: 12px;
-    }
-
-    .no-result p {
-      background: #2E7D32;
-      color: white;
-      margin-top: 15px;
-      padding: 6px;
-      border-radius: 10px;
-      font-size: 15px;
-    }
-
-    @media (max-width: 900px) {
-      .produto-info strong{
-        font-size: 10px;
-      }
-    }
-
-    /* ---------- Mapa ---------- */
-    .custom-button-map{
-      padding: 0;
-      overflow: hidden;
-      font-size: 20px;
-    }
-
-    .map-frame{
-      position: relative;
-      height: 240px;
-      background: #d9cfc1;           /* aparece enquanto o mapa carrega */
-    }
-
-    .map-frame iframe{
-      display: block;
-      width: 100%;
-      height: 100%;
-      margin: 0;
-      border: 0;
-      border-radius: 0;
-      filter: sepia(.22) saturate(.85) contrast(1.02);   /* aquece o mapa para combinar com a paleta */
-    }
-
-    /* painel que "flutua" sobre a base do mapa */
-    .map-info{
-      position: relative;
-      margin: -30px 12px 12px;
-      padding: 14px;
-      text-align: left;
-      background: rgb(237, 231, 222);
-      border: 2px solid var(--marrom);
-      border-radius: 16px;
-      box-shadow: 2px 2px 0 var(--marrom);
-    }
-
-    .map-endereco{
-      display: grid;
-      grid-template-columns: 38px 1fr;
-      column-gap: 12px;
-      align-items: start;
-    }
-
-    .map-endereco svg{
-      width: 38px;
-      height: 38px;
-      padding: 8px;
-      border-radius: 12px;
-      background: rgba(46, 125, 50, .14);
-      fill: var(--verde-escuro);
-    }
-
-    .map-info h3{
-      font-family: var(--font2);
-      font-weight: 400;
-      font-size: 22px;
-      line-height: 1.15;
-    }
-
-    .map-info p{
-      margin-top: 4px;
-      font-size: 14px;
-      line-height: 1.4;
-      -webkit-user-select: text;
-      user-select: text;             /* permite copiar o endereço */
-    }
-
-    .map-info a{
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 46px;
-      margin-top: 14px;
-      padding: 10px 16px;
-      background: var(--verde);
-      color: #fff;
-      border-radius: 12px;
-      font-family: var(--font2);
-      font-size: 16px;
-      transition: background-color .2s ease;
-    }
-
-    .map-info a:active{ background: var(--verde-escuro); }
-    .map-info a:focus-visible{ outline: 3px solid var(--texto); outline-offset: 2px; }
-
-    @media (hover: hover){
-      .map-info a:hover{ background: var(--verde-escuro); }
-    }
-
-    /* ---------- Rodapé ---------- */
-    footer{
-      text-align: center;
-      margin: 28px 0;
-      padding-bottom: env(safe-area-inset-bottom);
-      font-size: 14px;
-      color: #fff;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, .7);
-      opacity: .2;
-    }
-
-    footer a{ text-decoration: underline; text-underline-offset: 3px; }
-
-    /* ---------- Legado: formulário do WhatsApp (mantido caso o app.js use) ---------- */
-    .whatsapp-form {
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      max-height: 0;
-      opacity: 0;
-      transition: all 0.4s ease;
-      display: flex;
-      gap: 3px;
-      margin-top: 10px;
-    }
-
-    .whatsapp-form.active {
-      max-height: 650px;
-      opacity: 1;
-    }
-
-    .whatsapp-form input {
-      padding: 8px 12px;
-      border-radius: 8px;
-      border: 1px solid #ccc;
-      flex: 1;
-    }
-
-    .whatsapp-form input:focus {
-      outline: none;
-    }
-
-    .whatsapp-form button {
-      background-color: #25d366;
-      border: 1px solid #0f5328;
-      color: #ffffff;
-      height: 40px;
-      font-size: 20px;
-      font-weight: bolder;
-      padding: 4px 8px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: background-color 0.3s ease;
-    }
-
-    .whatsapp-form button:hover {
-      background-color: #1ebc57;
-    }
   </style>
 </head>
 <body>
-
-  <div class="conteudo-total">
-
-    <header>
-      <div class="logo-top">
-        <div class="logo-wrap">
-          <div class="logo-clip">
-            <video autoplay muted loop playsinline disablepictureinpicture aria-label="Logo Agro do Jair">
-              <source src="images/final-final-webm.webm" type="video/webm">
-            </video>
-          </div>
+  <main id="publicApp" class="page">
+    <div id="loading">Carregando Agro do Jair...</div>
+    <div id="publicContent" class="hidden">
+      <header>
+        <div class="logo-top" id="logoArea"></div>
+        <div class="store-info fade">
+          <div class="info-flex"><h1 id="siteName"></h1><img id="verifiedBadge" class="verified" alt="Verificado"></div>
+          <h2 id="siteSubtitle"></h2>
         </div>
+      </header>
+      <main class="buttons" id="siteButtons"></main>
+      <footer id="siteFooter"></footer>
+    </div>
+    <a class="admin-entry" href="#admin" aria-label="Painel administrativo">Admin</a>
+  </main>
+
+  <section id="adminApp">
+    <div id="loginView" class="login-card">
+      <h1>Administração · Agro do Jair</h1>
+      <p>Entre com a conta Google autorizada para editar o link na bio.</p>
+      <button id="googleLogin">Continuar com Google</button>
+      <div class="status" id="loginStatus"></div>
+      <p style="margin-top:16px"><a href="#" style="color:#d8c6ad">← Voltar ao site</a></p>
+    </div>
+    <div id="dashboard" class="admin-shell hidden">
+      <div class="admin-top">
+        <div><h1>Seu link na bio ✨</h1><div class="admin-sub" id="adminIdentity"></div></div>
+        <div class="admin-actions"><button class="admin-btn" id="viewSite">Visualizar site</button><button class="admin-btn" id="logout">Sair</button></div>
       </div>
-
-      <div class="store-info fade-item">
-        <div class="info-flex">
-          <h1>Agro do Jair</h1>
-          <img draggable="false" width="28" height="28" alt="Perfil verificado" src="https://i.imgur.com/2nqVkRF.png" title="Página oficial Agro do Jair">
-        </div>
-        <h2>Agropecuária em Tramandaí - RS</h2>
-      </div>
-    </header>
-
-    <main class="buttons">
-
-      <a href="https://api.whatsapp.com/send/?phone=5551985451245&text=Ol%C3%A1!%20Meu%20nome%20%C3%A9%20" target="_blank" draggable="false" rel="noopener noreferrer">
-        <div class="whatsapp-container fade-item" id="whatsappContainer" style="--i: 0;">
-          <div class="whatsapp-button" id="whatsappButton">
-            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 510 512.459"><path fill="#111B21" d="M435.689 74.468C387.754 26.471 324 .025 256.071 0 116.098 0 2.18 113.906 2.131 253.916c-.024 44.758 11.677 88.445 33.898 126.946L0 512.459l134.617-35.311c37.087 20.238 78.85 30.891 121.345 30.903h.109c139.949 0 253.88-113.917 253.928-253.928.024-67.855-26.361-131.645-74.31-179.643v-.012zm-179.618 390.7h-.085c-37.868-.011-75.016-10.192-107.428-29.417l-7.707-4.577-79.886 20.953 21.32-77.889-5.017-7.987c-21.125-33.605-32.29-72.447-32.266-112.322.049-116.366 94.729-211.046 211.155-211.046 56.373.025 109.364 22.003 149.214 61.903 39.853 39.888 61.781 92.927 61.757 149.313-.05 116.377-94.728 211.058-211.057 211.058v.011zm115.768-158.067c-6.344-3.178-37.537-18.52-43.358-20.639-5.82-2.119-10.044-3.177-14.27 3.178-4.225 6.357-16.388 20.651-20.09 24.875-3.702 4.238-7.403 4.762-13.747 1.583-6.343-3.178-26.787-9.874-51.029-31.487-18.86-16.827-31.597-37.598-35.297-43.955-3.702-6.355-.39-9.789 2.775-12.943 2.849-2.848 6.344-7.414 9.522-11.116s4.225-6.355 6.343-10.581c2.12-4.238 1.06-7.937-.522-11.117-1.584-3.177-14.271-34.409-19.568-47.108-5.151-12.37-10.385-10.69-14.269-10.897-3.703-.183-7.927-.219-12.164-.219s-11.105 1.582-16.925 7.939c-5.82 6.354-22.209 21.709-22.209 52.927 0 31.22 22.733 61.405 25.911 65.642 3.177 4.237 44.745 68.318 108.389 95.812 15.135 6.538 26.957 10.446 36.175 13.368 15.196 4.834 29.027 4.153 39.96 2.52 12.19-1.825 37.54-15.353 42.824-30.172 5.283-14.818 5.283-27.529 3.701-30.172-1.582-2.641-5.819-4.237-12.163-7.414l.011-.024z"/></svg>
-            <span>Chama no WhatsApp!</span>
-          </div>
-        </div>
-      </a>
-
-      <a draggable="false" href="https://agrodojair.comercio.net.br/#/catalogo" target="_blank" rel="noopener noreferrer">
-        <div class="custom-button fade-item" id="cat" style="--i: 1;">
-          <svg aria-hidden="true" focusable="false" id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128.12 106.26"><path d="M6.45,30.68h14a7.88,7.88,0,0,1,1-1.66L41.68,3.23a7.89,7.89,0,1,1,12.44,9.71L40.22,30.68H88.08L74,12.75A7.89,7.89,0,0,1,86.47,3L106.65,28.8a8,8,0,0,1,1.1,1.88h13.92a6.45,6.45,0,0,1,6.45,6.45V51a6.45,6.45,0,0,1-1.89,4.55h0a6.41,6.41,0,0,1-4.54,1.89H117l-2.27,43.13a6.11,6.11,0,0,1-1.74,4h0a5.66,5.66,0,0,1-4,1.68H21.57a5.52,5.52,0,0,1-3.78-1.48l-.2-.17a6.5,6.5,0,0,1-1.79-3.88L11.25,57.47H6.45A6.45,6.45,0,0,1,0,51V37.13a6.45,6.45,0,0,1,6.45-6.45ZM79.34,64.26h8.17a.89.89,0,0,1,.88.89V92.1a.89.89,0,0,1-.88.89H79.34a.88.88,0,0,1-.88-.89V65.15a.88.88,0,0,1,.88-.89ZM60,64.26h8.16a.89.89,0,0,1,.89.89V92.1a.89.89,0,0,1-.89.89H60a.89.89,0,0,1-.89-.89V65.15a.89.89,0,0,1,.89-.89Zm-19.37,0h8.17a.88.88,0,0,1,.88.89V92.1a.88.88,0,0,1-.88.89H40.61a.89.89,0,0,1-.88-.89V65.15a.89.89,0,0,1,.88-.89Zm71.12-6.79H16.54L21,100.2a1.12,1.12,0,0,0,.29.67l.05,0a.31.31,0,0,0,.19.06H109a.43.43,0,0,0,.3-.12h0a.78.78,0,0,0,.22-.52l2.26-42.86ZM121.67,36H6.45a1.18,1.18,0,0,0-1.17,1.17V51a1.2,1.2,0,0,0,1.17,1.17H121.67a1.14,1.14,0,0,0,.82-.34h0a1.14,1.14,0,0,0,.34-.82V37.13A1.18,1.18,0,0,0,121.67,36Z"/></svg>
-          <span>Catálogo Online</span>
-        </div>
-      </a>
-
-      <a href="https://www.instagram.com/p/DbWWhcCmURD/?img_index=1" target="_blank" draggable="false" rel="noopener noreferrer">
-        <div class="custom-button fade-item" id="dif_racoes" style="--i: 2;">
-          <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="100" height="100" viewBox="0 0 48 48">
-            <path d="M 24 4 C 12.972066 4 4 12.972074 4 24 C 4 35.027926 12.972066 44 24 44 C 35.027934 44 44 35.027926 44 24 C 44 12.972074 35.027934 4 24 4 z M 24 7 C 33.406615 7 41 14.593391 41 24 C 41 33.406609 33.406615 41 24 41 C 14.593385 41 7 33.406609 7 24 C 7 14.593391 14.593385 7 24 7 z M 24 14 A 2 2 0 0 0 24 18 A 2 2 0 0 0 24 14 z M 23.976562 20.978516 A 1.50015 1.50015 0 0 0 22.5 22.5 L 22.5 33.5 A 1.50015 1.50015 0 1 0 25.5 33.5 L 25.5 22.5 A 1.50015 1.50015 0 0 0 23.976562 20.978516 z"></path>
-          </svg>
-          <span>Diferença entre as rações!</span>
-          <p>Saiba a diferença entre Standard, Premium, Premium Especial e Super Premium!</p>
-        </div>
-      </a>
-
-      <a draggable="false" href="https://www.instagram.com/agrodojair" target="_blank" rel="noopener noreferrer">
-        <div id="instagram-button" class="custom-button fade-item" style="--i: 3;">
-          <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="28" height="28"  fill="black" class="bi bi-instagram" viewBox="0 0 16 16">
-            <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/>
-          </svg>
-          <span>Nos siga no Instagram!</span>
-        </div>
-      </a>
-
-      <div class="custom-button calc-expand fade-item" id="calcBox" style="--i: 4;">
-
-        <div class="calc-header">
-          <span class="emoji" aria-hidden="true">💊</span>
-          <span>Calculadora de Antipulgas e Carrapatos</span>
-        </div>
-
-        <div class="calc-content">
-
-          <div class="campo">
-            <label>Idade:</label>
-
-            <div class="radio-group">
-              <label class="radio-option">
-                <input type="radio" name="idade" value="mais2" checked>
-                <span>Mais de 2 meses</span>
-              </label>
-
-              <label class="radio-option">
-                <input type="radio" name="idade" value="menos2">
-                <span>Menos de 2 meses</span>
-              </label>
+      <div class="admin-grid">
+        <nav class="admin-nav">
+          <button class="active" data-tab="general">Geral e aparência</button>
+          <button data-tab="buttons">Botões e seções</button>
+          <button data-tab="map">Mapa e endereço</button>
+          <button data-tab="calculator">Calculadora</button>
+          <button data-tab="footer">Rodapé e SEO</button>
+        </nav>
+        <div class="admin-panel">
+          <section class="tab" id="tab-general">
+            <h2>Geral e aparência</h2>
+            <div class="admin-form">
+              <div class="field"><label>Nome principal</label><input data-path="name"></div>
+              <div class="field"><label>Subtítulo</label><input data-path="subtitle"></div>
+              <div class="field full"><label>URL da imagem ou vídeo do logotipo</label><input data-path="logoUrl" placeholder="https://..."></div>
+              <div class="field"><label>Tipo do logotipo</label><select data-path="logoType"><option value="video">Vídeo</option><option value="image">Imagem</option></select></div>
+              <div class="field"><label>URL do selo de verificação</label><input data-path="verifiedUrl"></div>
+              <div class="field full"><label>URL da imagem de fundo</label><input data-path="backgroundUrl"></div>
+              <div class="field"><label>Desfoque do fundo (px)</label><input type="number" min="0" max="30" data-path="backgroundBlur"></div>
+              <div class="field"><label>Largura máxima do conteúdo (px)</label><input type="number" min="280" max="900" data-path="contentWidth"></div>
+              <div class="field"><label>Cor de fundo dos cartões</label><input type="color" data-path="cardColor"></div>
+              <div class="field"><label>Cor do texto</label><input type="color" data-path="textColor"></div>
+              <div class="field"><label>Cor da borda/sombra</label><input type="color" data-path="borderColor"></div>
+              <div class="field"><label>Cor principal (botão destaque)</label><input type="color" data-path="primaryColor"></div>
+              <div class="field"><label>Raio dos cantos (px)</label><input type="number" min="0" max="40" data-path="radius"></div>
+              <div class="field"><label>Espaço entre botões (px)</label><input type="number" min="0" max="40" data-path="buttonGap"></div>
             </div>
-          </div>
-
-          <label for="peso">Peso aproximado (kg):</label>
-          <input type="number" id="peso" step="0.1" inputmode="decimal" placeholder="Ex: 3.5">
-
-          <button type="button">Calcular</button>
-
-          <div id="resultadoCalc"></div>
-
-        </div>
-      </div>
-
-      <a href="https://whatsapp.com/channel/0029VaAhafn6mYPSyvYMOx1E" target="_blank" draggable="false" rel="noopener noreferrer">
-        <div class="custom-button fade-item" id="canal" style="--i: 5;">
-          <img src="images/whatsapp-channel.png" alt="" width="38" height="38">
-          <span>Canal de ofertas no WhatsApp!</span>
-        </div>
-      </a>
-
-      <a draggable="false" href="https://g.page/r/Ce6VIIlsr6DkEBM/review" target="_blank" rel="noopener noreferrer">
-        <div class="custom-button fade-item" id="avalie" style="--i: 6;">
-          <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none"><path fill="#4285F4" d="M14.9 8.161c0-.476-.039-.954-.121-1.422h-6.64v2.695h3.802a3.24 3.24 0 01-1.407 2.127v1.75h2.269c1.332-1.22 2.097-3.02 2.097-5.15z"/><path fill="#34A853" d="M8.14 15c1.898 0 3.499-.62 4.665-1.69l-2.268-1.749c-.631.427-1.446.669-2.395.669-1.836 0-3.393-1.232-3.952-2.888H1.85v1.803A7.044 7.044 0 008.14 15z"/><path fill="#FBBC04" d="M4.187 9.342a4.17 4.17 0 010-2.68V4.859H1.849a6.97 6.97 0 000 6.286l2.338-1.803z"/><path fill="#EA4335" d="M8.14 3.77a3.837 3.837 0 012.7 1.05l2.01-1.999a6.786 6.786 0 00-4.71-1.82 7.042 7.042 0 00-6.29 3.858L4.186 6.66c.556-1.658 2.116-2.89 3.952-2.89z"/></svg>
-          <span>Nos avalie no Google!</span>
-        </div>
-      </a>
-
-      <div class="custom-button-map fade-item" id="map-box" style="--i: 7;">
-        <div class="map-frame">
-          <iframe title="Mapa: localização da Agro do Jair" loading="lazy" src="https://maps.google.com/maps?q=R.%20Crist%C3%B3v%C3%A3o%20Colombo,%20845,%20Tramanda%C3%AD&t=&z=15&ie=UTF8&iwloc=&output=embed" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
-        </div>
-        <div class="map-info">
-          <div class="map-endereco">
-            <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6"/></svg>
-            <div>
-              <h3>Agro do Jair</h3>
-              <p>R. Cristóvão Colombo, 845 <br>São Francisco 2, Tramandaí - RS</p>
+            <div class="admin-actions"><button class="admin-btn primary" id="saveGeneral">Salvar alterações</button></div>
+          </section>
+          <section class="tab hidden" id="tab-buttons">
+            <h2>Botões e seções</h2>
+            <p class="admin-sub">Personalize cada cartão. Arraste pelo cabeçalho para mudar a ordem, ou use os controles. Escolha um ícone antigo ou abra o teclado de emojis.</p>
+            <div id="buttonEditors"></div>
+            <div class="admin-actions"><button class="admin-btn" id="addButton">+ Adicionar botão/seção</button><button class="admin-btn primary" id="saveButtons">Salvar botões</button></div>
+          </section>
+          <section class="tab hidden" id="tab-map">
+            <h2>Mapa e endereço</h2>
+            <div class="admin-form">
+              <div class="field"><label>Nome do local</label><input data-path="map.title"></div>
+              <div class="field"><label>Endereço exibido</label><textarea data-path="map.address"></textarea></div>
+              <div class="field full"><label>URL de incorporação do mapa (Google Maps embed)</label><input data-path="map.embedUrl"></div>
+              <div class="field full"><label>URL do botão "Como chegar"</label><input data-path="map.directionsUrl"></div>
+              <div class="field"><label>Texto do botão</label><input data-path="map.directionsLabel"></div>
             </div>
-          </div>
-          <a href="https://www.google.com/maps/dir/?api=1&destination=R.%20Crist%C3%B3v%C3%A3o%20Colombo,%20845,%20Tramanda%C3%AD" target="_blank" rel="noopener noreferrer">Como chegar →</a>
+            <div class="admin-actions"><button class="admin-btn primary" id="saveMap">Salvar mapa</button></div>
+          </section>
+          <section class="tab hidden" id="tab-calculator">
+            <h2>Calculadora</h2>
+            <p class="admin-sub">A calculadora é uma seção especial. Você pode alterar sua apresentação. A lógica de cálculo continua sendo definida no código do app.</p>
+            <div class="admin-form">
+              <div class="field"><label>Título</label><input data-path="calculator.title"></div>
+              <div class="field"><label>Ícone (emoji ou texto)</label><input data-path="calculator.icon"></div>
+              <div class="field full"><label>Texto de orientação</label><textarea data-path="calculator.description"></textarea></div>
+              <div class="field"><label>Rótulo do campo de idade</label><input data-path="calculator.ageLabel"></div>
+              <div class="field"><label>Opção 1</label><input data-path="calculator.ageOption1"></div>
+              <div class="field"><label>Opção 2</label><input data-path="calculator.ageOption2"></div>
+              <div class="field"><label>Rótulo do peso</label><input data-path="calculator.weightLabel"></div>
+              <div class="field"><label>Texto do botão calcular</label><input data-path="calculator.calculateLabel"></div>
+            </div>
+            <div class="admin-actions"><button class="admin-btn primary" id="saveCalculator">Salvar calculadora</button></div>
+          </section>
+          <section class="tab hidden" id="tab-footer">
+            <h2>Rodapé e SEO</h2>
+            <div class="admin-form">
+              <div class="field full"><label>Texto do rodapé</label><input data-path="footer.text"></div>
+              <div class="field full"><label>Link do rodapé</label><input data-path="footer.url"></div>
+              <div class="field full"><label>Título da página (SEO)</label><input data-path="seo.title"></div>
+              <div class="field full"><label>Descrição da página (SEO)</label><textarea data-path="seo.description"></textarea></div>
+              <div class="field full"><label>Imagem de compartilhamento (Open Graph)</label><input data-path="seo.image"></div>
+            </div>
+            <div class="admin-actions"><button class="admin-btn primary" id="saveFooter">Salvar rodapé e SEO</button></div>
+          </section>
+          <div class="status" id="saveStatus" aria-live="polite"></div>
         </div>
       </div>
+    </div>
+  </section>
 
-    </main>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+  import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-    <footer><a href="https://github.com/joaovitorjeremias" target="_blank" rel="noopener noreferrer">&copy; João Vitor</a></footer>
-  </div>
-<script src="app.js"></script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyCdJCk-rNHUK2HYhtFLM5N0K8Cy5O9D1RI",
+    authDomain: "linkinbio-agrodojair.firebaseapp.com",
+    projectId: "linkinbio-agrodojair",
+    storageBucket: "linkinbio-agrodojair.firebasestorage.app",
+    messagingSenderId: "201160151827",
+    appId: "1:201160151827:web:2b5c6d3ea805eebacd80e6"
+  };
+
+  // IMPORTANTE: troque pelo endereço Gmail que será o único administrador.
+  // A mesma conta deve constar em firestore.rules.
+  const ADMIN_EMAIL = "backupagrodojair@gmail.com";
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const siteRef = doc(db, "site", "public");
+  const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: "select_account" });
+
+  const defaults = {
+    name:"Agro do Jair", subtitle:"Agropecuária em Tramandaí - RS",
+    logoUrl:"images/final-final-webm.webm", logoType:"video",
+    verifiedUrl:"https://i.imgur.com/2nqVkRF.png",
+    backgroundUrl:"images/bg_img.webp", backgroundBlur:6, contentWidth:440,
+    cardColor:"#e0d7cc", textColor:"#292015", borderColor:"#634e33",
+    primaryColor:"#2e7d32", radius:20, buttonGap:14,
+    buttons:[
+      {id:"whatsapp",type:"link",label:"Chama no WhatsApp!",description:"",icon:"legacy:whatsapp",url:"https://api.whatsapp.com/send/?phone=5551985451245&text=Ol%C3%A1!%20Meu%20nome%20%C3%A9%20",primary:true,visible:true},
+      {id:"catalogo",type:"link",label:"Catálogo Online",description:"",icon:"legacy:catalogo",url:"https://agrodojair.comercio.net.br/#/catalogo",primary:false,visible:true},
+      {id:"racoes",type:"link",label:"Diferença entre as rações!",description:"Saiba a diferença entre Standard, Premium, Premium Especial e Super Premium!",icon:"legacy:racoes",url:"https://www.instagram.com/p/DbWWhcCmURD/?img_index=1",primary:false,visible:true},
+      {id:"instagram",type:"link",label:"Nos siga no Instagram!",description:"",icon:"legacy:instagram",url:"https://www.instagram.com/agrodojair",primary:false,visible:true},
+      {id:"calculadora",type:"calculator",label:"Calculadora de Antipulgas e Carrapatos",description:"",icon:"💊",visible:true},
+      {id:"canal",type:"link",label:"Canal de ofertas no WhatsApp!",description:"",icon:"legacy:canal",url:"https://whatsapp.com/channel/0029VaAhafn6mYPSyvYMOx1E",primary:false,visible:true},
+      {id:"avalie",type:"link",label:"Nos avalie no Google!",description:"",icon:"legacy:avalie",url:"https://g.page/r/Ce6VIIlsr6DkEBM/review",primary:false,visible:true},
+      {id:"mapa",type:"map",label:"Localização",description:"",icon:"legacy:mapa",visible:true}
+    ],
+    map:{title:"Agro do Jair",address:"R. Cristóvão Colombo, 845\nSão Francisco 2, Tramandaí - RS",embedUrl:"https://maps.google.com/maps?q=R.%20Crist%C3%B3v%C3%A3o%20Colombo,%20845,%20Tramanda%C3%AD&t=&z=15&ie=UTF8&iwloc=&output=embed",directionsUrl:"https://www.google.com/maps/dir/?api=1&destination=R.%20Crist%C3%B3v%C3%A3o%20Colombo,%20845,%20Tramanda%C3%AD",directionsLabel:"Como chegar →"},
+    calculator:{title:"Calculadora de Antipulgas e Carrapatos",icon:"💊",description:"Informe a idade e o peso aproximado do animal.",ageLabel:"Idade:",ageOption1:"Mais de 2 meses",ageOption2:"Menos de 2 meses",weightLabel:"Peso aproximado (kg):",calculateLabel:"Calcular"},
+    footer:{text:"© Agro do Jair",url:"https://github.com/joaovitorjeremias"},
+    seo:{title:"Agro do Jair | Agropecuária em Tramandaí - RS",description:"Agro do Jair - Agropecuária em Tramandaí - RS. Acesse nossos links úteis!",image:""}
+  };
+  let config = structuredClone(defaults);
+  let currentUser = null;
+  let draftButtons = [];
+
+  const $ = s => document.querySelector(s);
+  const clone = x => JSON.parse(JSON.stringify(x));
+  function mergeDefaults(saved) {
+    const result = {...clone(defaults), ...(saved || {})};
+    for (const key of ["map","calculator","footer","seo"]) result[key] = {...clone(defaults[key]), ...(saved?.[key] || {})};
+    result.buttons = Array.isArray(saved?.buttons) ? saved.buttons : clone(defaults.buttons);
+    return result;
+  }
+  function safeUrl(url) {
+    try { const u = new URL(url, location.href); return ["http:","https:"].includes(u.protocol) ? u.href : "#"; }
+    catch { return "#"; }
+  }
+  function setTheme(c) {
+    const root = document.documentElement;
+    root.style.setProperty("--bege", c.cardColor || defaults.cardColor);
+    root.style.setProperty("--texto", c.textColor || defaults.textColor);
+    root.style.setProperty("--marrom", c.borderColor || defaults.borderColor);
+    root.style.setProperty("--verde", c.primaryColor || defaults.primaryColor);
+    root.style.setProperty("--verde-escuro", c.primaryColor || defaults.primaryColor);
+    root.style.setProperty("--raio", `${Math.max(0,Math.min(40,Number(c.radius)||20))}px`);
+    root.style.setProperty("--sombra", `3px 3px 0 var(--marrom)`);
+    root.style.setProperty("--coluna", `${Math.max(280,Math.min(900,Number(c.contentWidth)||440))}px`);
+    root.style.setProperty("--bg-image", c.backgroundUrl ? `url("${String(c.backgroundUrl).replace(/["\\]/g,"")}")` : "none");
+    root.style.setProperty("--bg-blur", `${Math.max(0,Math.min(30,Number(c.backgroundBlur)||0))}px`);
+    $(".buttons").style.gap = `${Math.max(0,Math.min(40,Number(c.buttonGap)||0))}px`;
+  }
+  const legacyIcons = {"whatsapp": "<svg aria-hidden=\"true\" clip-rule=\"evenodd\" fill-rule=\"evenodd\" focusable=\"false\" image-rendering=\"optimizeQuality\" shape-rendering=\"geometricPrecision\" text-rendering=\"geometricPrecision\" viewbox=\"0 0 510 512.459\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M435.689 74.468C387.754 26.471 324 .025 256.071 0 116.098 0 2.18 113.906 2.131 253.916c-.024 44.758 11.677 88.445 33.898 126.946L0 512.459l134.617-35.311c37.087 20.238 78.85 30.891 121.345 30.903h.109c139.949 0 253.88-113.917 253.928-253.928.024-67.855-26.361-131.645-74.31-179.643v-.012zm-179.618 390.7h-.085c-37.868-.011-75.016-10.192-107.428-29.417l-7.707-4.577-79.886 20.953 21.32-77.889-5.017-7.987c-21.125-33.605-32.29-72.447-32.266-112.322.049-116.366 94.729-211.046 211.155-211.046 56.373.025 109.364 22.003 149.214 61.903 39.853 39.888 61.781 92.927 61.757 149.313-.05 116.377-94.728 211.058-211.057 211.058v.011zm115.768-158.067c-6.344-3.178-37.537-18.52-43.358-20.639-5.82-2.119-10.044-3.177-14.27 3.178-4.225 6.357-16.388 20.651-20.09 24.875-3.702 4.238-7.403 4.762-13.747 1.583-6.343-3.178-26.787-9.874-51.029-31.487-18.86-16.827-31.597-37.598-35.297-43.955-3.702-6.355-.39-9.789 2.775-12.943 2.849-2.848 6.344-7.414 9.522-11.116s4.225-6.355 6.343-10.581c2.12-4.238 1.06-7.937-.522-11.117-1.584-3.177-14.271-34.409-19.568-47.108-5.151-12.37-10.385-10.69-14.269-10.897-3.703-.183-7.927-.219-12.164-.219s-11.105 1.582-16.925 7.939c-5.82 6.354-22.209 21.709-22.209 52.927 0 31.22 22.733 61.405 25.911 65.642 3.177 4.237 44.745 68.318 108.389 95.812 15.135 6.538 26.957 10.446 36.175 13.368 15.196 4.834 29.027 4.153 39.96 2.52 12.19-1.825 37.54-15.353 42.824-30.172 5.283-14.818 5.283-27.529 3.701-30.172-1.582-2.641-5.819-4.237-12.163-7.414l.011-.024z\" fill=\"#111B21\"></path></svg>", "catalogo": "<svg aria-hidden=\"true\" data-name=\"Layer 1\" focusable=\"false\" id=\"Layer_1\" viewbox=\"0 0 128.12 106.26\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M6.45,30.68h14a7.88,7.88,0,0,1,1-1.66L41.68,3.23a7.89,7.89,0,1,1,12.44,9.71L40.22,30.68H88.08L74,12.75A7.89,7.89,0,0,1,86.47,3L106.65,28.8a8,8,0,0,1,1.1,1.88h13.92a6.45,6.45,0,0,1,6.45,6.45V51a6.45,6.45,0,0,1-1.89,4.55h0a6.41,6.41,0,0,1-4.54,1.89H117l-2.27,43.13a6.11,6.11,0,0,1-1.74,4h0a5.66,5.66,0,0,1-4,1.68H21.57a5.52,5.52,0,0,1-3.78-1.48l-.2-.17a6.5,6.5,0,0,1-1.79-3.88L11.25,57.47H6.45A6.45,6.45,0,0,1,0,51V37.13a6.45,6.45,0,0,1,6.45-6.45ZM79.34,64.26h8.17a.89.89,0,0,1,.88.89V92.1a.89.89,0,0,1-.88.89H79.34a.88.88,0,0,1-.88-.89V65.15a.88.88,0,0,1,.88-.89ZM60,64.26h8.16a.89.89,0,0,1,.89.89V92.1a.89.89,0,0,1-.89.89H60a.89.89,0,0,1-.89-.89V65.15a.89.89,0,0,1,.89-.89Zm-19.37,0h8.17a.88.88,0,0,1,.88.89V92.1a.88.88,0,0,1-.88.89H40.61a.89.89,0,0,1-.88-.89V65.15a.89.89,0,0,1,.88-.89Zm71.12-6.79H16.54L21,100.2a1.12,1.12,0,0,0,.29.67l.05,0a.31.31,0,0,0,.19.06H109a.43.43,0,0,0,.3-.12h0a.78.78,0,0,0,.22-.52l2.26-42.86ZM121.67,36H6.45a1.18,1.18,0,0,0-1.17,1.17V51a1.2,1.2,0,0,0,1.17,1.17H121.67a1.14,1.14,0,0,0,.82-.34h0a1.14,1.14,0,0,0,.34-.82V37.13A1.18,1.18,0,0,0,121.67,36Z\"></path></svg>", "racoes": "<svg aria-hidden=\"true\" focusable=\"false\" height=\"100\" viewbox=\"0 0 48 48\" width=\"100\" x=\"0px\" xmlns=\"http://www.w3.org/2000/svg\" y=\"0px\">\n<path d=\"M 24 4 C 12.972066 4 4 12.972074 4 24 C 4 35.027926 12.972066 44 24 44 C 35.027934 44 44 35.027926 44 24 C 44 12.972074 35.027934 4 24 4 z M 24 7 C 33.406615 7 41 14.593391 41 24 C 41 33.406609 33.406615 41 24 41 C 14.593385 41 7 33.406609 7 24 C 7 14.593391 14.593385 7 24 7 z M 24 14 A 2 2 0 0 0 24 18 A 2 2 0 0 0 24 14 z M 23.976562 20.978516 A 1.50015 1.50015 0 0 0 22.5 22.5 L 22.5 33.5 A 1.50015 1.50015 0 1 0 25.5 33.5 L 25.5 22.5 A 1.50015 1.50015 0 0 0 23.976562 20.978516 z\"></path>\n</svg>", "instagram": "<svg aria-hidden=\"true\" class=\"bi bi-instagram\" fill=\"black\" focusable=\"false\" height=\"28\" viewbox=\"0 0 16 16\" width=\"28\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334\"></path>\n</svg>", "avalie": "<svg aria-hidden=\"true\" fill=\"none\" focusable=\"false\" viewbox=\"0 0 16 16\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M14.9 8.161c0-.476-.039-.954-.121-1.422h-6.64v2.695h3.802a3.24 3.24 0 01-1.407 2.127v1.75h2.269c1.332-1.22 2.097-3.02 2.097-5.15z\" fill=\"#4285F4\"></path><path d=\"M8.14 15c1.898 0 3.499-.62 4.665-1.69l-2.268-1.749c-.631.427-1.446.669-2.395.669-1.836 0-3.393-1.232-3.952-2.888H1.85v1.803A7.044 7.044 0 008.14 15z\" fill=\"#34A853\"></path><path d=\"M4.187 9.342a4.17 4.17 0 010-2.68V4.859H1.849a6.97 6.97 0 000 6.286l2.338-1.803z\" fill=\"#FBBC04\"></path><path d=\"M8.14 3.77a3.837 3.837 0 012.7 1.05l2.01-1.999a6.786 6.786 0 00-4.71-1.82 7.042 7.042 0 00-6.29 3.858L4.186 6.66c.556-1.658 2.116-2.89 3.952-2.89z\" fill=\"#EA4335\"></path></svg>", "canal": "<img src=\"images/whatsapp-channel.png\" alt=\"\" style=\"width:30px;height:30px;object-fit:contain\">", "mapa": "<svg aria-hidden=\"true\" focusable=\"false\" viewbox=\"0 0 16 16\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6\"></path></svg>"};
+  function iconMarkup(icon, buttonId="") {
+    const val = String(icon || "🔗").trim();
+    if (val.startsWith("legacy:")) return legacyIcons[val.slice(7)] || "🔗";
+    if (/^https?:\/\//i.test(val)) return `<img src="${escapeAttr(val)}" alt="">`;
+    return escapeHtml(val);
+  }
+  function escapeHtml(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+  function escapeAttr(s) { return escapeHtml(s); }
+  function renderPublic() {
+    setTheme(config);
+    document.title = config.seo?.title || config.name;
+    $('meta[name="description"]').content = config.seo?.description || "";
+    $('meta[property="og:title"]').content = config.name || "";
+    $('meta[property="og:description"]').content = config.seo?.description || "";
+    $('meta[property="og:image"]').content = config.seo?.image || config.verifiedUrl || "";
+    $("#siteName").textContent = config.name || "";
+    $("#siteSubtitle").textContent = config.subtitle || "";
+    const logo = config.logoUrl ? safeUrl(config.logoUrl) : "";
+    $("#logoArea").innerHTML = logo ? `<div class="logo-wrap">${config.logoType==="image" ? `<img src="${escapeAttr(logo)}" alt="${escapeAttr(config.name)}">` : `<video autoplay muted loop playsinline disablepictureinpicture><source src="${escapeAttr(logo)}"></video>`}</div>` : "";
+    $("#verifiedBadge").src = config.verifiedUrl ? safeUrl(config.verifiedUrl) : "";
+    $("#verifiedBadge").style.display = config.verifiedUrl ? "" : "none";
+    const list = $("#siteButtons"); list.innerHTML = "";
+    (config.buttons || []).filter(b=>b.visible!==false).forEach((b,i)=>{
+      if (b.type === "map") {
+        const m=config.map||defaults.map;
+        const section=document.createElement("section"); section.className="section-card fade"; section.style.setProperty("--i",i);
+        section.innerHTML=`<div class="map-frame"><iframe title="Mapa: ${escapeAttr(m.title)}" loading="lazy" src="${escapeAttr(safeUrl(m.embedUrl))}" referrerpolicy="no-referrer-when-downgrade"></iframe></div><div class="map-info"><h3>${escapeHtml(m.title)}</h3><p>${escapeHtml(m.address)}</p><a href="${escapeAttr(safeUrl(m.directionsUrl))}" target="_blank" rel="noopener noreferrer">${escapeHtml(m.directionsLabel)}</a></div>`;
+        list.append(section); return;
+      }
+      if (b.type === "calculator") {
+        const c=config.calculator||defaults.calculator;
+        const section=document.createElement("section"); section.className="section-card fade"; section.style.setProperty("--i",i);
+        section.innerHTML=`<div class="section-heading"><span class="emoji">${iconMarkup(c.icon||b.icon,b.id)}</span><span>${escapeHtml(c.title||b.label)}</span></div><div class="section-content"><p>${escapeHtml(c.description||"")}</p><label>${escapeHtml(c.ageLabel)}</label><select id="petAge"><option value="mais2">${escapeHtml(c.ageOption1)}</option><option value="menos2">${escapeHtml(c.ageOption2)}</option></select><label>${escapeHtml(c.weightLabel)}</label><input id="petWeight" type="number" min="0" step="0.1" placeholder="Ex.: 3,5"><button class="action-btn" id="calculatePet">${escapeHtml(c.calculateLabel)}</button><div class="result" id="petResult"></div></div>`;
+        section.querySelector(".section-heading").addEventListener("click",()=>section.classList.toggle("open"));
+        section.querySelector("#calculatePet").addEventListener("click",()=>{const age=section.querySelector("#petAge").value, weight=Number(section.querySelector("#petWeight").value);const out=section.querySelector("#petResult");if(!weight||weight<=0){out.textContent="Informe um peso válido.";return;}out.textContent="Consulte nossa equipe para confirmar o produto e a dosagem adequados ao peso e à idade do animal.";});
+        list.append(section); return;
+      }
+      const a=document.createElement("a"); a.className="fade"; a.style.setProperty("--i",i); a.href=safeUrl(b.url||"#"); a.target="_blank"; a.rel="noopener noreferrer";
+      a.innerHTML=`<div class="link-card ${b.primary?"primary":""}"><span class="link-icon">${iconMarkup(b.icon,b.id)}</span><span class="link-label">${escapeHtml(b.label)}</span>${b.description?`<span class="link-description">${escapeHtml(b.description)}</span>`:""}</div>`;
+      list.append(a);
+    });
+    const f=config.footer||{}; $("#siteFooter").innerHTML=f.url?`<a href="${escapeAttr(safeUrl(f.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(f.text||"")}</a>`:escapeHtml(f.text||"");
+    $("#loading").classList.add("hidden"); $("#publicContent").classList.remove("hidden");
+  }
+
+  async function loadConfig() {
+    try {
+      const snap=await getDoc(siteRef);
+      if(snap.exists()) config=mergeDefaults(snap.data()); else config=clone(defaults);
+      const oldGlyphs={whatsapp:"☏",catalogo:"🛒",racoes:"ⓘ",instagram:"◎",canal:"▣",avalie:"★",mapa:"📍"};
+      config.buttons=(config.buttons||[]).map(b=>({...b,icon:(oldGlyphs[b.id]===b.icon?`legacy:${b.id}`:b.icon)}));
+    }
+    catch(err) { console.error(err); config=clone(defaults); $("#loading").textContent="Não foi possível carregar as configurações. Exibindo conteúdo padrão."; }
+    renderPublic();
+  }
+  function showAdmin() {
+    $("#publicApp").style.display="none"; $("#adminApp").style.display="block";
+    $("#loginView").classList.toggle("hidden",!!currentUser && currentUser.email===ADMIN_EMAIL);
+    $("#dashboard").classList.toggle("hidden",!currentUser || currentUser.email!==ADMIN_EMAIL);
+  }
+  function showPublic() { $("#adminApp").style.display="none"; $("#publicApp").style.display="block"; }
+  function status(message, error=false) { const el=$("#saveStatus"); el.textContent=message; el.style.color=error?"#ffaaa0":"#b9e4b8"; }
+  async function saveConfig(partial) {
+    if(!currentUser || currentUser.email!==ADMIN_EMAIL) throw new Error("Conta sem permissão de administrador.");
+    config={...config,...partial};
+    await setDoc(siteRef,config,{merge:true});
+    renderPublic(); status("Alterações salvas no Firestore.");
+  }
+  function populateFields(scope, obj, prefix="") {
+    scope.querySelectorAll("[data-path]").forEach(el=>{
+      const path=el.dataset.path.split(".");
+      let val=obj; for(const p of path) val=val?.[p];
+      if(val!==undefined) el.value=val;
+    });
+  }
+  function readFields(scope, base) {
+    const out=clone(base);
+    scope.querySelectorAll("[data-path]").forEach(el=>{
+      const keys=el.dataset.path.split("."); let target=out;
+      keys.slice(0,-1).forEach(k=>target=target[k] ??= {});
+      let value=el.type==="number"?Number(el.value):el.value;
+      target[keys[keys.length-1]]=value;
+    });
+    return out;
+  }
+  function openTab(name) {
+    document.querySelectorAll(".tab").forEach(el=>el.classList.add("hidden"));
+    $(`#tab-${name}`).classList.remove("hidden");
+    document.querySelectorAll(".admin-nav button").forEach(el=>el.classList.toggle("active",el.dataset.tab===name));
+  }
+  const emojiSets={
+    recent:"😀 😃 😄 😁 😆 🥰 😎 🤩 🐶 🐱 🐾 🐕 🐈 🐰 🦴 🐟 🐦 🐢 🐴 🐮 🐷 🐔 🐣 🐑 🐄 🐐 🐇 🦜 🌿 🌻 🌱 🍀 🌸 🌼 🍎 🍉 🍓 🥕 🥩 🦴 🛒 🛍️ 📦 🚚 📍 🏠 🏪 📞 💬 📱 📸 ⭐ ❤️ 💚 🔥 ✨ 🎉 🎁 💊 💉 🩺 🧼 🧴 💧 🥣",
+    faces:"😀 😃 😄 😁 😆 😅 😂 🙂 🙃 😉 😊 🥰 😍 🤩 😎 🤔 😴 😭 😡 🤗 🫶 👍 👋 🙌 👏",
+    animals:"🐶 🐱 🐭 🐹 🐰 🦊 🐻 🐼 🐨 🐯 🦁 🐮 🐷 🐸 🐵 🐔 🐧 🐦 🐤 🦆 🦅 🦉 🦜 🐴 🦄 🐝 🦋 🐌 🐞 🐢 🐍 🦎 🐙 🐠 🐟 🐬 🦈 🐊 🐘 🦒 🦘 🐄 🐎 🐑 🐐 🐓 🐕 🐈 🐾 🦴",
+    objects:"📱 💻 📷 📸 💡 🔦 🕯️ 📦 🎁 🛍️ 🛒 🔑 🧸 🧹 🧼 🧴 💊 💉 🩺 🧪 🔧 🛠️ 🚗 🚚 🚲 🏠 🏪 📍 📞 💬 ✉️ 📅 📝",
+    symbols:"❤️ 🧡 💛 💚 💙 💜 🖤 🤍 ⭐ 🌟 ✨ 🔥 💯 ✅ ❌ ⚠️ ℹ️ ❓ ❗ ➡️ ⬅️ ⬆️ ⬇️ ✔️ ☑️ ♻️ 🔔 🔗 🔒 🏷️",
+    food:"🍎 🍐 🍊 🍋 🍌 🍉 🍇 🍓 🫐 🍒 🍑 🥭 🍍 🥥 🥝 🍅 🥑 🥦 🥕 🌽 🥔 🍞 🥩 🍗 🥚 🧀 🥛 🐟 🍪 🍯 🥣"
+  };
+  function renderButtonEditors() {
+    const host=$("#buttonEditors"); host.innerHTML="";
+    draftButtons.forEach((b,i)=>{
+      const box=document.createElement("div"); box.className="item-editor"; box.draggable=true; box.dataset.index=i;
+      box.innerHTML=`<div class="item-head"><strong>${i+1}. ${escapeHtml(b.label||"Novo item")}</strong><div class="item-controls"><button type="button" data-action="up" title="Mover para cima">↑</button><button type="button" data-action="down" title="Mover para baixo">↓</button><button type="button" data-action="duplicate">Duplicar</button><button type="button" data-action="delete">Excluir</button></div></div>
+      <div class="admin-form">
+        <div class="field"><label>Tipo</label><select data-key="type"><option value="link">Botão com link</option><option value="calculator">Calculadora</option><option value="map">Mapa</option></select></div>
+        <div class="field"><label>Visível no site</label><select data-key="visible"><option value="true">Sim</option><option value="false">Não</option></select></div>
+        <div class="field"><label>Texto</label><input data-key="label"></div>
+        <div class="field"><label>Ícone do botão</label><div class="item-icon-row"><span class="emoji-preview" data-icon-preview>🔗</span><input data-key="icon" aria-label="Ícone"><button type="button" class="item-controls emoji-open" data-action="emoji">😀 Emojis</button></div><div class="emoji-picker" data-emoji-picker hidden><input type="search" data-emoji-search placeholder="Buscar emoji..."><div class="emoji-cats"><button type="button" data-cat="recent" class="active">Recentes</button><button type="button" data-cat="faces">😀</button><button type="button" data-cat="animals">🐾</button><button type="button" data-cat="objects">🎁</button><button type="button" data-cat="symbols">✨</button><button type="button" data-cat="food">🍎</button></div><div class="emoji-grid" data-emoji-grid></div></div></div>
+        <div class="field full"><label>Descrição complementar</label><input data-key="description"></div>
+        <div class="field full" data-url-field><label>Link de destino (https://...)</label><input data-key="url"></div>
+        <div class="field"><label>Botão em destaque</label><select data-key="primary"><option value="false">Não</option><option value="true">Sim</option></select></div>
+      </div>`;
+      const type=box.querySelector('[data-key="type"]'); type.value=b.type||"link";
+      box.querySelector('[data-key="visible"]').value=String(b.visible!==false);
+      box.querySelector('[data-key="primary"]').value=String(!!b.primary);
+      ["label","icon","description","url"].forEach(k=>box.querySelector(`[data-key="${k}"]`).value=b[k]||"");
+      const iconInput=box.querySelector('[data-key="icon"]');
+      const preview=box.querySelector('[data-icon-preview]');
+      function updateIconPreview(){preview.innerHTML=String(b.icon||"🔗").startsWith("legacy:")?(legacyIcons[String(b.icon).slice(7)]||"🔗"):(/^https?:\/\//i.test(String(b.icon||""))?`<img src="${escapeAttr(b.icon)}" alt="" style="width:25px;height:25px;object-fit:contain">`:escapeHtml(b.icon||"🔗"));}
+      updateIconPreview();
+      box.querySelector('[data-url-field]').style.display=b.type==="link"?"":"none";
+      type.addEventListener("change",()=>{b.type=type.value;box.querySelector('[data-url-field]').style.display=type.value==="link"?"":"none";});
+      box.querySelectorAll("[data-key]").forEach(el=>el.addEventListener("input",()=>{
+        const k=el.dataset.key; b[k]=["visible","primary"].includes(k)?el.value==="true":el.value;
+        if(k==="label")box.querySelector(".item-head strong").textContent=`${i+1}. ${b.label||"Novo item"}`;
+        if(k==="icon")updateIconPreview();
+      }));
+      const picker=box.querySelector('[data-emoji-picker]'),grid=box.querySelector('[data-emoji-grid]'),search=box.querySelector('[data-emoji-search]');
+      let category="recent";
+      function drawEmoji(){const term=search.value.trim().toLowerCase();let list=(emojiSets[category]||emojiSets.recent).split(/\s+/);if(term)list=[...new Set(Object.values(emojiSets).join(" ").split(/\s+/))].filter(e=>e.toLowerCase().includes(term));grid.innerHTML="";list.forEach(emoji=>{const btn=document.createElement("button");btn.type="button";btn.textContent=emoji;btn.title=emoji;btn.addEventListener("click",()=>{b.icon=emoji;iconInput.value=emoji;iconInput.dispatchEvent(new Event("input"));picker.hidden=true;});grid.append(btn);});}
+      drawEmoji();search.addEventListener("input",drawEmoji);
+      box.querySelectorAll('[data-cat]').forEach(btn=>btn.addEventListener("click",()=>{category=btn.dataset.cat;box.querySelectorAll('[data-cat]').forEach(x=>x.classList.toggle("active",x===btn));search.value="";drawEmoji();}));
+      box.querySelector('[data-action="emoji"]').addEventListener("click",()=>{picker.hidden=!picker.hidden;if(!picker.hidden){search.focus();drawEmoji();}});
+      box.querySelectorAll('[data-action="up"],[data-action="down"],[data-action="duplicate"],[data-action="delete"]').forEach(btn=>btn.addEventListener("click",()=>{
+        const action=btn.dataset.action;
+        if(action==="delete")draftButtons.splice(i,1);
+        if(action==="duplicate")draftButtons.splice(i+1,0,{...clone(b),id:`item-${Date.now()}`});
+        if(action==="up"&&i>0)[draftButtons[i-1],draftButtons[i]]=[draftButtons[i],draftButtons[i-1]];
+        if(action==="down"&&i<draftButtons.length-1)[draftButtons[i+1],draftButtons[i]]=[draftButtons[i],draftButtons[i+1]];
+        renderButtonEditors();
+      }));
+      box.addEventListener("dragstart",e=>{box.classList.add("dragging");e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",String(i));});
+      box.addEventListener("dragend",()=>{box.classList.remove("dragging");host.querySelectorAll('.drop-target').forEach(x=>x.classList.remove('drop-target'));});
+      box.addEventListener("dragover",e=>{e.preventDefault();if(!box.classList.contains('dragging'))box.classList.add('drop-target');});
+      box.addEventListener("dragleave",()=>box.classList.remove('drop-target'));
+      box.addEventListener("drop",e=>{e.preventDefault();box.classList.remove('drop-target');const from=Number(e.dataTransfer.getData('text/plain')),to=Number(box.dataset.index);if(Number.isInteger(from)&&from!==to){const [moved]=draftButtons.splice(from,1);draftButtons.splice(to,0,moved);renderButtonEditors();}});
+      const dragHandle=box.querySelector('.item-head');
+      dragHandle.addEventListener('touchstart',e=>{box.dataset.touchDrag='1';box.classList.add('dragging');},{passive:true});
+      dragHandle.addEventListener('touchmove',e=>{if(box.dataset.touchDrag!=='1')return;const t=e.touches[0],target=document.elementFromPoint(t.clientX,t.clientY)?.closest('.item-editor');host.querySelectorAll('.drop-target').forEach(x=>x.classList.remove('drop-target'));if(target&&target!==box)target.classList.add('drop-target');},{passive:true});
+      dragHandle.addEventListener('touchend',e=>{if(box.dataset.touchDrag!=='1')return;box.dataset.touchDrag='0';box.classList.remove('dragging');const target=host.querySelector('.drop-target');if(target){const from=Number(box.dataset.index),to=Number(target.dataset.index);if(from!==to){const [moved]=draftButtons.splice(from,1);draftButtons.splice(to,0,moved);renderButtonEditors();}}host.querySelectorAll('.drop-target').forEach(x=>x.classList.remove('drop-target'));},{passive:true});
+      host.append(box);
+    });
+  }
+  function fillDashboard() {
+    $("#adminIdentity").textContent=`Conectado como ${currentUser.email}`;
+    populateFields($("#tab-general"),config); populateFields($("#tab-map"),config);
+    populateFields($("#tab-calculator"),config); populateFields($("#tab-footer"),config);
+    draftButtons=clone(config.buttons||[]); renderButtonEditors();
+  }
+  $("#googleLogin").addEventListener("click",async()=>{
+    $("#loginStatus").textContent="Abrindo login Google...";
+    try{await signInWithPopup(auth,provider);}catch(e){$("#loginStatus").textContent=e.message;}
+  });
+  $("#logout").addEventListener("click",()=>signOut(auth));
+  $("#viewSite").addEventListener("click",()=>{location.hash="";showPublic();});
+  document.querySelectorAll(".admin-nav button").forEach(b=>b.addEventListener("click",()=>openTab(b.dataset.tab)));
+  $("#saveGeneral").addEventListener("click",async()=>{try{await saveConfig(readFields($("#tab-general"),config));}catch(e){status(e.message,true);}});
+  $("#saveMap").addEventListener("click",async()=>{try{await saveConfig(readFields($("#tab-map"),config));}catch(e){status(e.message,true);}});
+  $("#saveCalculator").addEventListener("click",async()=>{try{await saveConfig(readFields($("#tab-calculator"),config));}catch(e){status(e.message,true);}});
+  $("#saveFooter").addEventListener("click",async()=>{try{await saveConfig(readFields($("#tab-footer"),config));}catch(e){status(e.message,true);}});
+  $("#addButton").addEventListener("click",()=>{draftButtons.push({id:`item-${Date.now()}`,type:"link",label:"Novo botão",description:"",icon:"🔗",url:"https://",primary:false,visible:true});renderButtonEditors();});
+  $("#saveButtons").addEventListener("click",async()=>{try{await saveConfig({buttons:draftButtons});}catch(e){status(e.message,true);}});
+  onAuthStateChanged(auth,user=>{
+    currentUser=user;
+    if(user && user.email===ADMIN_EMAIL){fillDashboard(); if(location.hash==="#admin")showAdmin();}
+    else if(user){signOut(auth); $("#loginStatus").textContent="Esta conta Google não está autorizada como administradora.";}
+    if(location.hash==="#admin")showAdmin(); else showPublic();
+  });
+  window.addEventListener("hashchange",()=>location.hash==="#admin"?showAdmin():showPublic());
+  await loadConfig();
+</script>
 </body>
 </html>
-<!--
-                                         _.oo.
-                 _.u[[/;:,.         .odMMMMMM'
-              .o888UU[[[/;:-.  .o@P^    MMM^
-             oN88888UU[[[/;::-.        dP^
-            dNMMNN888UU[[[/;:--.   .o@P^
-           ,MMMMMMN888UU[[/;::-. o@^
-           NNMMMNN888UU[[[/~.o@P^
-           888888888UU[[[/o@^-..
-          oI8888UU[[[/o@P^:--..
-       .@^  YUU[[[/o@^;::---..
-     oMP     ^/o@P^;:::---..
-  .dMMM    .o@^ ^;::---...
- dMMMMMMM@^`       `^^^^
-YMMMUP^
- ^^
-:)
--->
