@@ -17,8 +17,8 @@
     :root{--font1:tommy-light,Arial,sans-serif;--font2:tommy-regular,Arial,sans-serif;--bege:#e0d7cc;--marrom:#634e33;--texto:#292015;--verde:#2e7d32;--verde-escuro:#0d5c2f;--raio:20px;--sombra:3px 3px 0 var(--marrom);--coluna:440px}
     *{box-sizing:border-box;margin:0;padding:0;font-family:var(--font1);-webkit-tap-highlight-color:transparent}
     html{background:var(--texto);color-scheme:light}
-    body{min-height:100vh;min-height:100dvh;padding:20px max(20px,env(safe-area-inset-right)) 20px max(20px,env(safe-area-inset-left));background:var(--texto);color:var(--texto)}
-    body:before{content:"";position:fixed;inset:-30px;z-index:-1;background-image:var(--bg-image, url("images/bg_img.webp"));background-position:center top;background-size:cover;background-repeat:no-repeat;filter:blur(var(--bg-blur,6px))}
+    body{min-height:100vh;min-height:100dvh;padding:20px max(20px,env(safe-area-inset-right)) 20px max(20px,env(safe-area-inset-left));background:transparent;color:var(--texto)}
+    body:before{content:"";position:fixed;inset:-30px;z-index:-1;pointer-events:none;background-image:var(--bg-image, url("images/bg_img.webp"));background-position:center top;background-size:cover;background-repeat:no-repeat;filter:blur(var(--bg-blur,6px))}
     a{text-decoration:none;color:inherit}
     .page{max-width:var(--coluna);margin:0 auto}
     .logo-top{display:flex;justify-content:center;align-items:center;margin-top:clamp(20px,5vh,44px)}
@@ -280,7 +280,7 @@
 
   // IMPORTANTE: troque pelo endereço Gmail que será o único administrador.
   // A mesma conta deve constar em firestore.rules.
-  const ADMIN_EMAIL = "backupagrodojair@gmail.com";
+  const ADMIN_EMAIL = "SEU_EMAIL_GOOGLE@gmail.com";
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
   const db = getFirestore(app);
@@ -336,7 +336,7 @@
     root.style.setProperty("--raio", `${Math.max(0,Math.min(40,Number(c.radius)||20))}px`);
     root.style.setProperty("--sombra", `3px 3px 0 var(--marrom)`);
     root.style.setProperty("--coluna", `${Math.max(280,Math.min(900,Number(c.contentWidth)||440))}px`);
-    root.style.setProperty("--bg-image", c.backgroundUrl ? `url("${String(c.backgroundUrl).replace(/["\\]/g,"")}")` : "none");
+    root.style.setProperty("--bg-image", c.backgroundUrl ? `url(${JSON.stringify(String(c.backgroundUrl).trim())})` : "none");
     root.style.setProperty("--bg-blur", `${Math.max(0,Math.min(30,Number(c.backgroundBlur)||0))}px`);
     $(".buttons").style.gap = `${Math.max(0,Math.min(40,Number(c.buttonGap)||0))}px`;
   }
