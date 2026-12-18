@@ -51,6 +51,22 @@
     .section-content input,.section-content select{width:100%;min-height:44px;padding:9px 11px;border:1px solid var(--marrom);border-radius:10px;font-size:16px;background:white;color:var(--texto)}
     .action-btn{width:100%;min-height:44px;margin-top:10px;border:0;border-radius:11px;background:var(--verde);color:#fff;font-size:16px;cursor:pointer;padding:10px}
     .result{margin-top:12px}
+
+    /* Cartão de perfil do Instagram */
+    .instagram-profile{display:block;position:relative;overflow:hidden;width:100%;padding:12px 12px 18px;background:var(--bege);color:var(--texto);border:2px solid var(--marrom);border-radius:var(--raio);box-shadow:var(--sombra)}
+    .instagram-collage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:clamp(145px,43vw,210px);overflow:hidden;border-radius:19px;gap:2px;background:#eee}
+    .instagram-tile{position:relative;min-width:0;overflow:hidden;background:linear-gradient(145deg,#e8dfd2,#b8a58c);display:grid;place-items:center}
+    .instagram-tile:nth-child(2){background:linear-gradient(145deg,#e8d8ca,#a48a75)}.instagram-tile:nth-child(3){background:linear-gradient(145deg,#d9d2c8,#8d8278)}
+    .instagram-tile img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
+    .instagram-tile .tile-empty{font-size:34px;opacity:.55}
+    .instagram-avatar{position:relative;z-index:2;width:68px;height:68px;margin:-35px auto 0;border:3px solid #fff;border-radius:50%;background:#c7e51d;box-shadow:0 2px 8px #0002;display:grid;place-items:center;overflow:hidden;color:#202020;font:800 27px Arial,sans-serif}
+    .instagram-avatar img{width:100%;height:100%;object-fit:cover}
+    .instagram-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;text-align:center;margin:9px 0 10px}
+    .instagram-stat strong{display:block;font:700 18px Arial,sans-serif;letter-spacing:-.5px}.instagram-stat span{display:block;color:#777;font:11px Arial,sans-serif;margin-top:3px}
+    .instagram-cta{text-align:center;font:500 16px Arial,sans-serif;margin-top:6px}.instagram-handle{text-align:center;color:#777;font:12px Arial,sans-serif;margin-top:5px}
+    .instagram-handle:before{content:'◎';font-size:14px;margin-right:4px}
+    @media(max-width:380px){.instagram-profile{padding:9px}.instagram-collage{height:140px}.instagram-avatar{width:60px;height:60px;margin-top:-31px}}
+
     .map-frame{height:240px;background:#d9cfc1;border-radius:14px;overflow:hidden}
     .map-frame iframe{width:100%;height:100%;border:0}
     .map-info{margin:12px 0 0;padding:14px;background:#ede7de;border:1px solid var(--marrom);border-radius:14px}
@@ -378,6 +394,12 @@
         section.querySelector("#calculatePet").addEventListener("click",()=>{const age=section.querySelector("#petAge").value, weight=Number(section.querySelector("#petWeight").value);const out=section.querySelector("#petResult");if(!weight||weight<=0){out.textContent="Informe um peso válido.";return;}out.textContent="Consulte nossa equipe para confirmar o produto e a dosagem adequados ao peso e à idade do animal.";});
         list.append(section); return;
       }
+      if (b.id === "instagram") {
+        const a=document.createElement("a"); a.className="instagram-profile fade"; a.style.setProperty("--i",i); a.href=safeUrl(b.url||"https://www.instagram.com/agrodojair"); a.target="_blank"; a.rel="noopener noreferrer"; a.setAttribute("aria-label",b.cta||b.label||"Instagram do Agro do Jair");
+        const photos=[b.photo1,b.photo2,b.photo3];
+        a.innerHTML=`<div class="instagram-collage">${photos.map((src,n)=>`<div class="instagram-tile">${src?`<img src="${escapeAttr(safeUrl(src))}" alt="Publicação do Instagram ${n+1}" loading="lazy" onerror="this.remove()">`:`<span class="tile-empty">${n===0?'📸':n===1?'🐾':'🌿'}</span>`}</div>`).join("")}</div><div class="instagram-avatar">${b.avatarUrl?`<img src="${escapeAttr(safeUrl(b.avatarUrl))}" alt="Foto de perfil" onerror="this.remove()">`:escapeHtml(b.avatarText||"AJ")}</div><div class="instagram-stats"><div class="instagram-stat"><strong>${escapeHtml(b.posts||"—")}</strong><span>Publicações</span></div><div class="instagram-stat"><strong>${escapeHtml(b.followers||"—")}</strong><span>Seguidores</span></div><div class="instagram-stat"><strong>${escapeHtml(b.following||"—")}</strong><span>Seguindo</span></div></div><div class="instagram-cta">${escapeHtml(b.cta||b.label||"Siga-nos no Instagram!")}</div><div class="instagram-handle">${escapeHtml(b.handle||"@agrodojair")}</div>`;
+        list.append(a); return;
+      }
       const a=document.createElement("a"); a.className="fade"; a.style.setProperty("--i",i); a.href=safeUrl(b.url||"#"); a.target="_blank"; a.rel="noopener noreferrer";
       a.innerHTML=`<div class="link-card ${b.primary?"primary":""}"><span class="link-icon">${iconMarkup(b.icon,b.id)}</span><span class="link-label">${escapeHtml(b.label)}</span>${b.description?`<span class="link-description">${escapeHtml(b.description)}</span>`:""}</div>`;
       list.append(a);
@@ -452,11 +474,12 @@
         <div class="field full"><label>Descrição complementar</label><input data-key="description"></div>
         <div class="field full" data-url-field><label>Link de destino (https://...)</label><input data-key="url"></div>
         <div class="field"><label>Botão em destaque</label><select data-key="primary"><option value="false">Não</option><option value="true">Sim</option></select></div>
+        ${b.id==="instagram"?`<div class="field full"><label>Imagem superior 1 (URL)</label><input data-key="photo1" placeholder="https://..." /></div><div class="field full"><label>Imagem superior 2 (URL)</label><input data-key="photo2" placeholder="https://..." /></div><div class="field full"><label>Imagem superior 3 (URL)</label><input data-key="photo3" placeholder="https://..." /></div><div class="field full"><label>Foto de perfil / avatar (URL)</label><input data-key="avatarUrl" placeholder="https://..." /></div><div class="field"><label>Texto do avatar se não houver foto</label><input data-key="avatarText" placeholder="AJ" /></div><div class="field"><label>Publicações</label><input data-key="posts" placeholder="—" /></div><div class="field"><label>Seguidores</label><input data-key="followers" placeholder="—" /></div><div class="field"><label>Seguindo</label><input data-key="following" placeholder="—" /></div><div class="field"><label>Texto abaixo dos números</label><input data-key="cta" placeholder="Siga-nos no Instagram!" /></div><div class="field"><label>Usuário do Instagram</label><input data-key="handle" placeholder="@agrodojair" /></div>`:""}
       </div>`;
       const type=box.querySelector('[data-key="type"]'); type.value=b.type||"link";
       box.querySelector('[data-key="visible"]').value=String(b.visible!==false);
       box.querySelector('[data-key="primary"]').value=String(!!b.primary);
-      ["label","icon","description","url"].forEach(k=>box.querySelector(`[data-key="${k}"]`).value=b[k]||"");
+      ["label","icon","description","url","photo1","photo2","photo3","avatarUrl","avatarText","posts","followers","following","cta","handle"].forEach(k=>{const el=box.querySelector(`[data-key="${k}"]`);if(el)el.value=b[k]||"";});
       const iconInput=box.querySelector('[data-key="icon"]');
       const preview=box.querySelector('[data-icon-preview]');
       function updateIconPreview(){preview.innerHTML=String(b.icon||"🔗").startsWith("legacy:")?(legacyIcons[String(b.icon).slice(7)]||"🔗"):(/^https?:\/\//i.test(String(b.icon||""))?`<img src="${escapeAttr(b.icon)}" alt="" style="width:25px;height:25px;object-fit:contain">`:escapeHtml(b.icon||"🔗"));}
