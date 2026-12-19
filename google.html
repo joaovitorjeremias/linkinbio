@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Redirecionando para o Google Maps…</title>
+  <meta name="description" content="Você está sendo redirecionado para a localização no Google Maps.">
+
+  <!-- Não indexar esta página de redirecionamento, mas permitir seguir o link -->
+  <meta name="robots" content="noindex, follow">
+
+  <!-- Envia o referrer apenas como origem ao abrir o destino -->
+  <meta name="referrer" content="origin">
+
+  <!-- Aponta o destino como URL canônica (padrão SEO para redirecionamentos) -->
+  <link rel="canonical" href="https://www.google.com/maps/place//@-30.0161747,-50.1546725,17z/data=!3m1!4b1!4m3!3m2!1s0x95180dfdda11db8f:0xe4a0af6c892095ee!12e1?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D">
+
+  <!-- 1) Redirecionamento por meta refresh (funciona sem JavaScript) -->
+  <meta http-equiv="refresh" content="0; url=https://www.google.com/maps/place//@-30.0161747,-50.1546725,17z/data=!3m1!4b1!4m3!3m2!1s0x95180dfdda11db8f:0xe4a0af6c892095ee!12e1?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D">
+
+  <style>
+    :root { color-scheme: light dark; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #f8f9fa;
+      color: #202124;
+      text-align: center;
+      padding: 1rem;
+      box-sizing: border-box;
+    }
+    @media (prefers-color-scheme: dark) {
+      body { background: #202124; color: #e8eaed; }
+      a { color: #8ab4f8; }
+    }
+    main { max-width: 28rem; }
+    .spinner {
+      width: 2.5rem; height: 2.5rem; margin: 0 auto 1rem;
+      border: 4px solid rgba(128, 128, 128, .3);
+      border-top-color: #1a73e8;
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+    a { color: #1a73e8; word-break: break-word; }
+  </style>
+
+  <!-- 2) Redirecionamento por JavaScript (location.replace não deixa a página no histórico) -->
+  <script>
+    (function () {
+      var destino = "https://www.google.com/maps/place//@-30.0161747,-50.1546725,17z/data=!3m1!4b1!4m3!3m2!1s0x95180dfdda11db8f:0xe4a0af6c892095ee!12e1?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D";
+      try {
+        window.location.replace(destino);
+      } catch (e) {
+        window.location.href = destino;
+      }
+    })();
+  </script>
+</head>
+
+<body>
+  <main role="main" aria-live="polite">
+    <div class="spinner" aria-hidden="true"></div>
+    <h1 style="font-size:1.25rem;margin:0 0 .5rem;">Redirecionando para o Google Maps…</h1>
+
+    <!-- 3) Fallback manual caso meta refresh e JavaScript sejam bloqueados -->
+    <p>
+      Se você não for redirecionado automaticamente,
+      <a href="https://www.google.com/maps/place//@-30.0161747,-50.1546725,17z/data=!3m1!4b1!4m3!3m2!1s0x95180dfdda11db8f:0xe4a0af6c892095ee!12e1?entry=ttu&amp;g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D"
+         rel="noopener noreferrer">clique aqui</a>.
+    </p>
+
+    <noscript>
+      <p>O JavaScript está desativado. Use o link acima para continuar.</p>
+    </noscript>
+  </main>
+</body>
+</html>
