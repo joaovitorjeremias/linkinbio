@@ -11,46 +11,56 @@
   <meta property="og:title" content="Agro do Jair">
   <meta property="og:description" content="Acesse nossos links úteis!">
   <meta property="og:image" content="">
-  <style>
-    @font-face{font-family:tommy-light;src:url("fonts/tommy-light.otf");font-display:swap}
+  <style>    @font-face{font-family:tommy-light;src:url("fonts/tommy-light.otf");font-display:swap}
     @font-face{font-family:tommy-regular;src:url("fonts/tommy-regular.otf");font-display:swap}
-    :root{--font1:tommy-light,Arial,sans-serif;--font2:tommy-regular,Arial,sans-serif;--bege:#e0d7cc;--marrom:#634e33;--texto:#292015;--verde:#2e7d32;--verde-escuro:#0d5c2f;--raio:20px;--sombra:3px 3px 0 var(--marrom);--coluna:440px}
-    *{box-sizing:border-box;margin:0;padding:0;font-family:var(--font1);-webkit-tap-highlight-color:transparent}
-    html{background:var(--texto);color-scheme:light}
-    body{min-height:100vh;min-height:100dvh;padding:20px max(20px,env(safe-area-inset-right)) 20px max(20px,env(safe-area-inset-left));background:transparent;color:var(--texto)}
-    body:before{content:"";position:fixed;inset:-30px;z-index:-1;pointer-events:none;background-image:var(--bg-image, url("images/bg_img.webp"));background-position:center top;background-size:cover;background-repeat:no-repeat;filter:blur(var(--bg-blur,6px))}
-    a{text-decoration:none;color:inherit}
-    .page{max-width:var(--coluna);margin:0 auto}
-    .logo-top{display:flex;justify-content:center;align-items:center;margin-top:clamp(20px,5vh,44px)}
-    .logo-wrap{width:min(220px,62vw);height:min(220px,62vw);border-radius:44px;background:var(--bege);border:3px solid var(--bege);box-shadow:0 6px 22px #0007;overflow:hidden}
-    .logo-wrap img,.logo-wrap video{width:100%;height:100%;object-fit:cover;display:block}
-    .store-info{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:14px;color:#fff;text-shadow:0 1px 3px #000b,0 0 14px #0007}
-    .info-flex{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
-    .store-info h1{font: bold clamp(2.2rem,10vw,3rem)/1.05 var(--font2)}
-    .verified{width:28px;height:28px;object-fit:contain}
-    .store-info h2{font-size:1.05rem;font-weight:400;margin-top:8px;opacity:.95}
-    .buttons{display:flex;flex-direction:column;gap:14px;margin-top:26px}
-    .link-card{display:grid;grid-template-columns:38px 1fr;align-items:center;column-gap:14px;width:100%;min-height:64px;padding:12px 16px;background:var(--bege);border:2px solid var(--marrom);border-radius:var(--raio);box-shadow:var(--sombra);color:var(--texto);font-size:19px;line-height:1.2;transition:translate .15s,box-shadow .15s;cursor:pointer}
-    .link-card .link-icon{width:38px;height:38px;display:grid;place-items:center;padding:6px;border-radius:12px;background:#634e331f;font-size:23px;overflow:hidden}
-    .link-icon img{width:100%;height:100%;object-fit:contain}.link-icon svg{width:100%;height:100%;max-width:29px;max-height:29px}.emoji-preview svg{width:27px;height:27px;max-width:100%;max-height:100%}
-    .link-card .link-label{font-family:var(--font2);overflow-wrap:anywhere}
-    .link-description{grid-column:2;margin-top:2px;font-size:14px;line-height:1.35;color:var(--texto)}
-    .link-card.primary{background:var(--verde);color:#fff;font-size:21px}
-    .link-card.primary .link-icon{background:#ffffff33}
-    .link-card.primary .link-description{color:#fff}
-    @media(hover:hover){.link-card:hover{translate:-1px -1px;box-shadow:4px 4px 0 var(--marrom)}}
-    .link-card:active{translate:3px 3px;box-shadow:0 0 0 var(--marrom)}
-    .section-card{width:100%;padding:14px;background:var(--bege);border:2px solid var(--marrom);border-radius:var(--raio);box-shadow:var(--sombra)}
-    .section-heading{display:flex;align-items:center;gap:12px;font:700 19px var(--font2);font-weight:700;cursor:pointer}
-    .section-heading .emoji{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:12px;background:#634e331f;font-size:21px}
-    .section-heading:after{content:"";margin-left:auto;width:9px;height:9px;border-right:2.5px solid var(--marrom);border-bottom:2.5px solid var(--marrom);rotate:45deg}
-    .section-card.open .section-heading:after{rotate:225deg}
-    .section-content{display:none;margin-top:14px}
-    .section-card.open .section-content{display:block}
-    .section-content label{display:block;font-size:15px;margin:10px 0 5px}
-    .section-content input,.section-content select{width:100%;min-height:44px;padding:9px 11px;border:1px solid var(--marrom);border-radius:10px;font-size:16px;background:white;color:var(--texto)}
-    .action-btn{width:100%;min-height:44px;margin-top:10px;border:0;border-radius:11px;background:var(--verde);color:#fff;font-size:16px;cursor:pointer;padding:10px}
-    .result{margin-top:12px}
+:root{--font1:tommy-light,Arial,sans-serif;--font2:tommy-regular,Arial,sans-serif;--bege:#e0d7cc;--marrom:#634e33;--texto:#292015;--verde:#2e7d32;--raio:20px;--coluna:440px;--linha:color-mix(in srgb,var(--bege),white 50%);--suave:color-mix(in srgb,var(--texto) 68%,var(--bege))}
+*{box-sizing:border-box;margin:0;padding:0;font-family:var(--font1)}
+html{background:#8d8478}
+body{min-height:100dvh;color:var(--texto);padding:24px 12px}
+body:before{content:"";position:fixed;inset:-30px;z-index:-1;background:var(--bg-image,url("images/bg_img.webp")) center/cover;filter:blur(var(--bg-blur,6px))}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+.page{max-width:calc(var(--coluna) + 60px);margin:0 auto}
+.panel{color:#fff;padding:32px 4px 16px}
+.logo-top{display:flex;justify-content:center}
+.logo-wrap{width:132px;height:132px;border-radius:50%;overflow:hidden;background:var(--bege);border:4px solid var(--bege)}
+.logo-wrap img,.logo-wrap video{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.store-info{text-align:center;margin-top:18px;text-shadow:0 1px 3px #000c,0 0 16px #0009}
+.info-flex{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
+.store-info h1{font:700 clamp(30px,8vw,38px)/1.1 var(--font2)}
+.verified{width:28px;height:28px}
+.store-info h2{font-weight:400;font-size:16px;line-height:1.45;margin-top:10px;color:#fff}
+.buttons{display:flex;flex-direction:column;gap:12px;margin-top:34px}
+.link-card,.section-card{display:block;background:var(--bege);color:var(--texto);border:1px solid var(--marrom);border-radius:14px;text-shadow:none;box-shadow:0 2px 8px #0003}
+.link-card,.section-heading{display:flex;align-items:center;gap:14px;min-height:80px;padding:9px 18px 9px 9px;border-radius:14px;cursor:pointer;transition:translate .15s,filter .15s}
+.link-card:hover,.section-heading:hover{filter:brightness(1.07);translate:0 -2px}
+.tile{width:62px;height:62px;flex:none;display:grid;place-items:center;border-radius:10px;background:var(--marrom);color:#fff;font-size:30px;overflow:hidden}
+.tile svg,.tile img{width:32px;height:32px;object-fit:contain}
+.tile[data-k=whatsapp] path,.tile[data-k=instagram] path,.tile[data-k=mapa] path,.tile[data-k=racoes] path,.tile[data-k=catalogo] path{fill:#fff}
+.tile[data-k=whatsapp]{background:#25d366}.tile[data-k=canal]{background:#128c7e}
+.tile[data-k=instagram]{background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888)}
+.tile[data-k=avalie]{background:#fff}.tile[data-k=mapa],.tile[data-k=racoes]{background:var(--verde)}
+.text{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.link-label{font:700 17px/1.25 var(--font2);overflow-wrap:anywhere}
+.link-description{font-size:14px;line-height:1.35;opacity:.75;white-space:pre-line}
+.go{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;opacity:.45}
+.open .go{rotate:90deg}
+.link-card.primary{background:var(--verde);color:#fff}.link-card.primary .link-description{opacity:.92}
+.link-card.primary .tile{background:#25d366}
+.section-content{display:none;padding:6px 14px 14px}
+.open .section-content{display:block}
+.section-content label{display:block;font-size:14px;margin:10px 0 5px}
+.section-content input,.section-content select{width:100%;height:46px;padding:0 12px;border:1px solid #0003;border-radius:8px;background:#fff;font-size:16px}
+.action-btn{width:100%;height:46px;margin-top:12px;border:0;border-radius:8px;background:var(--verde);color:#fff;font-size:16px;cursor:pointer}
+.status-loja{display:inline-flex;align-items:center;gap:9px;margin-top:12px;padding:7px 14px;background:var(--bege);color:var(--texto);border:1px solid var(--marrom);border-radius:99px;font-size:14px;text-shadow:none;--cor:#c62828}
+.status-loja.aberta{--cor:#2e7d32}
+.status-loja i{width:10px;height:10px;border-radius:50%;background:var(--cor);animation:ponto 1.6s infinite}
+@keyframes ponto{0%{box-shadow:0 0 0 0 var(--cor)}70%,100%{box-shadow:0 0 0 8px transparent}}
+.link-card.whatsapp{animation:pulsar 1.8s infinite}
+@keyframes pulsar{0%{box-shadow:0 0 0 0 #2e7d32cc}70%,100%{box-shadow:0 0 0 12px #2e7d3200}}
+.map-card{padding:8px}.map-card .map-info{padding:12px 8px 4px}
+.map-info h3{font:700 18px var(--font2)}.map-info p{font-size:14px;line-height:1.4;margin-top:4px;white-space:pre-line;opacity:.75}
+@media(prefers-reduced-motion:reduce){.status-loja i,.link-card.whatsapp{animation:none}}
 .cards-container{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
 .produto-card{position:relative;background:#fff;border-radius:16px;box-shadow:0 6px 14px #0002;text-align:center;display:flex;flex-direction:column}
 .produto-img{aspect-ratio:1;padding:12px;display:grid;place-items:center;overflow:hidden}
@@ -62,136 +72,64 @@
 .selo img{width:100%;height:auto}
 .no-result{text-align:center;line-height:1.4}
 .no-result p{background:var(--verde);color:#fff;border-radius:10px;padding:10px;margin-top:12px}
-
-    /* Cartão de perfil do Instagram */
-    .instagram-profile{display:block;position:relative;overflow:hidden;width:100%;padding:12px 12px 18px;background:var(--bege);color:var(--texto);border:2px solid var(--marrom);border-radius:var(--raio);box-shadow:var(--sombra)}
-    .instagram-collage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:clamp(145px,43vw,210px);overflow:hidden;border-radius:19px;gap:2px;background:#eee}
-    .instagram-tile{position:relative;min-width:0;overflow:hidden;background:linear-gradient(145deg,#e8dfd2,#b8a58c);display:grid;place-items:center}
-    .instagram-tile:nth-child(2){background:linear-gradient(145deg,#e8d8ca,#a48a75)}.instagram-tile:nth-child(3){background:linear-gradient(145deg,#d9d2c8,#8d8278)}
-    .instagram-tile img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
-    .instagram-tile .tile-empty{font-size:34px;opacity:.55}
-    .instagram-avatar{position:relative;z-index:2;width:68px;height:68px;margin:-35px auto 0;border:3px solid #fff;border-radius:50%;background:#c7e51d;box-shadow:0 2px 8px #0002;display:grid;place-items:center;overflow:hidden;color:#202020;font:800 27px Arial,sans-serif}
-    .instagram-avatar img{width:100%;height:100%;object-fit:cover}
-    .instagram-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;text-align:center;margin:9px 0 10px}
-    .instagram-stat strong{display:block;font:700 18px Arial,sans-serif;letter-spacing:-.5px}.instagram-stat span{display:block;color:#777;font:11px Arial,sans-serif;margin-top:3px}
-    .instagram-cta{text-align:center;font:500 16px Arial,sans-serif;margin-top:6px}.instagram-handle{text-align:center;color:#777;font:12px Arial,sans-serif;margin-top:5px}
-    .instagram-handle:before{content:'◎';font-size:14px;margin-right:4px}
-    @media(max-width:380px){.instagram-profile{padding:9px}.instagram-collage{height:140px}.instagram-avatar{width:60px;height:60px;margin-top:-31px}}
-
-    .map-frame{height:240px;background:#d9cfc1;border-radius:14px;overflow:hidden}
-    .map-frame iframe{width:100%;height:100%;border:0}
-    .map-info{margin:12px 0 0;padding:14px;background:#ede7de;border:1px solid var(--marrom);border-radius:14px}
-    .map-info h3{font:22px var(--font2)}
-    .map-info p{font-size:14px;line-height:1.4;margin-top:4px;white-space:pre-line}
-    .map-info a{display:block;text-align:center;margin-top:12px;padding:12px;background:var(--verde);color:white;border-radius:10px}
-    footer{text-align:center;margin:28px 0;padding-bottom:env(safe-area-inset-bottom);font-size:14px;color:white;text-shadow:0 1px 3px #000b;opacity:.45}
-    .fade{animation:fade .65s both;animation-delay:calc(var(--i,0)*65ms)}
-    @keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-    #loading{color:white;text-align:center;margin:30px 0}
-    .admin-entry{position:fixed;right:10px;bottom:10px;z-index:10;opacity:.12;color:white;font-size:11px}
-    .admin-entry:hover{opacity:.8}
-    /* Admin */
-    #adminApp{display:none;max-width:1050px;margin:0 auto;color:#f8f5ef}
-    .admin-shell{background:#201a14;border:1px solid #66543d;border-radius:18px;padding:20px;box-shadow:0 12px 45px #0008}
-    .admin-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
-    .admin-top h1{font:25px var(--font2);color:#fff}
-    .admin-sub{color:#c9bca9;font-size:13px;margin-top:4px}
-    .admin-grid{display:grid;grid-template-columns:220px 1fr;gap:18px}
-    .admin-nav{display:flex;flex-direction:column;gap:8px}
-    .admin-nav button,.admin-btn{border:1px solid #6c5941;background:#34291e;color:#f8f5ef;border-radius:10px;padding:11px;text-align:left;cursor:pointer;font-size:14px}
-    .admin-nav button.active{background:#715637}
-    .admin-panel{background:#2b231b;border:1px solid #584630;border-radius:13px;padding:16px;min-width:0}
-    .admin-panel h2{font:20px var(--font2);margin-bottom:14px}
-    .admin-panel h3{font-size:15px;margin:18px 0 8px;color:#e8d6bd}
-    .admin-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-    .field{min-width:0}.field.full{grid-column:1/-1}
-    .field label{display:block;font-size:12px;color:#d5c7b4;margin-bottom:5px}
-    .field input,.field textarea,.field select{width:100%;padding:10px;border:1px solid #786348;border-radius:8px;background:#f8f5ef;color:#241d16;font:14px Arial,sans-serif;min-width:0}
-    .field textarea{min-height:75px;resize:vertical}
-    .admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-    .admin-btn.primary{background:#2e7d32;border-color:#2e7d32}.admin-btn.danger{background:#7d3028;border-color:#7d3028}.admin-btn:disabled{opacity:.5;cursor:not-allowed}
-    .item-editor{border:1px solid #66543d;border-radius:11px;padding:12px;margin:10px 0;background:#241d16}
-    .item-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
-    .item-head strong{font-size:14px}
-    .item-controls{display:flex;gap:5px;flex-wrap:wrap}
-    .item-controls button{border:1px solid #786348;background:#493a2a;color:#fff;border-radius:7px;padding:6px 9px;cursor:pointer}
-    .status{font-size:13px;color:#d8c6ad;margin-top:10px;min-height:18px}
-    .login-card{max-width:430px;margin:12vh auto;background:#201a14;border:1px solid #66543d;border-radius:16px;padding:25px;color:#fff;text-align:center}
-    .login-card h1{font:25px var(--font2);margin-bottom:8px}.login-card p{color:#c9bca9;margin-bottom:18px;font-size:14px}
-    .login-card button{background:#fff;color:#222;border:0;border-radius:9px;padding:12px 18px;font-size:15px;cursor:pointer}
-    .hidden{display:none!important}
-    @media(max-width:720px){.admin-grid{grid-template-columns:1fr}.admin-nav{display:grid;grid-template-columns:repeat(2,1fr)}.admin-form{grid-template-columns:1fr}.field.full{grid-column:auto}.admin-shell{padding:12px}}
-
-    /* Painel renovado: visual leve, organizado e responsivo */
-    #adminApp{max-width:1180px;margin:0 auto;padding:clamp(8px,2vw,24px);color:#f8f5ef;font-family:Inter,Arial,sans-serif}
-    #adminApp *{font-family:Inter,Arial,sans-serif}
-    .admin-shell{background:linear-gradient(145deg,#211a13f5,#17130ff7);border:1px solid #ffffff18;border-radius:26px;padding:clamp(16px,2.5vw,30px);box-shadow:0 24px 80px #0009;backdrop-filter:blur(18px);animation:adminEnter .45s cubic-bezier(.2,.8,.2,1) both}
-    @keyframes adminEnter{from{opacity:0;transform:translateY(16px) scale(.99)}to{opacity:1;transform:none}}
-    .admin-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid #ffffff13}
-    .admin-top h1{font:700 clamp(23px,3vw,30px)/1.15 var(--font2);letter-spacing:-.5px;color:#fff}
-    .admin-sub{color:#bdb09f;font-size:13px;line-height:1.55;margin-top:6px}
-    .admin-top .admin-sub:before{content:'●';color:#7fc68a;margin-right:7px;font-size:10px}
-    .admin-grid{display:grid;grid-template-columns:230px minmax(0,1fr);gap:20px;align-items:start}
-    .admin-nav{display:flex;flex-direction:column;gap:7px;position:sticky;top:18px;padding:9px;background:#ffffff08;border:1px solid #ffffff10;border-radius:18px}
-    .admin-nav button,.admin-btn{border:1px solid transparent;background:transparent;color:#d8cbbb;border-radius:12px;padding:12px 14px;text-align:left;cursor:pointer;font-size:13px;font-weight:600;transition:background .2s,border .2s,color .2s,transform .2s,box-shadow .2s}
-    .admin-nav button{display:flex;align-items:center;gap:10px;min-height:46px}
-    .admin-nav button:before{font-size:17px;opacity:.9}
-    .admin-nav button[data-tab="general"]:before{content:'✦'} .admin-nav button[data-tab="buttons"]:before{content:'▤'} .admin-nav button[data-tab="map"]:before{content:'⌖'} .admin-nav button[data-tab="calculator"]:before{content:'✳'} .admin-nav button[data-tab="footer"]:before{content:'⚙'}
-    .admin-nav button:hover{background:#ffffff0c;color:#fff;transform:translateX(2px)}
-    .admin-nav button.active{background:linear-gradient(100deg,#80613c55,#b18b5730);border-color:#c4a06b55;color:#fff;box-shadow:inset 3px 0 #d6b27c}
-    .admin-panel{background:#ffffff08;border:1px solid #ffffff13;border-radius:20px;padding:clamp(16px,2.2vw,26px);min-width:0;min-height:490px}
-    .admin-panel h2{font:700 22px var(--font2);margin-bottom:7px;color:#fff;letter-spacing:-.3px}
-    .admin-panel h3{font-size:14px;margin:20px 0 9px;color:#e8d6bd}
-    .admin-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-    .field{min-width:0}.field.full{grid-column:1/-1}
-    .field label{display:block;font-size:11px;color:#cdbda8;margin-bottom:7px;font-weight:700;letter-spacing:.35px;text-transform:uppercase}
-    .field input,.field textarea,.field select{width:100%;padding:12px 13px;border:1px solid #ffffff20;border-radius:11px;background:#17130f;color:#fff;font:14px Arial,sans-serif;min-width:0;outline:none;transition:border .2s,box-shadow .2s,background .2s}
-    .field input:focus,.field textarea:focus,.field select:focus{border-color:#c6a16c;box-shadow:0 0 0 3px #c6a16c24;background:#211a13}
-    .field input[type=color]{height:44px;padding:5px;cursor:pointer}.field textarea{min-height:86px;resize:vertical}
-    .admin-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
-    .admin-btn{background:#ffffff0c;border-color:#ffffff20;padding:11px 15px;text-align:center}
-    .admin-btn:hover{background:#ffffff18;border-color:#ffffff35;transform:translateY(-1px)}
-    .admin-btn.primary{background:linear-gradient(135deg,#39834b,#246536);border-color:#4d9b60;color:#fff;box-shadow:0 5px 16px #1b6b3433}.admin-btn.primary:hover{box-shadow:0 8px 22px #1b6b3455}
-    .admin-btn.danger{background:#8b352c22;border-color:#b9584c66;color:#ffb6ac}.admin-btn:disabled{opacity:.5;cursor:not-allowed}
-    .item-editor{position:relative;border:1px solid #ffffff18;border-radius:17px;padding:17px;margin:13px 0;background:linear-gradient(145deg,#ffffff0c,#ffffff05);transition:border .2s,box-shadow .2s,transform .2s;overflow:visible}
-    .item-editor:hover{border-color:#c4a06b66;box-shadow:0 10px 28px #0002}
-    .item-editor.dragging{opacity:.42;transform:scale(.985);border:1px dashed #e5bd82}
-    .item-editor.drop-target{border-color:#d5b17d;box-shadow:0 0 0 3px #d5b17d22;transform:translateY(-3px)}
-    .item-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
-    .item-head strong{font-size:14px;color:#fff;display:flex;align-items:center;gap:9px}
-    .item-head strong:before{content:'⋮⋮';font-size:16px;letter-spacing:-3px;color:#c9a675;cursor:grab;margin-right:4px}
-    .item-controls{display:flex;gap:5px;flex-wrap:wrap}
-    .item-controls button{border:1px solid #ffffff1b;background:#ffffff0b;color:#eee1d0;border-radius:9px;padding:7px 10px;cursor:pointer;font-size:12px;transition:.18s}
-    .item-controls button:hover{background:#ffffff1b;transform:translateY(-1px)}
-    .item-controls button[data-action=delete]:hover{background:#9e392e55;border-color:#c75b4f}
-    .item-icon-row{display:flex;gap:8px;align-items:center}.item-icon-row input{flex:1;min-width:0}
-    .emoji-preview{width:45px;height:43px;flex:none;display:grid;place-items:center;border:1px solid #ffffff20;border-radius:11px;background:#ffffff0d;font-size:24px}
-    .emoji-open{white-space:nowrap!important}
-    .emoji-picker{margin-top:10px;padding:12px;border:1px solid #ffffff20;border-radius:14px;background:#17130f;box-shadow:0 14px 35px #0007;animation:adminEnter .18s ease both}
-    .emoji-picker[hidden]{display:none}.emoji-picker input{width:100%;padding:10px;border-radius:9px;border:1px solid #ffffff20;background:#ffffff0c;color:#fff;margin-bottom:9px}
-    .emoji-cats{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px}.emoji-cats button{border:1px solid #ffffff18;background:#ffffff0a;color:#fff;border-radius:8px;padding:6px 9px;cursor:pointer}
-    .emoji-cats button.active{background:#85633e;border-color:#c5a06d}
-    .emoji-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;max-height:180px;overflow:auto}
-    .emoji-grid button{border:0;background:transparent;border-radius:8px;font-size:23px;aspect-ratio:1;cursor:pointer;transition:background .15s,transform .15s}.emoji-grid button:hover{background:#ffffff18;transform:scale(1.16)}
-    .status{font-size:13px;color:#c9b99f;margin-top:13px;min-height:18px}
-    .login-card{max-width:460px;margin:12vh auto;background:linear-gradient(145deg,#261e16,#17130f);border:1px solid #ffffff20;border-radius:24px;padding:32px;color:#fff;text-align:center;box-shadow:0 25px 80px #0009;animation:adminEnter .45s ease both}
-    .login-card h1{font:700 26px var(--font2);margin-bottom:9px}.login-card p{color:#c9bca9;margin-bottom:18px;font-size:14px;line-height:1.5}
-    .login-card button{background:linear-gradient(135deg,#fff,#e9e3d9);color:#222;border:0;border-radius:12px;padding:13px 20px;font-size:15px;font-weight:700;cursor:pointer;transition:transform .2s,box-shadow .2s}.login-card button:hover{transform:translateY(-2px);box-shadow:0 8px 22px #0005}
-    @media(max-width:760px){#adminApp{padding:8px}.admin-grid{grid-template-columns:1fr}.admin-nav{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.admin-nav button{font-size:12px;padding:10px;min-height:42px}.admin-nav button:before{font-size:15px}.admin-panel{min-height:0}.admin-shell{padding:14px}.item-editor{padding:12px}.item-head{align-items:flex-start;flex-direction:column}.emoji-grid{grid-template-columns:repeat(7,minmax(0,1fr))}}
-    @media(max-width:440px){.admin-form{grid-template-columns:1fr}.field.full{grid-column:auto}.admin-top{align-items:flex-start}.admin-top .admin-actions{width:100%;margin-top:0}.admin-top .admin-btn{flex:1}.emoji-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
-    @media(prefers-reduced-motion:reduce){#adminApp *,#adminApp *:before{animation:none!important;transition:none!important}}
-
-  </style>
+.map-frame{height:220px;border-radius:10px;overflow:hidden;background:#d9cfc1}
+.map-frame iframe{width:100%;height:100%;border:0}
+.map-info a{display:block;text-align:center;margin-top:12px;padding:13px;background:var(--verde);color:#fff;border-radius:8px}
+footer{text-align:center;margin-top:28px;font-size:13px;color:#fff;text-shadow:0 1px 3px #000c}
+#loading{color:#fff;text-align:center;margin:30px}
+.admin-entry{position:fixed;right:10px;bottom:8px;color:#fff;opacity:.25;font-size:11px}
+.hidden{display:none!important}
+/* Painel */
+#adminApp{display:none;max-width:1240px;margin:0 auto;--a:#634e33;--t:#292015}
+#adminApp *{font-family:system-ui,sans-serif}
+.login-card,.admin-shell{background:#f3eee7;color:var(--t);border-radius:20px;box-shadow:0 24px 60px #0007}
+.login-card{max-width:420px;margin:12vh auto;padding:32px;text-align:center}
+.login-card h1{font-size:22px}.login-card p{margin:10px 0 18px;font-size:14px}
+.login-card button{padding:12px 20px;border:1px solid #0002;border-radius:10px;background:#fff;font-weight:600;cursor:pointer}
+.admin-top{position:sticky;top:0;z-index:5;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:16px 20px;background:#e0d7cc;border-radius:20px 20px 0 0}
+.admin-top h1{font-size:19px}.admin-sub{font-size:13px;color:#6b5d4b;line-height:1.5}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.admin-btn{padding:10px 14px;border:1px solid #0002;border-radius:10px;background:#fff;color:var(--t);font-weight:600;font-size:13px;cursor:pointer}
+.admin-btn.primary{background:#2e7d32;border-color:#2e7d32;color:#fff}
+.status{font-size:13px;font-weight:600}
+.admin-grid{display:grid;grid-template-columns:180px minmax(0,1fr) 320px;gap:20px;padding:20px;align-items:start}
+.admin-nav{display:flex;flex-direction:column;gap:4px;position:sticky;top:90px}
+.admin-nav button{text-align:left;padding:11px 14px;border:0;border-radius:10px;background:none;color:var(--t);font-size:14px;cursor:pointer}
+.admin-nav button.active{background:var(--a);color:#fff;font-weight:600}
+.admin-panel h2{font-size:18px;margin-bottom:14px}
+.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:#fff;border-radius:14px;padding:16px}
+.field{min-width:0}.field.full{grid-column:1/-1}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;min-height:42px;padding:9px 11px;border:1px solid #d5cbbd;border-radius:8px;background:#fff;font-size:14px}
+.field input[type=color]{padding:4px}
+.item-editor{background:#fff;border-radius:14px;margin:10px 0;border:2px solid transparent}
+.item-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;cursor:grab;flex-wrap:wrap;touch-action:none}
+.item-head strong{flex:1;cursor:pointer;font-size:14px;min-width:150px}
+.item-head strong:before{content:"▸ ";color:var(--a)}.item-editor.open strong:before{content:"▾ "}
+.item-editor:not(.open)>.admin-form{display:none}
+.item-controls,.item-icon-row,.emoji-cats{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.item-controls button,.emoji-open,.emoji-cats button{padding:6px 10px;border:1px solid #d5cbbd;border-radius:8px;background:#fff;font-size:12px;cursor:pointer}
+.item-icon-row input{flex:1;width:0}
+.emoji-preview{width:42px;height:42px;display:grid;place-items:center;background:#f3eee7;border-radius:8px;font-size:22px}.emoji-preview svg{width:26px;height:26px}
+.emoji-picker{margin-top:8px}.emoji-picker[hidden]{display:none}
+.emoji-grid{display:grid;grid-template-columns:repeat(8,1fr);max-height:170px;overflow:auto}.emoji-grid button{height:40px;display:grid;place-items:center;border:0;border-radius:8px;background:none;cursor:pointer}.emoji-grid button:hover{background:#e0d7cc}.emoji-grid svg,.emoji-grid img{width:24px;height:24px}.emoji-preview img{width:26px;height:26px}
+.dragging{opacity:.45}.drop-target{border-color:var(--a)}
+.preview{position:sticky;top:90px;height:calc(100vh - 110px);overflow:auto;border-radius:24px;background:#8d8478 var(--bg-image,url("images/bg_img.webp")) center/cover;padding:10px;pointer-events:auto}
+.preview .panel{padding:28px 6px 14px}.preview a{pointer-events:none}.preview .fade{animation:none}
+@media(max-width:1000px){.admin-grid{grid-template-columns:1fr}.admin-nav{position:static;flex-direction:row;flex-wrap:wrap}.preview{position:static;height:560px}}
+@media(max-width:560px){body{padding:8px}.admin-grid{padding:10px}.admin-form{grid-template-columns:1fr}.field.full{grid-column:auto}.admin-top{position:static}}
+</style>
 </head>
 <body>
   <main id="publicApp" class="page">
     <div id="loading">Carregando Agro do Jair...</div>
-    <div id="publicContent" class="hidden">
+    <div id="publicContent" class="panel hidden">
       <header>
         <div class="logo-top" id="logoArea"></div>
         <div class="store-info fade">
           <div class="info-flex"><h1 id="siteName"></h1><img id="verifiedBadge" class="verified" alt="Verificado"></div>
           <h2 id="siteSubtitle"></h2>
+<div class="status-loja" role="status"><i></i><span></span></div>
         </div>
       </header>
       <main class="buttons" id="siteButtons"></main>
@@ -210,16 +148,16 @@
     </div>
     <div id="dashboard" class="admin-shell hidden">
       <div class="admin-top">
-        <div><h1>Seu link na bio ✨</h1><div class="admin-sub" id="adminIdentity"></div></div>
-        <div class="admin-actions"><button class="admin-btn" id="viewSite">Visualizar site</button><button class="admin-btn" id="logout">Sair</button></div>
-      </div>
-      <div class="admin-grid">
+<div><h1>Editar link na bio</h1><div class="admin-sub" id="adminIdentity"></div></div>
+<div class="admin-actions"><span class="status" id="saveStatus" aria-live="polite"></span><button class="admin-btn" id="viewSite">Ver site</button><button class="admin-btn" id="logout">Sair</button><button class="admin-btn primary" id="saveAll">Salvar alterações</button></div>
+</div>
+<div class="admin-grid">
         <nav class="admin-nav">
-          <button class="active" data-tab="general">Geral e aparência</button>
-          <button data-tab="buttons">Botões e seções</button>
-          <button data-tab="map">Mapa e endereço</button>
+          <button class="active" data-tab="general">Aparência</button>
+          <button data-tab="buttons">Botões</button>
+          <button data-tab="map">Mapa</button>
           <button data-tab="calculator">Calculadora</button>
-          <button data-tab="footer">Rodapé e SEO</button>
+          <button data-tab="footer">Rodapé e busca</button>
         </nav>
         <div class="admin-panel">
           <section class="tab" id="tab-general">
@@ -240,13 +178,13 @@
               <div class="field"><label>Raio dos cantos (px)</label><input type="number" min="0" max="40" data-path="radius"></div>
               <div class="field"><label>Espaço entre botões (px)</label><input type="number" min="0" max="40" data-path="buttonGap"></div>
             </div>
-            <div class="admin-actions"><button class="admin-btn primary" id="saveGeneral">Salvar alterações</button></div>
+            
           </section>
           <section class="tab hidden" id="tab-buttons">
             <h2>Botões e seções</h2>
-            <p class="admin-sub">Personalize cada cartão. Arraste pelo cabeçalho para mudar a ordem, ou use os controles. Escolha um ícone antigo ou abra o teclado de emojis.</p>
+            <p class="admin-sub">Personalize cada cartão. Arraste pelo cabeçalho para mudar a ordem, ou use os controles. Escolha o ícone de cada botão.</p>
             <div id="buttonEditors"></div>
-            <div class="admin-actions"><button class="admin-btn" id="addButton">+ Adicionar botão/seção</button><button class="admin-btn primary" id="saveButtons">Salvar botões</button></div>
+            <div class="admin-actions"><button class="admin-btn" id="addButton">+ Adicionar botão/seção</button></div>
           </section>
           <section class="tab hidden" id="tab-map">
             <h2>Mapa e endereço</h2>
@@ -257,14 +195,14 @@
               <div class="field full"><label>URL do botão "Como chegar"</label><input data-path="map.directionsUrl"></div>
               <div class="field"><label>Texto do botão</label><input data-path="map.directionsLabel"></div>
             </div>
-            <div class="admin-actions"><button class="admin-btn primary" id="saveMap">Salvar mapa</button></div>
+            
           </section>
           <section class="tab hidden" id="tab-calculator">
             <h2>Calculadora</h2>
             <p class="admin-sub">A calculadora é uma seção especial. Você pode alterar sua apresentação. A lógica de cálculo continua sendo definida no código do app.</p>
             <div class="admin-form">
               <div class="field"><label>Título</label><input data-path="calculator.title"></div>
-              <div class="field"><label>Ícone (emoji ou texto)</label><input data-path="calculator.icon"></div>
+              <div class="field"><label>Ícone</label><select data-path="calculator.icon"><option value="svg:pata">pata</option><option value="svg:link">link</option><option value="svg:megafone">megafone</option><option value="svg:loja">loja</option><option value="svg:sacola">sacola</option><option value="svg:telefone">telefone</option><option value="svg:estrela">estrela</option><option value="svg:coracao">coracao</option><option value="svg:caminhao">caminhao</option></select></div>
               <div class="field full"><label>Texto de orientação</label><textarea data-path="calculator.description"></textarea></div>
               <div class="field"><label>Rótulo do campo de idade</label><input data-path="calculator.ageLabel"></div>
               <div class="field"><label>Opção 1</label><input data-path="calculator.ageOption1"></div>
@@ -272,7 +210,7 @@
               <div class="field"><label>Rótulo do peso</label><input data-path="calculator.weightLabel"></div>
               <div class="field"><label>Texto do botão calcular</label><input data-path="calculator.calculateLabel"></div>
             </div>
-            <div class="admin-actions"><button class="admin-btn primary" id="saveCalculator">Salvar calculadora</button></div>
+            
           </section>
           <section class="tab hidden" id="tab-footer">
             <h2>Rodapé e SEO</h2>
@@ -283,11 +221,12 @@
               <div class="field full"><label>Descrição da página (SEO)</label><textarea data-path="seo.description"></textarea></div>
               <div class="field full"><label>Imagem de compartilhamento (Open Graph)</label><input data-path="seo.image"></div>
             </div>
-            <div class="admin-actions"><button class="admin-btn primary" id="saveFooter">Salvar rodapé e SEO</button></div>
+            
           </section>
-          <div class="status" id="saveStatus" aria-live="polite"></div>
+          
         </div>
-      </div>
+      <aside class="preview" id="preview" aria-label="Prévia da página"></aside>
+</div>
     </div>
   </section>
 
@@ -327,13 +266,13 @@
       {id:"catalogo",type:"link",label:"Catálogo Online",description:"",icon:"legacy:catalogo",url:"https://agrodojair.comercio.net.br/#/catalogo",primary:false,visible:true},
       {id:"racoes",type:"link",label:"Diferença entre as rações!",description:"Saiba a diferença entre Standard, Premium, Premium Especial e Super Premium!",icon:"legacy:racoes",url:"https://www.instagram.com/p/DbWWhcCmURD/?img_index=1",primary:false,visible:true},
       {id:"instagram",type:"link",label:"Nos siga no Instagram!",description:"",icon:"legacy:instagram",url:"https://www.instagram.com/agrodojair",primary:false,visible:true},
-      {id:"calculadora",type:"calculator",label:"Calculadora de Antipulgas e Carrapatos",description:"",icon:"💊",visible:true},
+      {id:"calculadora",type:"calculator",label:"Calculadora de Antipulgas e Carrapatos",description:"",icon:"svg:pata",visible:true},
       {id:"canal",type:"link",label:"Canal de ofertas no WhatsApp!",description:"",icon:"legacy:canal",url:"https://whatsapp.com/channel/0029VaAhafn6mYPSyvYMOx1E",primary:false,visible:true},
       {id:"avalie",type:"link",label:"Nos avalie no Google!",description:"",icon:"legacy:avalie",url:"https://g.page/r/Ce6VIIlsr6DkEBM/review",primary:false,visible:true},
       {id:"mapa",type:"map",label:"Localização",description:"",icon:"legacy:mapa",visible:true}
     ],
     map:{title:"Agro do Jair",address:"R. Cristóvão Colombo, 845\nSão Francisco 2, Tramandaí - RS",embedUrl:"https://maps.google.com/maps?q=R.%20Crist%C3%B3v%C3%A3o%20Colombo,%20845,%20Tramanda%C3%AD&t=&z=15&ie=UTF8&iwloc=&output=embed",directionsUrl:"https://www.google.com/maps/dir/?api=1&destination=R.%20Crist%C3%B3v%C3%A3o%20Colombo,%20845,%20Tramanda%C3%AD",directionsLabel:"Como chegar →"},
-    calculator:{title:"Calculadora de Antipulgas e Carrapatos",icon:"💊",description:"Informe a idade e o peso aproximado do animal.",ageLabel:"Idade:",ageOption1:"Mais de 2 meses",ageOption2:"Menos de 2 meses",weightLabel:"Peso aproximado (kg):",calculateLabel:"Calcular"},
+    calculator:{title:"Calculadora de Antipulgas e Carrapatos",icon:"svg:pata",description:"Informe a idade e o peso aproximado do animal.",ageLabel:"Idade:",ageOption1:"Mais de 2 meses",ageOption2:"Menos de 2 meses",weightLabel:"Peso aproximado (kg):",calculateLabel:"Calcular"},
     footer:{text:"© Agro do Jair",url:"https://github.com/joaovitorjeremias"},
     seo:{title:"Agro do Jair | Agropecuária em Tramandaí - RS",description:"Agro do Jair - Agropecuária em Tramandaí - RS. Acesse nossos links úteis!",image:""}
   };
@@ -344,6 +283,12 @@
 
   const $ = s => document.querySelector(s);
   const clone = x => JSON.parse(JSON.stringify(x));
+  const DESCRICOES = {
+    whatsapp:"Tire dúvidas e faça seu pedido", catalogo:"Veja os produtos da loja",
+    racoes:"Standard, Premium, Premium Especial e Super Premium", instagram:"@agrodojair",
+    canal:"Acompanhe as ofertas", avalie:"Conte como foi sua experiência"
+  };
+  const comDescricao = lista => lista.map(b=>({...b, description: b.description || DESCRICOES[b.id] || ""}));
   function mergeDefaults(saved) {
     const result = {...clone(defaults), ...(saved || {})};
     for (const key of ["map","calculator","footer","seo"]) result[key] = {...clone(defaults[key]), ...(saved?.[key] || {})};
@@ -369,11 +314,23 @@
     $(".buttons").style.gap = `${Math.max(0,Math.min(40,Number(c.buttonGap)||0))}px`;
   }
   const legacyIcons = {"whatsapp": "<svg aria-hidden=\"true\" clip-rule=\"evenodd\" fill-rule=\"evenodd\" focusable=\"false\" image-rendering=\"optimizeQuality\" shape-rendering=\"geometricPrecision\" text-rendering=\"geometricPrecision\" viewbox=\"0 0 510 512.459\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M435.689 74.468C387.754 26.471 324 .025 256.071 0 116.098 0 2.18 113.906 2.131 253.916c-.024 44.758 11.677 88.445 33.898 126.946L0 512.459l134.617-35.311c37.087 20.238 78.85 30.891 121.345 30.903h.109c139.949 0 253.88-113.917 253.928-253.928.024-67.855-26.361-131.645-74.31-179.643v-.012zm-179.618 390.7h-.085c-37.868-.011-75.016-10.192-107.428-29.417l-7.707-4.577-79.886 20.953 21.32-77.889-5.017-7.987c-21.125-33.605-32.29-72.447-32.266-112.322.049-116.366 94.729-211.046 211.155-211.046 56.373.025 109.364 22.003 149.214 61.903 39.853 39.888 61.781 92.927 61.757 149.313-.05 116.377-94.728 211.058-211.057 211.058v.011zm115.768-158.067c-6.344-3.178-37.537-18.52-43.358-20.639-5.82-2.119-10.044-3.177-14.27 3.178-4.225 6.357-16.388 20.651-20.09 24.875-3.702 4.238-7.403 4.762-13.747 1.583-6.343-3.178-26.787-9.874-51.029-31.487-18.86-16.827-31.597-37.598-35.297-43.955-3.702-6.355-.39-9.789 2.775-12.943 2.849-2.848 6.344-7.414 9.522-11.116s4.225-6.355 6.343-10.581c2.12-4.238 1.06-7.937-.522-11.117-1.584-3.177-14.271-34.409-19.568-47.108-5.151-12.37-10.385-10.69-14.269-10.897-3.703-.183-7.927-.219-12.164-.219s-11.105 1.582-16.925 7.939c-5.82 6.354-22.209 21.709-22.209 52.927 0 31.22 22.733 61.405 25.911 65.642 3.177 4.237 44.745 68.318 108.389 95.812 15.135 6.538 26.957 10.446 36.175 13.368 15.196 4.834 29.027 4.153 39.96 2.52 12.19-1.825 37.54-15.353 42.824-30.172 5.283-14.818 5.283-27.529 3.701-30.172-1.582-2.641-5.819-4.237-12.163-7.414l.011-.024z\" fill=\"#111B21\"></path></svg>", "catalogo": "<svg aria-hidden=\"true\" data-name=\"Layer 1\" focusable=\"false\" id=\"Layer_1\" viewbox=\"0 0 128.12 106.26\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M6.45,30.68h14a7.88,7.88,0,0,1,1-1.66L41.68,3.23a7.89,7.89,0,1,1,12.44,9.71L40.22,30.68H88.08L74,12.75A7.89,7.89,0,0,1,86.47,3L106.65,28.8a8,8,0,0,1,1.1,1.88h13.92a6.45,6.45,0,0,1,6.45,6.45V51a6.45,6.45,0,0,1-1.89,4.55h0a6.41,6.41,0,0,1-4.54,1.89H117l-2.27,43.13a6.11,6.11,0,0,1-1.74,4h0a5.66,5.66,0,0,1-4,1.68H21.57a5.52,5.52,0,0,1-3.78-1.48l-.2-.17a6.5,6.5,0,0,1-1.79-3.88L11.25,57.47H6.45A6.45,6.45,0,0,1,0,51V37.13a6.45,6.45,0,0,1,6.45-6.45ZM79.34,64.26h8.17a.89.89,0,0,1,.88.89V92.1a.89.89,0,0,1-.88.89H79.34a.88.88,0,0,1-.88-.89V65.15a.88.88,0,0,1,.88-.89ZM60,64.26h8.16a.89.89,0,0,1,.89.89V92.1a.89.89,0,0,1-.89.89H60a.89.89,0,0,1-.89-.89V65.15a.89.89,0,0,1,.89-.89Zm-19.37,0h8.17a.88.88,0,0,1,.88.89V92.1a.88.88,0,0,1-.88.89H40.61a.89.89,0,0,1-.88-.89V65.15a.89.89,0,0,1,.88-.89Zm71.12-6.79H16.54L21,100.2a1.12,1.12,0,0,0,.29.67l.05,0a.31.31,0,0,0,.19.06H109a.43.43,0,0,0,.3-.12h0a.78.78,0,0,0,.22-.52l2.26-42.86ZM121.67,36H6.45a1.18,1.18,0,0,0-1.17,1.17V51a1.2,1.2,0,0,0,1.17,1.17H121.67a1.14,1.14,0,0,0,.82-.34h0a1.14,1.14,0,0,0,.34-.82V37.13A1.18,1.18,0,0,0,121.67,36Z\"></path></svg>", "racoes": "<svg aria-hidden=\"true\" focusable=\"false\" height=\"100\" viewbox=\"0 0 48 48\" width=\"100\" x=\"0px\" xmlns=\"http://www.w3.org/2000/svg\" y=\"0px\">\n<path d=\"M 24 4 C 12.972066 4 4 12.972074 4 24 C 4 35.027926 12.972066 44 24 44 C 35.027934 44 44 35.027926 44 24 C 44 12.972074 35.027934 4 24 4 z M 24 7 C 33.406615 7 41 14.593391 41 24 C 41 33.406609 33.406615 41 24 41 C 14.593385 41 7 33.406609 7 24 C 7 14.593391 14.593385 7 24 7 z M 24 14 A 2 2 0 0 0 24 18 A 2 2 0 0 0 24 14 z M 23.976562 20.978516 A 1.50015 1.50015 0 0 0 22.5 22.5 L 22.5 33.5 A 1.50015 1.50015 0 1 0 25.5 33.5 L 25.5 22.5 A 1.50015 1.50015 0 0 0 23.976562 20.978516 z\"></path>\n</svg>", "instagram": "<svg aria-hidden=\"true\" class=\"bi bi-instagram\" fill=\"black\" focusable=\"false\" height=\"28\" viewbox=\"0 0 16 16\" width=\"28\" xmlns=\"http://www.w3.org/2000/svg\">\n<path d=\"M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334\"></path>\n</svg>", "avalie": "<svg aria-hidden=\"true\" fill=\"none\" focusable=\"false\" viewbox=\"0 0 16 16\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M14.9 8.161c0-.476-.039-.954-.121-1.422h-6.64v2.695h3.802a3.24 3.24 0 01-1.407 2.127v1.75h2.269c1.332-1.22 2.097-3.02 2.097-5.15z\" fill=\"#4285F4\"></path><path d=\"M8.14 15c1.898 0 3.499-.62 4.665-1.69l-2.268-1.749c-.631.427-1.446.669-2.395.669-1.836 0-3.393-1.232-3.952-2.888H1.85v1.803A7.044 7.044 0 008.14 15z\" fill=\"#34A853\"></path><path d=\"M4.187 9.342a4.17 4.17 0 010-2.68V4.859H1.849a6.97 6.97 0 000 6.286l2.338-1.803z\" fill=\"#FBBC04\"></path><path d=\"M8.14 3.77a3.837 3.837 0 012.7 1.05l2.01-1.999a6.786 6.786 0 00-4.71-1.82 7.042 7.042 0 00-6.29 3.858L4.186 6.66c.556-1.658 2.116-2.89 3.952-2.89z\" fill=\"#EA4335\"></path></svg>", "canal": "<img src=\"images/whatsapp-channel.png\" alt=\"\" style=\"width:30px;height:30px;object-fit:contain\">", "mapa": "<svg aria-hidden=\"true\" focusable=\"false\" viewbox=\"0 0 16 16\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6\"></path></svg>"};
+  const ICONES = {
+    pata:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="10" r="2"/><circle cx="10" cy="6" r="2"/><circle cx="14" cy="6" r="2"/><circle cx="18" cy="10" r="2"/><path d="M12 11c-3 0-6 4-6 6.5 0 3 3 2.500 6 1.500 3 1 6 1.500 6-1.500 0-2.500-3-6.500-6-6.500z"/></svg>`,
+    link:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 006 0l3-3a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-3 3a4 4 0 006 6l1-1"/></svg>`,
+    megafone:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4h4l9 5V5L7 10H3zM19 9a4 4 0 010 6"/></svg>`,
+    loja:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10M3 10l2-6h14l2 6H3zM10 20v-6h4v6"/></svg>`,
+    sacola:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8zM9 10V6a3 3 0 016 0v4"/></svg>`,
+    telefone:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 3 5c0-1 1-2 2-2z"/></svg>`,
+    estrela:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.700 5.700 6.300.8-4.600 4.300 1.200 6.200-5.600-3.100L6.400 20l1.200-6.200L3 9.500l6.300-.8L12 3z"/></svg>`,
+    coracao:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20S3 15 3 8.500a4.500 4.500 0 019-1 4.500 4.500 0 019 1C21 15 12 20 12 20z"/></svg>`,
+    caminhao:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h11v11H2zM13 10h5l3 3v4h-8"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>`
+  };
   function iconMarkup(icon, buttonId="") {
-    const val = String(icon || "🔗").trim();
-    if (val.startsWith("legacy:")) return legacyIcons[val.slice(7)] || "🔗";
+    const val = String(icon || "").trim();
+    if (val.startsWith("legacy:") && legacyIcons[val.slice(7)]) return val==="legacy:canal" ? ICONES.megafone : legacyIcons[val.slice(7)];
+    if (val.startsWith("svg:") && ICONES[val.slice(4)]) return ICONES[val.slice(4)];
     if (/^https?:\/\//i.test(val)) return `<img src="${escapeAttr(val)}" alt="">`;
-    return escapeHtml(val);
+    return ICONES[buttonId==="calculadora" ? "pata" : "link"];
   }
   function escapeHtml(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
   function escapeAttr(s) { return escapeHtml(s); }
@@ -406,7 +363,7 @@ function linkWhats(texto) {
   return `https://api.whatsapp.com/send/?phone=5551985451245&text=${encodeURIComponent(texto)}&type=phone_number&app_absent=0`;
 }
 function avisoContato(aviso, mensagem) {
-  return `<div class="no-result"><span>⚠️ ${aviso}</span><a target="_blank" rel="noopener noreferrer" href="${escapeAttr(linkWhats(mensagem))}"><p>Entre em contato e veja quais as indicações!</p></a></div>`;
+  return `<div class="no-result"><span>${aviso}</span><a target="_blank" rel="noopener noreferrer" href="${escapeAttr(linkWhats(mensagem))}"><p>Entre em contato e veja quais as indicações!</p></a></div>`;
 }
 function calcularAntipulgas(idade, peso) {
   if (!Number.isFinite(peso) || peso <= 0) return "Informe um peso válido.";
@@ -493,29 +450,31 @@ function renderPublic() {
     $("#verifiedBadge").src = config.verifiedUrl ? safeUrl(config.verifiedUrl) : "";
     $("#verifiedBadge").style.display = config.verifiedUrl ? "" : "none";
     const list = $("#siteButtons"); list.innerHTML = "";
-    (config.buttons || []).filter(b=>b.visible!==false).forEach((b,i)=>{
-      if (b.type === "map") {
-        const m=config.map||defaults.map;
-        const section=document.createElement("section"); section.className="section-card fade"; section.style.setProperty("--i",i);
-        section.innerHTML=`<div class="map-frame"><iframe title="Mapa: ${escapeAttr(m.title)}" loading="lazy" src="${escapeAttr(safeUrl(m.embedUrl))}" referrerpolicy="no-referrer-when-downgrade"></iframe></div><div class="map-info"><h3>${escapeHtml(m.title)}</h3><p>${escapeHtml(m.address)}</p><a href="${escapeAttr(safeUrl(m.directionsUrl))}" target="_blank" rel="noopener noreferrer">${escapeHtml(m.directionsLabel)}</a></div>`;
+    const seta = '<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>';
+    const abre = '<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+    const linha = (chave, icone, titulo, texto, fim) => `<span class="tile" data-k="${escapeAttr(chave)}">${icone}</span><span class="text"><span class="link-label">${escapeHtml(titulo)}</span>${texto?`<span class="link-description">${escapeHtml(texto)}</span>`:""}</span>${fim}`;
+    const chaveDe = icone => String(icone||"").startsWith("legacy:") ? String(icone).slice(7) : "";
+    (config.buttons || []).filter(b=>b.visible!==false).forEach(b=>{
+      if (b.type === "map" || b.type === "calculator") {
+        const section=document.createElement("section"); section.className="section-card";
+        if (b.type === "map") {
+          const m=config.map||defaults.map;
+          section.classList.add("map-card");
+          section.innerHTML=`<div class="map-frame"><iframe title="Mapa: ${escapeAttr(m.title)}" loading="lazy" src="${escapeAttr(safeUrl(m.embedUrl))}" referrerpolicy="no-referrer-when-downgrade"></iframe></div><div class="map-info"><h3>${escapeHtml(m.title)}</h3><p>${escapeHtml(m.address)}</p><a href="${escapeAttr(safeUrl(m.directionsUrl))}" target="_blank" rel="noopener noreferrer">${escapeHtml(m.directionsLabel)}</a></div>`;
+          list.append(section); return;
+        } else {
+          const c=config.calculator||defaults.calculator;
+          section.innerHTML=`<div class="section-heading" role="button" tabindex="0">${linha("calc",iconMarkup(c.icon||b.icon,"calculadora"),c.title||b.label,c.description,abre)}</div><div class="section-content"><label>${escapeHtml(c.ageLabel)}</label><select id="petAge"><option value="mais2">${escapeHtml(c.ageOption1)}</option><option value="menos2">${escapeHtml(c.ageOption2)}</option></select><label>${escapeHtml(c.weightLabel)}</label><input id="petWeight" type="number" min="0" step="0.1" placeholder="Ex.: 3,5"><button class="action-btn" id="calculatePet">${escapeHtml(c.calculateLabel)}</button><div class="result" id="petResult"></div></div>`;
+          section.querySelector("#calculatePet").addEventListener("click",()=>{section.querySelector("#petResult").innerHTML=calcularAntipulgas(section.querySelector("#petAge").value,Number(section.querySelector("#petWeight").value));});
+        }
+        const cab=section.querySelector(".section-heading");
+        cab.addEventListener("click",()=>section.classList.toggle("open"));
+        cab.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();cab.click();}});
         list.append(section); return;
       }
-      if (b.type === "calculator") {
-        const c=config.calculator||defaults.calculator;
-        const section=document.createElement("section"); section.className="section-card fade"; section.style.setProperty("--i",i);
-        section.innerHTML=`<div class="section-heading"><span class="emoji">${iconMarkup(c.icon||b.icon,b.id)}</span><span>${escapeHtml(c.title||b.label)}</span></div><div class="section-content"><p>${escapeHtml(c.description||"")}</p><label>${escapeHtml(c.ageLabel)}</label><select id="petAge"><option value="mais2">${escapeHtml(c.ageOption1)}</option><option value="menos2">${escapeHtml(c.ageOption2)}</option></select><label>${escapeHtml(c.weightLabel)}</label><input id="petWeight" type="number" min="0" step="0.1" placeholder="Ex.: 3,5"><button class="action-btn" id="calculatePet">${escapeHtml(c.calculateLabel)}</button><div class="result" id="petResult"></div></div>`;
-        section.querySelector(".section-heading").addEventListener("click",()=>section.classList.toggle("open"));
-        section.querySelector("#calculatePet").addEventListener("click",()=>{const age=section.querySelector("#petAge").value, weight=Number(section.querySelector("#petWeight").value);section.querySelector("#petResult").innerHTML=calcularAntipulgas(age,weight);});
-        list.append(section); return;
-      }
-      if (b.id === "instagram") {
-        const a=document.createElement("a"); a.className="instagram-profile fade"; a.style.setProperty("--i",i); a.href=safeUrl(b.url||"https://www.instagram.com/agrodojair"); a.target="_blank"; a.rel="noopener noreferrer"; a.setAttribute("aria-label",b.cta||b.label||"Instagram do Agro do Jair");
-        const photos=[b.photo1,b.photo2,b.photo3];
-        a.innerHTML=`<div class="instagram-collage">${photos.map((src,n)=>`<div class="instagram-tile">${src?`<img src="${escapeAttr(safeUrl(src))}" alt="Publicação do Instagram ${n+1}" loading="lazy" onerror="this.remove()">`:`<span class="tile-empty">${n===0?'📸':n===1?'🐾':'🌿'}</span>`}</div>`).join("")}</div><div class="instagram-avatar">${b.avatarUrl?`<img src="${escapeAttr(safeUrl(b.avatarUrl))}" alt="Foto de perfil" onerror="this.remove()">`:escapeHtml(b.avatarText||"AJ")}</div><div class="instagram-stats"><div class="instagram-stat"><strong>${escapeHtml(b.posts||"—")}</strong><span>Publicações</span></div><div class="instagram-stat"><strong>${escapeHtml(b.followers||"—")}</strong><span>Seguidores</span></div><div class="instagram-stat"><strong>${escapeHtml(b.following||"—")}</strong><span>Seguindo</span></div></div><div class="instagram-cta">${escapeHtml(b.cta||b.label||"Siga-nos no Instagram!")}</div><div class="instagram-handle">${escapeHtml(b.handle||"@agrodojair")}</div>`;
-        list.append(a); return;
-      }
-      const a=document.createElement("a"); a.className="fade"; a.style.setProperty("--i",i); a.href=safeUrl(b.url||"#"); a.target="_blank"; a.rel="noopener noreferrer";
-      a.innerHTML=`<div class="link-card ${b.primary?"primary":""}"><span class="link-icon">${iconMarkup(b.icon,b.id)}</span><span class="link-label">${escapeHtml(b.label)}</span>${b.description?`<span class="link-description">${escapeHtml(b.description)}</span>`:""}</div>`;
+      const a=document.createElement("a"); a.className=`link-card ${b.primary?"primary":""} ${b.id==="whatsapp"?"whatsapp":""}`; a.href=safeUrl(b.url||"#"); a.target="_blank"; a.rel="noopener noreferrer";
+      const chave=chaveDe(b.icon);
+      a.innerHTML=linha(chave, iconMarkup(b.icon,b.id), b.label, b.description, seta);
       list.append(a);
     });
     const f=config.footer||{}; $("#siteFooter").innerHTML=f.url?`<a href="${escapeAttr(safeUrl(f.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(f.text||"")}</a>`:escapeHtml(f.text||"");
@@ -528,7 +487,8 @@ function renderPublic() {
       if(snap.exists()) config=mergeDefaults(snap.data()); else config=clone(defaults);
       configCarregada=true;
       const oldGlyphs={whatsapp:"☏",catalogo:"🛒",racoes:"ⓘ",instagram:"◎",canal:"▣",avalie:"★",mapa:"📍"};
-      config.buttons=(config.buttons||[]).map(b=>({...b,icon:(oldGlyphs[b.id]===b.icon?`legacy:${b.id}`:b.icon)}));
+      if(!String(config.calculator.icon).startsWith("svg:")) config.calculator.icon="svg:pata";
+      config.buttons=comDescricao(config.buttons||[]).map(b=>({...b,icon:(oldGlyphs[b.id]===b.icon?`legacy:${b.id}`:b.icon)}));
     }
     catch(err) { console.error(err); config=clone(defaults); $("#loading").textContent="Não foi possível carregar as configurações. Exibindo conteúdo padrão."; }
     renderPublic();
@@ -542,7 +502,7 @@ function renderPublic() {
     if (admin && !configCarregada) $("#loginStatus").textContent="Aguardando as configurações salvas. Se esta mensagem continuar, recarregue a página.";
   }
   function showPublic() { $("#adminApp").style.display="none"; $("#publicApp").style.display="block"; }
-  function status(message, error=false) { const el=$("#saveStatus"); el.textContent=message; el.style.color=error?"#ffaaa0":"#b9e4b8"; }
+  function status(message, error=false) { const el=$("#saveStatus"); el.textContent=message; el.style.color=error?"#a3231a":"#2e6b31"; }
   async function saveConfig(partial) {
     if(!currentUser || currentUser.email!==ADMIN_EMAIL) throw new Error("Conta sem permissão de administrador.");
     if(!configCarregada) throw new Error("As configurações salvas não foram carregadas. Recarregue a página antes de salvar.");
@@ -572,14 +532,24 @@ function renderPublic() {
     $(`#tab-${name}`).classList.remove("hidden");
     document.querySelectorAll(".admin-nav button").forEach(el=>el.classList.toggle("active",el.dataset.tab===name));
   }
-  const emojiSets={
-    recent:"😀 😃 😄 😁 😆 🥰 😎 🤩 🐶 🐱 🐾 🐕 🐈 🐰 🦴 🐟 🐦 🐢 🐴 🐮 🐷 🐔 🐣 🐑 🐄 🐐 🐇 🦜 🌿 🌻 🌱 🍀 🌸 🌼 🍎 🍉 🍓 🥕 🥩 🦴 🛒 🛍️ 📦 🚚 📍 🏠 🏪 📞 💬 📱 📸 ⭐ ❤️ 💚 🔥 ✨ 🎉 🎁 💊 💉 🩺 🧼 🧴 💧 🥣",
-    faces:"😀 😃 😄 😁 😆 😅 😂 🙂 🙃 😉 😊 🥰 😍 🤩 😎 🤔 😴 😭 😡 🤗 🫶 👍 👋 🙌 👏",
-    animals:"🐶 🐱 🐭 🐹 🐰 🦊 🐻 🐼 🐨 🐯 🦁 🐮 🐷 🐸 🐵 🐔 🐧 🐦 🐤 🦆 🦅 🦉 🦜 🐴 🦄 🐝 🦋 🐌 🐞 🐢 🐍 🦎 🐙 🐠 🐟 🐬 🦈 🐊 🐘 🦒 🦘 🐄 🐎 🐑 🐐 🐓 🐕 🐈 🐾 🦴",
-    objects:"📱 💻 📷 📸 💡 🔦 🕯️ 📦 🎁 🛍️ 🛒 🔑 🧸 🧹 🧼 🧴 💊 💉 🩺 🧪 🔧 🛠️ 🚗 🚚 🚲 🏠 🏪 📍 📞 💬 ✉️ 📅 📝",
-    symbols:"❤️ 🧡 💛 💚 💙 💜 🖤 🤍 ⭐ 🌟 ✨ 🔥 💯 ✅ ❌ ⚠️ ℹ️ ❓ ❗ ➡️ ⬅️ ⬆️ ⬇️ ✔️ ☑️ ♻️ 🔔 🔗 🔒 🏷️",
-    food:"🍎 🍐 🍊 🍋 🍌 🍉 🍇 🍓 🫐 🍒 🍑 🥭 🍍 🥥 🥝 🍅 🥑 🥦 🥕 🌽 🥔 🍞 🥩 🍗 🥚 🧀 🥛 🐟 🍪 🍯 🥣"
-  };
+  
+  const abertos = new Set();
+  let alterado = false, timerPrevia;
+  function rascunho() {
+    let d = config;
+    ["general","map","calculator","footer"].forEach(t=>d=readFields($("#tab-"+t),d));
+    return {...d, buttons: clone(draftButtons)};
+  }
+  function desenharPrevia() {
+    const salvo=config, titulo=document.title;
+    config=rascunho(); renderPublic();
+    const copia=$("#publicContent").cloneNode(true), tema=document.documentElement.style.cssText;
+    copia.removeAttribute("id"); copia.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));
+    copia.querySelectorAll("iframe").forEach(e=>e.replaceWith("Mapa"));
+    $("#preview").replaceChildren(copia); $("#preview").style.cssText=tema;
+    config=salvo; renderPublic(); document.title=titulo;
+  }
+  function mudou() { alterado=true; status("Alterações não salvas"); clearTimeout(timerPrevia); timerPrevia=setTimeout(desenharPrevia,300); }
   function renderButtonEditors() {
     const host=$("#buttonEditors"); host.innerHTML="";
     draftButtons.forEach((b,i)=>{
@@ -589,7 +559,7 @@ function renderPublic() {
         <div class="field"><label>Tipo</label><select data-key="type"><option value="link">Botão com link</option><option value="calculator">Calculadora</option><option value="map">Mapa</option></select></div>
         <div class="field"><label>Visível no site</label><select data-key="visible"><option value="true">Sim</option><option value="false">Não</option></select></div>
         <div class="field"><label>Texto</label><input data-key="label"></div>
-        <div class="field"><label>Ícone do botão</label><div class="item-icon-row"><span class="emoji-preview" data-icon-preview>🔗</span><input data-key="icon" aria-label="Ícone"><button type="button" class="item-controls emoji-open" data-action="emoji">😀 Emojis</button></div><div class="emoji-picker" data-emoji-picker hidden><input type="search" data-emoji-search placeholder="Buscar emoji..."><div class="emoji-cats"><button type="button" data-cat="recent" class="active">Recentes</button><button type="button" data-cat="faces">😀</button><button type="button" data-cat="animals">🐾</button><button type="button" data-cat="objects">🎁</button><button type="button" data-cat="symbols">✨</button><button type="button" data-cat="food">🍎</button></div><div class="emoji-grid" data-emoji-grid></div></div></div>
+        <div class="field"><label>Ícone do botão</label><div class="item-icon-row"><span class="emoji-preview" data-icon-preview></span><input data-key="icon" aria-label="Ícone"><button type="button" class="item-controls emoji-open" data-action="emoji">Escolher ícone</button></div><div class="emoji-picker" data-emoji-picker hidden><div class="emoji-grid" data-emoji-grid></div></div></div>
         <div class="field full"><label>Descrição complementar</label><input data-key="description"></div>
         <div class="field full" data-url-field><label>Link de destino (https://...)</label><input data-key="url"></div>
         <div class="field"><label>Botão em destaque</label><select data-key="primary"><option value="false">Não</option><option value="true">Sim</option></select></div>
@@ -601,7 +571,7 @@ function renderPublic() {
       ["label","icon","description","url","photo1","photo2","photo3","avatarUrl","avatarText","posts","followers","following","cta","handle"].forEach(k=>{const el=box.querySelector(`[data-key="${k}"]`);if(el)el.value=b[k]||"";});
       const iconInput=box.querySelector('[data-key="icon"]');
       const preview=box.querySelector('[data-icon-preview]');
-      function updateIconPreview(){preview.innerHTML=String(b.icon||"🔗").startsWith("legacy:")?(legacyIcons[String(b.icon).slice(7)]||"🔗"):(/^https?:\/\//i.test(String(b.icon||""))?`<img src="${escapeAttr(b.icon)}" alt="" style="width:25px;height:25px;object-fit:contain">`:escapeHtml(b.icon||"🔗"));}
+      function updateIconPreview(){preview.innerHTML=iconMarkup(b.icon,b.id);return;preview.innerHTML=String(b.icon||"🔗").startsWith("legacy:")?(legacyIcons[String(b.icon).slice(7)]||"🔗"):(/^https?:\/\//i.test(String(b.icon||""))?`<img src="${escapeAttr(b.icon)}" alt="" style="width:25px;height:25px;object-fit:contain">`:escapeHtml(b.icon||"🔗"));}
       updateIconPreview();
       box.querySelector('[data-url-field]').style.display=b.type==="link"?"":"none";
       type.addEventListener("change",()=>{b.type=type.value;box.querySelector('[data-url-field]').style.display=type.value==="link"?"":"none";});
@@ -610,12 +580,13 @@ function renderPublic() {
         if(k==="label")box.querySelector(".item-head strong").textContent=`${i+1}. ${b.label||"Novo item"}`;
         if(k==="icon")updateIconPreview();
       }));
-      const picker=box.querySelector('[data-emoji-picker]'),grid=box.querySelector('[data-emoji-grid]'),search=box.querySelector('[data-emoji-search]');
-      let category="recent";
-      function drawEmoji(){const term=search.value.trim().toLowerCase();let list=(emojiSets[category]||emojiSets.recent).split(/\s+/);if(term)list=[...new Set(Object.values(emojiSets).join(" ").split(/\s+/))].filter(e=>e.toLowerCase().includes(term));grid.innerHTML="";list.forEach(emoji=>{const btn=document.createElement("button");btn.type="button";btn.textContent=emoji;btn.title=emoji;btn.addEventListener("click",()=>{b.icon=emoji;iconInput.value=emoji;iconInput.dispatchEvent(new Event("input"));picker.hidden=true;});grid.append(btn);});}
-      drawEmoji();search.addEventListener("input",drawEmoji);
-      box.querySelectorAll('[data-cat]').forEach(btn=>btn.addEventListener("click",()=>{category=btn.dataset.cat;box.querySelectorAll('[data-cat]').forEach(x=>x.classList.toggle("active",x===btn));search.value="";drawEmoji();}));
-      box.querySelector('[data-action="emoji"]').addEventListener("click",()=>{picker.hidden=!picker.hidden;if(!picker.hidden){search.focus();drawEmoji();}});
+      const picker=box.querySelector('[data-emoji-picker]'),grid=box.querySelector('[data-emoji-grid]');
+      [...Object.keys(legacyIcons).map(k=>"legacy:"+k), ...Object.keys(ICONES).map(k=>"svg:"+k)].forEach(valor=>{
+        const btn=document.createElement("button"); btn.type="button"; btn.title=valor.split(":")[1]; btn.innerHTML=iconMarkup(valor);
+        btn.addEventListener("click",()=>{iconInput.value=valor;iconInput.dispatchEvent(new Event("input",{bubbles:true}));picker.hidden=true;});
+        grid.append(btn);
+      });
+      box.querySelector('[data-action="emoji"]').addEventListener("click",()=>{picker.hidden=!picker.hidden;});
       box.querySelectorAll('[data-action="up"],[data-action="down"],[data-action="duplicate"],[data-action="delete"]').forEach(btn=>btn.addEventListener("click",()=>{
         const action=btn.dataset.action;
         if(action==="delete")draftButtons.splice(i,1);
@@ -633,14 +604,19 @@ function renderPublic() {
       dragHandle.addEventListener('touchstart',e=>{box.dataset.touchDrag='1';box.classList.add('dragging');},{passive:true});
       dragHandle.addEventListener('touchmove',e=>{if(box.dataset.touchDrag!=='1')return;const t=e.touches[0],target=document.elementFromPoint(t.clientX,t.clientY)?.closest('.item-editor');host.querySelectorAll('.drop-target').forEach(x=>x.classList.remove('drop-target'));if(target&&target!==box)target.classList.add('drop-target');},{passive:true});
       dragHandle.addEventListener('touchend',e=>{if(box.dataset.touchDrag!=='1')return;box.dataset.touchDrag='0';box.classList.remove('dragging');const target=host.querySelector('.drop-target');if(target){const from=Number(box.dataset.index),to=Number(target.dataset.index);if(from!==to){const [moved]=draftButtons.splice(from,1);draftButtons.splice(to,0,moved);renderButtonEditors();}}host.querySelectorAll('.drop-target').forEach(x=>x.classList.remove('drop-target'));},{passive:true});
-      host.append(box);
+      if(abertos.has(b.id))box.classList.add("open");
+    box.querySelector(".item-head strong").addEventListener("click",()=>{box.classList.toggle("open")?abertos.add(b.id):abertos.delete(b.id);});
+    box.draggable=false;
+    box.querySelector(".item-head").addEventListener("mousedown",()=>box.draggable=true);
+    box.addEventListener("mouseup",()=>box.draggable=false);
+    host.append(box);
     });
   }
   function fillDashboard() {
     $("#adminIdentity").textContent=`Conectado como ${currentUser.email}`;
     populateFields($("#tab-general"),config); populateFields($("#tab-map"),config);
     populateFields($("#tab-calculator"),config); populateFields($("#tab-footer"),config);
-    draftButtons=clone(config.buttons||[]); renderButtonEditors();
+    draftButtons=clone(config.buttons||[]); renderButtonEditors(); alterado=false; status(""); desenharPrevia();
   }
   $("#googleLogin").addEventListener("click",async()=>{
     $("#loginStatus").textContent="Abrindo login Google...";
@@ -649,12 +625,40 @@ function renderPublic() {
   $("#logout").addEventListener("click",()=>signOut(auth));
   $("#viewSite").addEventListener("click",()=>{location.hash="";showPublic();});
   document.querySelectorAll(".admin-nav button").forEach(b=>b.addEventListener("click",()=>openTab(b.dataset.tab)));
-  $("#saveGeneral").addEventListener("click",async()=>{try{await saveConfig(readFields($("#tab-general"),config));}catch(e){status(e.message,true);}});
-  $("#saveMap").addEventListener("click",async()=>{try{await saveConfig(readFields($("#tab-map"),config));}catch(e){status(e.message,true);}});
-  $("#saveCalculator").addEventListener("click",async()=>{try{await saveConfig(readFields($("#tab-calculator"),config));}catch(e){status(e.message,true);}});
-  $("#saveFooter").addEventListener("click",async()=>{try{await saveConfig(readFields($("#tab-footer"),config));}catch(e){status(e.message,true);}});
-  $("#addButton").addEventListener("click",()=>{draftButtons.push({id:`item-${Date.now()}`,type:"link",label:"Novo botão",description:"",icon:"🔗",url:"https://",primary:false,visible:true});renderButtonEditors();});
-  $("#saveButtons").addEventListener("click",async()=>{try{await saveConfig({buttons:draftButtons});}catch(e){status(e.message,true);}});
+  
+  
+  
+  
+  $("#dashboard .admin-panel").addEventListener("input",e=>{if(!e.target.matches("[data-emoji-search]"))mudou();});
+  $("#dashboard .admin-panel").addEventListener("click",e=>{if(e.target.closest('[data-action="up"],[data-action="down"],[data-action="duplicate"],[data-action="delete"],#addButton'))mudou();},true);
+  $("#dashboard .admin-panel").addEventListener("drop",mudou,true);
+  $("#dashboard .admin-panel").addEventListener("touchend",e=>{if(e.target.closest(".item-head")&&!e.target.closest("button,strong"))mudou();});
+  $("#saveAll").addEventListener("click",async()=>{try{status("Salvando…");await saveConfig(rascunho());alterado=false;status("Alterações salvas");}catch(e){status(e.message,true);}});
+  window.addEventListener("beforeunload",e=>{if(alterado)e.preventDefault();});
+  $("#addButton").addEventListener("click",()=>{const id=`item-${Date.now()}`;abertos.add(id);draftButtons.push({id,type:"link",label:"Novo botão",description:"",icon:"svg:link",url:"https://",primary:false,visible:true});renderButtonEditors();});
+  
+  // Horário de funcionamento, sempre no fuso de Brasília (minutos desde 00:00)
+  const HORARIOS = { semana: [[510,720],[810,1170]], domingo: [[510,720]] };
+  let ajusteRelogio = 0; // corrige relógio errado do aparelho usando a hora do servidor
+  function situacaoLoja(data) {
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(data).map(x=>[x.type,x.value]));
+    const dia = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(p.weekday);
+    const agora = Number(p.hour)*60+Number(p.minute);
+    const turnos = d => d===0 ? HORARIOS.domingo : HORARIOS.semana;
+    const hm = m => `${String(Math.floor(m/60)).padStart(2,"0")}:${String(m%60).padStart(2,"0")}`;
+    const atual = turnos(dia).find(([i,f])=>agora>=i && agora<f);
+    if (atual) return {aberta:true, texto:`Aberto agora · fecha às ${hm(atual[1])}`};
+    const hoje = turnos(dia).find(([i])=>agora<i);
+    return {aberta:false, texto:`Fechado · abre ${hoje?"":"amanhã "}às ${hm(hoje?hoje[0]:turnos((dia+1)%7)[0][0])}`};
+  }
+  function atualizarStatus() {
+    const s = situacaoLoja(new Date(Date.now()+ajusteRelogio));
+    document.querySelectorAll(".status-loja").forEach(el=>{el.classList.toggle("aberta",s.aberta); el.querySelector("span").textContent=s.texto;});
+  }
+  atualizarStatus();
+  setInterval(atualizarStatus,15000);
+  document.addEventListener("visibilitychange",atualizarStatus);
+  fetch(location.pathname,{method:"HEAD",cache:"no-store"}).then(r=>{const d=Date.parse(r.headers.get("date"));if(d){ajusteRelogio=d-Date.now();atualizarStatus();}}).catch(()=>{});
   const carregamento = loadConfig();
   onAuthStateChanged(auth,async user=>{
     currentUser=user;
