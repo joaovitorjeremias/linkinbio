@@ -51,6 +51,17 @@
     .section-content input,.section-content select{width:100%;min-height:44px;padding:9px 11px;border:1px solid var(--marrom);border-radius:10px;font-size:16px;background:white;color:var(--texto)}
     .action-btn{width:100%;min-height:44px;margin-top:10px;border:0;border-radius:11px;background:var(--verde);color:#fff;font-size:16px;cursor:pointer;padding:10px}
     .result{margin-top:12px}
+.cards-container{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.produto-card{position:relative;background:#fff;border-radius:16px;box-shadow:0 6px 14px #0002;text-align:center;display:flex;flex-direction:column}
+.produto-img{aspect-ratio:1;padding:12px;display:grid;place-items:center;overflow:hidden}
+.produto-img img{width:100%;height:100%;object-fit:contain;min-height:0}
+.produto-info{flex:1;background:#0d5c2f;color:#fff;border-radius:16px;padding:12px 8px}
+.produto-info p{font-size:14px;margin:4px 0 10px}
+.produto-info a{display:inline-block;background:#2e7d32;border-radius:6px;padding:7px 9px;font-size:13px}
+.card-destaque .selo{position:absolute;top:-10px;left:-10px;z-index:2;width:65%;pointer-events:none}
+.selo img{width:100%;height:auto}
+.no-result{text-align:center;line-height:1.4}
+.no-result p{background:var(--verde);color:#fff;border-radius:10px;padding:10px;margin-top:12px}
 
     /* Cartão de perfil do Instagram */
     .instagram-profile{display:block;position:relative;overflow:hidden;width:100%;padding:12px 12px 18px;background:var(--bege);color:var(--texto);border:2px solid var(--marrom);border-radius:var(--raio);box-shadow:var(--sombra)}
@@ -329,6 +340,7 @@
   let config = structuredClone(defaults);
   let currentUser = null;
   let draftButtons = [];
+  let configCarregada = false;
 
   const $ = s => document.querySelector(s);
   const clone = x => JSON.parse(JSON.stringify(x));
@@ -365,7 +377,109 @@
   }
   function escapeHtml(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
   function escapeAttr(s) { return escapeHtml(s); }
-  function renderPublic() {
+  function criarCard(nome, faixa, imagem) {
+  const destaque = nome === "WellPet" ? "card-destaque" : "";
+
+  return `
+    <div class="produto-card ${destaque}">
+      ${nome === "WellPet" ? `
+        <div class="selo">
+          <img src="images/selo.png" alt="Destaque">
+        </div>
+      ` : ""}
+      
+      <div class="produto-img">
+        <img src="${imagem}" alt="${nome}">
+      </div>
+      <div class="produto-info">
+        <h4>${nome}</h4>
+        <p>${faixa}</p>
+        <a target="_blank" rel="noopener noreferrer" href="https://api.whatsapp.com/send/?phone=5551985451245&text=Ol%C3%A1%21+Gostaria+de+saber+sobre+o+valor+do+comprimido+antipulgas+e+carrapatos%20%2A${nome}%2A+-+%2A${faixa}%2A&type=phone_number&app_absent=0">
+          <strong>Confira valores</strong>
+        </a>
+      </div>
+    </div>
+  `;
+}
+
+function linkWhats(texto) {
+  return `https://api.whatsapp.com/send/?phone=5551985451245&text=${encodeURIComponent(texto)}&type=phone_number&app_absent=0`;
+}
+function avisoContato(aviso, mensagem) {
+  return `<div class="no-result"><span>⚠️ ${aviso}</span><a target="_blank" rel="noopener noreferrer" href="${escapeAttr(linkWhats(mensagem))}"><p>Entre em contato e veja quais as indicações!</p></a></div>`;
+}
+function calcularAntipulgas(idade, peso) {
+  if (!Number.isFinite(peso) || peso <= 0) return "Informe um peso válido.";
+  if (idade === "menos2" || peso < 1.3) {
+    const situacao = idade === "menos2" ? " e menos de 2 meses" : "";
+    return avisoContato("Para cães com menos de 2 meses ou abaixo de 1,3Kg recomendamos entrar em contato!",
+      `Olá! Gostaria de saber sobre quais opções antipulgas e carrapatos posso dar para o meu cão. Ele tem ${peso}Kg${situacao}!`);
+  }
+
+  let recomendacoes = [];
+
+
+   // ===== NexGard =====
+  if (peso < 2)
+    recomendacoes = []
+  else if (peso >= 2 && peso <= 4)
+    recomendacoes.push(criarCard("NexGard", "2 – 4 Kg", "images/antipulgas/NEX-P.png"));
+  else if (peso <= 10)
+    recomendacoes.push(criarCard("NexGard", "4 – 10 Kg", "images/antipulgas/NEX-M.png"));
+  else if (peso <= 25)
+    recomendacoes.push(criarCard("NexGard", "10 – 25 Kg", "images/antipulgas/NEX-G.png"));
+  else if (peso <= 50)
+    recomendacoes.push(criarCard("NexGard", "25 – 50 Kg", "images/antipulgas/NEX-GG.png"));
+
+  // ===== WellPet =====
+  if (peso < 2)
+    recomendacoes = [];
+  else if (peso >= 2 && peso <= 4.5)
+    recomendacoes.push(criarCard("WellPet", "2 – 4.5 Kg", "images/antipulgas/well-1.jpg"));
+  else if (peso <= 10)
+    recomendacoes.push(criarCard("WellPet", "4,5 – 10 Kg", "images/antipulgas/well-2.jpg"));
+  else if (peso <= 20)
+    recomendacoes.push(criarCard("WellPet", "10,1 – 20 Kg", "images/antipulgas/well-3.jpg"));
+  else if (peso <= 40)
+    recomendacoes.push(criarCard("WellPet", "20,1 – 40 Kg", "images/antipulgas/well-4.jpg"));
+  else if (peso <= 56)
+    recomendacoes.push(criarCard("WellPet", "40,1 – 56 Kg", "images/antipulgas/well-5.jpg"));
+
+  // ===== Credeli =====
+  if (peso >= 1.3 && peso <= 2.5)
+    recomendacoes.push(criarCard("Credeli", "1,3 – 2,5 Kg", "images/antipulgas/credeli-1.png"));
+  else if (peso <= 5.5)
+    recomendacoes.push(criarCard("Credeli", "2,5 – 5,5 Kg", "images/antipulgas/credeli-2.png"));
+  else if (peso <= 11)
+    recomendacoes.push(criarCard("Credeli", "5,5 – 11 Kg", "images/antipulgas/credeli-3.png"));
+  else if (peso <= 22)
+    recomendacoes.push(criarCard("Credeli", "11 – 22 Kg", "images/antipulgas/credeli-4.png"));
+  else if (peso <= 45)
+    recomendacoes.push(criarCard("Credeli", "22 – 45 Kg", "images/antipulgas/credeli-5.png"));
+
+  // ===== Simparic =====
+  if (peso >= 1.3 && peso <= 2.5)
+    recomendacoes.push(criarCard("Simparic", "1,3 – 2,5 Kg", "images/antipulgas/sim-1.png"));
+  else if (peso <= 5)
+    recomendacoes.push(criarCard("Simparic", "2,6 – 5 Kg", "images/antipulgas/sim-2.png"));
+  else if (peso <= 10)
+    recomendacoes.push(criarCard("Simparic", "5,1 – 10 Kg", "images/antipulgas/sim-3.png"));
+  else if (peso <= 20)
+    recomendacoes.push(criarCard("Simparic", "10 – 20 Kg", "images/antipulgas/sim-4.png"));
+  else if (peso <= 40)
+    recomendacoes.push(criarCard("Simparic", "20 – 40 Kg", "images/antipulgas/sim-5.png"));
+  else if (peso <= 60)
+    recomendacoes.push(criarCard("Simparic", "40 – 60 Kg", "images/antipulgas/sim-6.png"));
+
+
+
+
+  if (!recomendacoes.length) return avisoContato("Não há recomendações diretas para o peso informado.",
+    `Olá! Gostaria de saber sobre quais comprimidos antipulgas e carrapatos posso dar para o meu cão. Ele tem ${peso}Kg!`);
+  return `<div class="cards-container">${recomendacoes.join("")}</div>`;
+}
+
+function renderPublic() {
     setTheme(config);
     document.title = config.seo?.title || config.name;
     $('meta[name="description"]').content = config.seo?.description || "";
@@ -391,7 +505,7 @@
         const section=document.createElement("section"); section.className="section-card fade"; section.style.setProperty("--i",i);
         section.innerHTML=`<div class="section-heading"><span class="emoji">${iconMarkup(c.icon||b.icon,b.id)}</span><span>${escapeHtml(c.title||b.label)}</span></div><div class="section-content"><p>${escapeHtml(c.description||"")}</p><label>${escapeHtml(c.ageLabel)}</label><select id="petAge"><option value="mais2">${escapeHtml(c.ageOption1)}</option><option value="menos2">${escapeHtml(c.ageOption2)}</option></select><label>${escapeHtml(c.weightLabel)}</label><input id="petWeight" type="number" min="0" step="0.1" placeholder="Ex.: 3,5"><button class="action-btn" id="calculatePet">${escapeHtml(c.calculateLabel)}</button><div class="result" id="petResult"></div></div>`;
         section.querySelector(".section-heading").addEventListener("click",()=>section.classList.toggle("open"));
-        section.querySelector("#calculatePet").addEventListener("click",()=>{const age=section.querySelector("#petAge").value, weight=Number(section.querySelector("#petWeight").value);const out=section.querySelector("#petResult");if(!weight||weight<=0){out.textContent="Informe um peso válido.";return;}out.textContent="Consulte nossa equipe para confirmar o produto e a dosagem adequados ao peso e à idade do animal.";});
+        section.querySelector("#calculatePet").addEventListener("click",()=>{const age=section.querySelector("#petAge").value, weight=Number(section.querySelector("#petWeight").value);section.querySelector("#petResult").innerHTML=calcularAntipulgas(age,weight);});
         list.append(section); return;
       }
       if (b.id === "instagram") {
@@ -412,6 +526,7 @@
     try {
       const snap=await getDoc(siteRef);
       if(snap.exists()) config=mergeDefaults(snap.data()); else config=clone(defaults);
+      configCarregada=true;
       const oldGlyphs={whatsapp:"☏",catalogo:"🛒",racoes:"ⓘ",instagram:"◎",canal:"▣",avalie:"★",mapa:"📍"};
       config.buttons=(config.buttons||[]).map(b=>({...b,icon:(oldGlyphs[b.id]===b.icon?`legacy:${b.id}`:b.icon)}));
     }
@@ -420,13 +535,17 @@
   }
   function showAdmin() {
     $("#publicApp").style.display="none"; $("#adminApp").style.display="block";
-    $("#loginView").classList.toggle("hidden",!!currentUser && currentUser.email===ADMIN_EMAIL);
-    $("#dashboard").classList.toggle("hidden",!currentUser || currentUser.email!==ADMIN_EMAIL);
+    const admin = !!currentUser && currentUser.email===ADMIN_EMAIL;
+    const liberado = admin && configCarregada;
+    $("#loginView").classList.toggle("hidden",liberado);
+    $("#dashboard").classList.toggle("hidden",!liberado);
+    if (admin && !configCarregada) $("#loginStatus").textContent="Aguardando as configurações salvas. Se esta mensagem continuar, recarregue a página.";
   }
   function showPublic() { $("#adminApp").style.display="none"; $("#publicApp").style.display="block"; }
   function status(message, error=false) { const el=$("#saveStatus"); el.textContent=message; el.style.color=error?"#ffaaa0":"#b9e4b8"; }
   async function saveConfig(partial) {
     if(!currentUser || currentUser.email!==ADMIN_EMAIL) throw new Error("Conta sem permissão de administrador.");
+    if(!configCarregada) throw new Error("As configurações salvas não foram carregadas. Recarregue a página antes de salvar.");
     config={...config,...partial};
     await setDoc(siteRef,config,{merge:true});
     renderPublic(); status("Alterações salvas no Firestore.");
@@ -536,14 +655,18 @@
   $("#saveFooter").addEventListener("click",async()=>{try{await saveConfig(readFields($("#tab-footer"),config));}catch(e){status(e.message,true);}});
   $("#addButton").addEventListener("click",()=>{draftButtons.push({id:`item-${Date.now()}`,type:"link",label:"Novo botão",description:"",icon:"🔗",url:"https://",primary:false,visible:true});renderButtonEditors();});
   $("#saveButtons").addEventListener("click",async()=>{try{await saveConfig({buttons:draftButtons});}catch(e){status(e.message,true);}});
-  onAuthStateChanged(auth,user=>{
+  const carregamento = loadConfig();
+  onAuthStateChanged(auth,async user=>{
     currentUser=user;
-    if(user && user.email===ADMIN_EMAIL){fillDashboard(); if(location.hash==="#admin")showAdmin();}
+    if(location.hash==="#admin")showAdmin();
+    await carregamento;
+    if(user!==auth.currentUser) return;
+    if(user && user.email===ADMIN_EMAIL){if(configCarregada)fillDashboard(); if(location.hash==="#admin")showAdmin();}
     else if(user){signOut(auth); $("#loginStatus").textContent="Esta conta Google não está autorizada como administradora.";}
     if(location.hash==="#admin")showAdmin(); else showPublic();
   });
   window.addEventListener("hashchange",()=>location.hash==="#admin"?showAdmin():showPublic());
-  await loadConfig();
+  await carregamento;
 </script>
 </body>
 </html>
