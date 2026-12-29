@@ -231,9 +231,8 @@ footer{text-align:center;margin-top:28px;font-size:13px;color:#fff;text-shadow:0
   </section>
 
 <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-  import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-  import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+  // O Firebase é baixado depois: a página não depende dele para aparecer
+  let initializeApp, getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut, getFirestore, doc, getDoc, setDoc;
 
   const firebaseConfig = {
     apiKey: "AIzaSyCdJCk-rNHUK2HYhtFLM5N0K8Cy5O9D1RI",
@@ -247,12 +246,14 @@ footer{text-align:center;margin-top:28px;font-size:13px;color:#fff;text-shadow:0
   // IMPORTANTE: troque pelo endereço Gmail que será o único administrador.
   // A mesma conta deve constar em firestore.rules.
   const ADMIN_EMAIL = "backupagrodojair@gmail.com";
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-  const siteRef = doc(db, "site", "public");
-  const provider = new GoogleAuthProvider();
-  provider.setCustomParameters({ prompt: "select_account" });
+  let auth, db, siteRef, provider;
+  async function conectar() {
+    const [a, b, c] = await Promise.all([import("https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js"), import("https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js"), import("https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js")]);
+    ({initializeApp} = a); ({getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut} = b); ({getFirestore, doc, getDoc, setDoc} = c);
+    const app = initializeApp(firebaseConfig);
+    auth = getAuth(app); db = getFirestore(app); siteRef = doc(db, "site", "public");
+    provider = new GoogleAuthProvider(); provider.setCustomParameters({ prompt: "select_account" });
+  }
 
   const defaults = {
     name:"Agro do Jair", subtitle:"Agropecuária em Tramandaí - RS",
@@ -276,7 +277,7 @@ footer{text-align:center;margin-top:28px;font-size:13px;color:#fff;text-shadow:0
     footer:{text:"© Agro do Jair",url:"https://github.com/joaovitorjeremias"},
     seo:{title:"Agro do Jair | Agropecuária em Tramandaí - RS",description:"Agro do Jair - Agropecuária em Tramandaí - RS. Acesse nossos links úteis!",image:""}
   };
-  let config = structuredClone(defaults);
+  let config = JSON.parse(JSON.stringify(defaults));
   let currentUser = null;
   let draftButtons = [];
   let configCarregada = false;
@@ -436,7 +437,34 @@ function calcularAntipulgas(idade, peso) {
   return `<div class="cards-container">${recomendacoes.join("")}</div>`;
 }
 
-function renderPublic() {
+// iOS: MP4 (H.264) primeiro, WebM como segunda opção
+  const trocarExt = (url, ext) => url.replace(/\.(webm|mp4)(?=$|\?)/i, "." + ext);
+  function videoLogo(url) {
+    const fontes = /\.webm($|\?)/i.test(url) ? [[trocarExt(url,"mp4"),"video/mp4"],[url,"video/webm"]] : [[url,""]];
+    return `<video autoplay muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="Logo">${fontes.map(([u,t])=>`<source src="${escapeAttr(u)}"${t?` type="${t}"`:""}>`).join("")}</video>`;
+  }
+  function iniciarLogo(url) {
+    const video = document.querySelector("#logoArea video");
+    if (!video) return;
+    video.muted = video.defaultMuted = true; // o Safari exige a propriedade, não só o atributo
+    const tocar = () => video.isConnected ? video.play() : Promise.resolve();
+    let trocado = false;
+    // Vídeo bloqueado (Modo Pouca Energia) ou sem formato compatível: usa a versão WebP animada
+    const usarImagem = () => {
+      if (trocado) return; trocado = true;
+      const img = new Image();
+      img.alt = "Logo";
+      img.onload = () => video.replaceWith(img);
+      img.src = trocarExt(url,"webp"); // se não existir, o vídeo continua no lugar
+    };
+    video.querySelector("source:last-of-type").addEventListener("error", usarImagem);
+    tocar().catch(e => { if (e.name !== "AbortError") usarImagem(); });
+    const retomar = () => { if (!document.hidden && video.paused) tocar().catch(()=>{}); };
+    document.addEventListener("visibilitychange", retomar);
+    window.addEventListener("pageshow", retomar);
+    document.addEventListener("touchstart", retomar, {passive:true});
+  }
+  function renderPublic() {
     setTheme(config);
     document.title = config.seo?.title || config.name;
     $('meta[name="description"]').content = config.seo?.description || "";
@@ -446,7 +474,8 @@ function renderPublic() {
     $("#siteName").textContent = config.name || "";
     $("#siteSubtitle").textContent = config.subtitle || "";
     const logo = config.logoUrl ? safeUrl(config.logoUrl) : "";
-    $("#logoArea").innerHTML = logo ? `<div class="logo-wrap">${config.logoType==="image" ? `<img src="${escapeAttr(logo)}" alt="${escapeAttr(config.name)}">` : `<video autoplay muted loop playsinline disablepictureinpicture><source src="${escapeAttr(logo)}"></video>`}</div>` : "";
+    $("#logoArea").innerHTML = logo ? `<div class="logo-wrap">${config.logoType==="image" ? `<img src="${escapeAttr(logo)}" alt="${escapeAttr(config.name)}">` : videoLogo(logo)}</div>` : "";
+    if (config.logoType!=="image" && logo) iniciarLogo(logo);
     $("#verifiedBadge").src = config.verifiedUrl ? safeUrl(config.verifiedUrl) : "";
     $("#verifiedBadge").style.display = config.verifiedUrl ? "" : "none";
     const list = $("#siteButtons"); list.innerHTML = "";
@@ -481,16 +510,19 @@ function renderPublic() {
     $("#loading").classList.add("hidden"); $("#publicContent").classList.remove("hidden");
   }
 
+  // Última configuração lida neste aparelho, para mostrar a página na hora
+  function guardarCopia() { try { localStorage.setItem("agro-config", JSON.stringify(config)); } catch {} }
   async function loadConfig() {
     try {
       const snap=await getDoc(siteRef);
       if(snap.exists()) config=mergeDefaults(snap.data()); else config=clone(defaults);
       configCarregada=true;
+      guardarCopia();
       const oldGlyphs={whatsapp:"☏",catalogo:"🛒",racoes:"ⓘ",instagram:"◎",canal:"▣",avalie:"★",mapa:"📍"};
       if(!String(config.calculator.icon).startsWith("svg:")) config.calculator.icon="svg:pata";
       config.buttons=comDescricao(config.buttons||[]).map(b=>({...b,icon:(oldGlyphs[b.id]===b.icon?`legacy:${b.id}`:b.icon)}));
     }
-    catch(err) { console.error(err); config=clone(defaults); $("#loading").textContent="Não foi possível carregar as configurações. Exibindo conteúdo padrão."; }
+    catch(err) { console.error(err); $("#loading").textContent="Não foi possível carregar as configurações. Exibindo conteúdo padrão."; }
     renderPublic();
   }
   function showAdmin() {
@@ -508,6 +540,7 @@ function renderPublic() {
     if(!configCarregada) throw new Error("As configurações salvas não foram carregadas. Recarregue a página antes de salvar.");
     config={...config,...partial};
     await setDoc(siteRef,config,{merge:true});
+    guardarCopia();
     renderPublic(); status("Alterações salvas no Firestore.");
   }
   function populateFields(scope, obj, prefix="") {
@@ -659,8 +692,13 @@ function renderPublic() {
   setInterval(atualizarStatus,15000);
   document.addEventListener("visibilitychange",atualizarStatus);
   fetch(location.pathname,{method:"HEAD",cache:"no-store"}).then(r=>{const d=Date.parse(r.headers.get("date"));if(d){ajusteRelogio=d-Date.now();atualizarStatus();}}).catch(()=>{});
-  const carregamento = loadConfig();
-  onAuthStateChanged(auth,async user=>{
+  try { const copia = JSON.parse(localStorage.getItem("agro-config")); if (copia) config = mergeDefaults(copia); } catch {}
+  renderPublic();
+  if (location.hash === "#admin") showAdmin();
+  const pronto = conectar();
+  const carregamento = pronto.then(loadConfig);
+  carregamento.catch(e => { console.error(e); $("#loginStatus").textContent="Não foi possível conectar ao Firebase. Recarregue a página."; });
+  pronto.then(() => onAuthStateChanged(auth,async user=>{
     currentUser=user;
     if(location.hash==="#admin")showAdmin();
     await carregamento;
@@ -668,9 +706,19 @@ function renderPublic() {
     if(user && user.email===ADMIN_EMAIL){if(configCarregada)fillDashboard(); if(location.hash==="#admin")showAdmin();}
     else if(user){signOut(auth); $("#loginStatus").textContent="Esta conta Google não está autorizada como administradora.";}
     if(location.hash==="#admin")showAdmin(); else showPublic();
-  });
+  }), () => {});
   window.addEventListener("hashchange",()=>location.hash==="#admin"?showAdmin():showPublic());
-  await carregamento;
+</script>
+<script>
+  // Rede de segurança: se o código principal falhar (iOS antigo, por exemplo), mostra os links básicos
+  var erroPagina = "";
+  window.addEventListener("error", function (e) { if (e.message) erroPagina = e.message; });
+  setTimeout(function () {
+    var l = document.getElementById("loading");
+    if (!l || l.classList.contains("hidden")) return;
+    l.innerHTML = '<p><a href="https://api.whatsapp.com/send/?phone=5551985451245">Chamar no WhatsApp</a></p><p><a href="https://www.instagram.com/agrodojair">Instagram</a></p><p><a href="https://agrodojair.comercio.net.br/#/catalogo">Catálogo online</a></p><small></small>';
+    l.querySelector("small").textContent = erroPagina;
+  }, 6000);
 </script>
 </body>
 </html>
