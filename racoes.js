@@ -132,7 +132,7 @@ const resultado = $("resultado");
 let seq = 0; // evita que uma busca antiga sobrescreva uma mais nova
 
 // Imagens ficam no próprio site: <pasta>/<código>.png. Sem imagem -> 0000.png (padrão).
-const PASTA_IMAGENS = "https://agrodojair.github.io/links/racoes/images/";
+const PASTA_IMAGENS = "https://joaovitorjeremias.github.io/linkinbio/racoes/images/";
 
 function desenharFoto(id) {
   const box = $("foto");

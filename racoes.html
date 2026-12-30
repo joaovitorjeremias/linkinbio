@@ -5,9 +5,9 @@
     CSP: só permite o que a página realmente usa.
     - scripts: apenas racoes.js (mesmo site) e o SDK oficial do Firebase (gstatic)
     - conexões: apenas Firestore/Auth do Google
-    - imagens: do próprio site (agrodojair.github.io)
+    - imagens: do próprio site (joaovitorjeremias.github.io)
   -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; connect-src https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; img-src 'self' https://agrodojair.github.io; media-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src https://racoes-f0291.firebaseapp.com; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; connect-src https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; img-src 'self' https://joaovitorjeremias.github.io; media-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src https://racoes-f0291.firebaseapp.com; object-src 'none'; base-uri 'none'; form-action 'none';">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="no-referrer">
@@ -443,16 +443,6 @@
         <h3>Qualidade</h3>
         <div class="q-nome" id="qNome"></div>
         <div class="q-escala" id="qEscala" role="img"></div>
-      </div>
-
-
-      <!-- Valores dos pacotes servidos no granel (só aparece se a ração tiver valor cadastrado) -->
-      <div class="cartao granel fade-item" id="cartaoGranel" style="--i: 2;" hidden>
-        <div class="granel-topo">
-          <h3>Pacotes disponíveis</h3>
-          <span class="granel-kg" id="granelKg"></span>
-        </div>
-        <div class="granel-pacotes" id="granelPacotes"></div>
       </div>
 
       <div class="cartao tabela-card fade-item" style="--i: 2;">
