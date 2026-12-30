@@ -11,7 +11,6 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js";
 
 const UID_ADMIN  = "n5PPxLQcMrNlvgElYpcKX61f9c42";  // painel de rações
-const UID_PRECOS = "n5PPxLQcMrNlvgElYpcKX61f9c42";  // cadastro de valores
 const AUTH_URL = "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
 
 // Projeto Firebase próprio das rações (racoes-f0291). Esses dados são públicos por natureza;
@@ -66,29 +65,8 @@ const especieValida = (v) => typeof v === "string" && Object.prototype.hasOwnPro
 
 const $ = (id) => document.getElementById(id);
 const nf = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 4 });
-const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 const nfPeso = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
-// Cada ração pode ter 2 pacotes de referência (maior e menor), registrados pelo peso da etiqueta da balança.
-// O valor de cada pacote = valor do quilo x peso.
-const totalDe = (preco, kg) => Math.round(preco * kg * 100) / 100;
-function tileGranel(kg, total) {
-  const t = document.createElement("div");
-  t.className = "pacote";
-  const k = document.createElement("span");
-  k.className = "pk-kg";
-  k.textContent = `${nfPeso.format(kg)} kg`;
-  const v = document.createElement("span");
-  v.className = "pk-valor";
-  v.textContent = brl.format(total);
-  t.append(k, v);
-  return t;
-}
-function textoOpcoes(preco, pac) {
-  return [pac.a, pac.b].filter((kg) => kg > 0 && preco > 0)
-    .map((kg) => `${nfPeso.format(kg)} kg: ${brl.format(totalDe(preco, kg))}`).join(" · ");
-}
-const CAMPO_PRECO = { k: "preco", l: "Preço por kg", u: "R$/kg" };
-const campoDe = (k) => (k === "preco" ? CAMPO_PRECO : CAMPOS.find((c) => c.k === k));
+const campoDe = (k) => CAMPOS.find((c) => c.k === k);
 
 /* ---------------------------- utilidades ---------------------------- */
 
@@ -115,7 +93,6 @@ function valorVisivel(v) {
 }
 
 function formatar(campo, v) {
-  if (campo.k === "preco") return `${brl.format(v)}/kg`;
   return campo.u === "%" ? `${nf.format(v)}%` : `${nf.format(v)} ${campo.u}`;
 }
 
@@ -187,27 +164,11 @@ function desenharQualidade(valor) {
   cartao.hidden = false;
 }
 
-async function mostrarPrecoRacao(id) {
-  const card = $("cartaoGranel");
-  card.hidden = true;
-  const precos = await obterPrecos();
-  const v = precoDe(precos, id);
-  if ($("codigoRacao").textContent !== id || !(v > 0)) return;
-  const pac = pacotesDe(precos, id);
-  if (!(pac.a > 0 || pac.b > 0)) return; // sem pacote cadastrado: não mostra o cartão
-  $("granelKg").textContent = `${brl.format(v)} o quilo`;
-  const box = $("granelPacotes");
-  box.replaceChildren();
-  [pac.a, pac.b].filter((kg) => kg > 0).forEach((kg) => box.append(tileGranel(kg, totalDe(v, kg))));
-  card.hidden = false;
-}
-
 function desenharRacao(id, d) {
   $("nomeRacao").textContent = String(d.descricao ?? "");
   $("codigoRacao").textContent = id;
   desenharFoto(id);
   desenharQualidade(d.qualidade);
-  mostrarPrecoRacao(id);
 
   const tbody = $("tabelaNiveis");
   tbody.replaceChildren();
@@ -380,7 +341,6 @@ const NUTRIENTE_ALIAS = {
   extrato_etereo: ["gordura", "gorduras", "lipidio", "lipidios", "etereo"],
   materia_mineral: ["mineral", "minerais", "cinza", "cinzas"],
   materia_fibrosa: ["fibra", "fibras", "fibrosa"],
-  preco: ["preco", "precos", "valor", "valores", "reais", "real", "custo", "r", "rs"],
   umidade: ["umidade"],
   calcio: ["calcio"], fosforo: ["fosforo"], sodio: ["sodio"], potassio: ["potassio"],
   extrato_yucca: ["yucca", "yuca"],
@@ -394,14 +354,6 @@ for (const [k, lista] of Object.entries(NUTRIENTE_ALIAS)) for (const a of lista)
 // Palavras que representam uma necessidade (não um nutriente citado diretamente)
 const NECESSIDADE = {
   light:        { k: "extrato_etereo", dir: "asc" },
-  barato:       { k: "preco", dir: "asc" },
-  barata:       { k: "preco", dir: "asc" },
-  baratos:      { k: "preco", dir: "asc" },
-  baratas:      { k: "preco", dir: "asc" },
-  caro:         { k: "preco", dir: "desc" },
-  cara:         { k: "preco", dir: "desc" },
-  caros:        { k: "preco", dir: "desc" },
-  caras:        { k: "preco", dir: "desc" },
   odor:         { k: "extrato_yucca" },
   cheiro:       { k: "extrato_yucca" },
   articulacao:  { qualquer: ["sulfato_condroitina", "sulfato_glicosamina"] },
@@ -454,7 +406,7 @@ function interpretar(tokens) {
     }
     exige.push(it.k);
     if (num !== null) {
-      filtros.push({ k: it.k, op: (cmp === "menos" || (cmp === null && it.k === "preco")) ? "<=" : ">=", val: num });
+      filtros.push({ k: it.k, op: (cmp === "menos") ? "<=" : ">=", val: num });
       consumido[numIdx] = true;
       if (cmpIdx >= 0) consumido[cmpIdx] = true;
     } else {
@@ -552,38 +504,7 @@ const INDICE_MIN = 30;      // minutos que o índice fica guardado no aparelho
 const CARDS_POR_VEZ = 20;
 let indicePronto = null;
 
-const PRECOS_LOCAL = "racoes_precos_v1";
-let precosMem = null; // { c0165: 9.9, ... }
-
-async function obterPrecos(forcar = false) {
-  if (precosMem && !forcar) return precosMem;
-  if (!forcar) {
-    try {
-      const o = JSON.parse(localStorage.getItem(PRECOS_LOCAL) || "null");
-      if (o && o.p && Date.now() - o.t <= INDICE_MIN * 60 * 1000) return (precosMem = { p: o.p, m: o.m || {} });
-    } catch (_) {}
-  }
-  let dados = { p: {}, m: {} };
-  try {
-    const snap = await getDoc(doc(db, "busca", "precos"));
-    if (snap.exists()) dados = { p: snap.data().p || {}, m: snap.data().m || {} };
-  } catch (e) { console.error(e); return precosMem || dados; } // sem valores, o resto do site segue funcionando
-  precosMem = dados;
-  try { localStorage.setItem(PRECOS_LOCAL, JSON.stringify({ t: Date.now(), p: dados.p, m: dados.m })); } catch (_) {}
-  return dados;
-}
-
-const precoDe = (precos, id) => Number(precos.p["c" + id]) || 0;
-function pacotesDe(precos, id) {   // { a: kg do pacote maior, b: kg do pacote menor }
-  const m = precos.m["c" + id] || {};
-  return { a: Number(m.a) || 0, b: Number(m.b) || 0 };
-}
-
-function invalidarPrecos() {
-  precosMem = null;
-  indicePronto = null;
-  try { localStorage.removeItem(PRECOS_LOCAL); } catch (_) {}
-}
+try { localStorage.removeItem("racoes_precos_v1"); } catch (_) {} // apaga preços antigos guardados no aparelho
 
 async function obterIndice() {
   if (indicePronto) return indicePronto;
@@ -600,11 +521,7 @@ async function obterIndice() {
   }
   const lista = JSON.parse(bruto);
   if (!Array.isArray(lista)) throw new Error("indice-invalido");
-  const precos = await obterPrecos();
-  indicePronto = prepararIndice(lista.filter((r) => r && typeof r.c === "string" && typeof r.d === "string").map((r) => {
-    const v = precoDe(precos, r.c);
-    return v > 0 ? { ...r, pm: v, pk: pacotesDe(precos, r.c), n: { ...(r.n || {}), preco: v } } : r; // valor do quilo entra como "nível" pesquisável
-  }));
+  indicePronto = prepararIndice(lista.filter((r) => r && typeof r.c === "string" && typeof r.d === "string"));
   return indicePronto;
 }
 
@@ -663,13 +580,6 @@ function criarCard(r, it, aoClicar) {
     meta.append(chip);
   }
 
-  if (r.pm > 0) {
-    const pr = document.createElement("span");
-    pr.className = "ib-preco";
-    pr.textContent = `${brl.format(r.pm)}/kg`;
-    meta.append(pr);
-  }
-
   // Destaca os níveis que a pessoa pediu; sem pedido, proteína e gordura
   const chaves = [...it.exige, ...it.qualquer.flat()];
   const mostrarK = [...new Set(chaves.length ? chaves : ["proteina_bruta", "extrato_etereo"])];
@@ -680,13 +590,6 @@ function criarCard(r, it, aoClicar) {
     if (c && valorVisivel(v)) partes.push(`${c.l}: ${formatar(c, v)}`);
   }
   a.append(nome, meta);
-  const pacs = r.pm > 0 && r.pk ? [r.pk.a, r.pk.b].filter((kg) => kg > 0) : [];
-  if (pacs.length) {
-    const box = document.createElement("div");
-    box.className = "ib-pacotes";
-    pacs.forEach((kg) => box.append(tileGranel(kg, totalDe(r.pm, kg))));
-    a.append(box);
-  }
   if (partes.length) {
     const res = document.createElement("div");
     res.className = "ib-niveis";
@@ -1009,7 +912,6 @@ async function iniciarAuth() {
   } catch (e) {
     console.error(e);
     mostrar($("msgLogin"), "Não foi possível carregar o login. Verifique a conexão.", true);
-    mostrar($("vMsgLogin"), "Não foi possível carregar o login. Verifique a conexão.", true);
   }
 }
 
@@ -1018,17 +920,8 @@ async function aoMudarUsuario(user) {
   // painel de rações: só a conta administradora
   $("viewLogin").hidden = ehAdm;
   $("viewPainel").hidden = !ehAdm;
-  // painel de valores: qualquer conta logada pesquisa; só a conta de preços cadastra
-  $("vLogin").hidden = !!user;
-  $("vPainel").hidden = !user;
-  document.querySelectorAll(".so-precos").forEach((s) => { s.hidden = !(user && user.uid === UID_PRECOS); });
   $("loginSenha").value = "";
-  $("vSenha").value = "";
-  mostrar($("msgLogin"), user && !ehAdm ? "Esta conta não tem acesso ao painel de rações. Use o botão Valores." : "", true);
-  if (user) {
-    $("vLogadoComo").textContent = `Conectado como ${user.email}`;
-    invalidarPrecos(); // o painel de valores sempre parte dos preços mais novos
-  }
+  mostrar($("msgLogin"), user && !ehAdm ? "Esta conta não tem acesso ao painel de rações." : "", true);
   if (ehAdm) {
     $("logadoComo").textContent = `Conectado como ${user.email}`;
     await carregarLista();
@@ -1060,237 +953,8 @@ function ligarLogin(form, email, senha, botao, msg) {
   });
 }
 ligarLogin("formLogin", "loginEmail", "loginSenha", "btnEntrar", "msgLogin");
-ligarLogin("vFormLogin", "vEmail", "vSenha", "vBtnEntrar", "vMsgLogin");
 
 $("btnSair").addEventListener("click", () => authMod && authMod.signOut(auth));
-$("vSair").addEventListener("click", () => authMod && authMod.signOut(auth));
-
-/* ------------------------- painel de valores (contas logadas) ------------------------- */
-function abrirValores() {
-  $("valores").hidden = false;
-  document.body.classList.add("modal-aberto");
-  iniciarAuth();
-}
-function fecharValores() {
-  $("valores").hidden = true;
-  document.body.classList.remove("modal-aberto");
-}
-$("abrirValores").addEventListener("click", abrirValores);
-document.querySelectorAll("[data-fechar-valores]").forEach((b) => b.addEventListener("click", fecharValores));
-document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("valores").hidden) fecharValores(); });
-
-// Código de balança (EAN-13): 2 + código da ração (4) + peso em gramas (7) + dígito verificador
-function lerBarras(txt) {
-  const d = [...txt].map(Number);
-  const soma = d.slice(0, 12).reduce((s, v, i) => s + v * (i % 2 ? 3 : 1), 0);
-  if ((10 - (soma % 10)) % 10 !== d[12]) return { erro: "Código de barras inválido (o dígito verificador não confere)." };
-  if (d[0] !== 2) return { erro: "Não é um código de balança (deve começar com 2)." };
-  return { id: txt.slice(1, 5), kg: parseInt(txt.slice(5, 12), 10) / 1000 };
-}
-
-function linhaEl(cls, texto) {
-  const el = document.createElement("div");
-  el.className = cls;
-  el.textContent = texto;
-  return el;
-}
-
-async function mostrarExato(id, kg) {
-  const box = $("vExato");
-  box.replaceChildren();
-  let lista = [];
-  try { lista = await obterIndice(); } catch (_) { /* sem índice: mostra só os valores */ }
-  const precos = await obterPrecos();
-  const preco = precoDe(precos, id);
-  const r = lista.find((x) => x.c === id);
-  box.append(linhaEl("ve-nome", r ? r.d : `Código ${id} (ração não encontrada)`));
-  box.append(linhaEl("ve-linha", `Código ${id}`));
-  if (!(preco > 0)) {
-    box.append(linhaEl("ve-linha ve-aviso", "Sem valor cadastrado para este código."));
-  } else {
-    box.append(linhaEl("ve-linha", `Valor do quilo: ${brl.format(preco)}`));
-    const ops = textoOpcoes(preco, pacotesDe(precos, id));
-    if (ops) box.append(linhaEl("ve-linha", `Pacotes registrados: ${ops}`));
-    if (kg) {
-      box.append(linhaEl("ve-linha", `Peso: ${nfPeso.format(kg)} kg`));
-      box.append(linhaEl("ve-total", brl.format(totalDe(preco, kg))));
-    }
-  }
-  box.hidden = false;
-}
-
-$("vFormBusca").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const txt = $("vCampo").value.trim();
-  $("vExato").hidden = true;
-  $("vCards").hidden = true;
-  mostrar($("vMsg"), "");
-  if (!txt) return;
-  if (/^\d+$/.test(txt)) { // código da ração ou código de barras da balança
-    if (txt.length === 13) {
-      const b = lerBarras(txt);
-      if (b.erro) return mostrar($("vMsg"), b.erro, true);
-      return mostrarExato(b.id, b.kg);
-    }
-    const id = normalizarCodigo(txt);
-    return id ? mostrarExato(id, null) : mostrar($("vMsg"), "Código inválido.", true);
-  }
-  if (!tokenizar(txt).length) return;
-  mostrar($("vMsg"), "Buscando…");
-  try {
-    const lista = await obterIndice();
-    const { itens, it, aproximado } = buscarRacoes(txt.slice(0, 80), lista);
-    if (!itens.length) return mostrar($("vMsg"), `Nenhuma ração encontrada para “${txt}”.`, true);
-    mostrar($("vMsg"), "");
-    mostrarCards(itens, it, txt, aproximado, ["vCards", "vLista", "vMais", "vInfo"], (r) => mostrarExato(r.c, null));
-  } catch (err) {
-    console.error(err);
-    mostrar($("vMsg"), err.message === "sem-indice" ? "O índice de busca ainda não foi gerado no painel de rações." : "Não foi possível buscar agora.", true);
-  }
-});
-
-/* ----- cadastro de valores (somente a conta de preços; a regra do Firestore também exige isso) ----- */
-const numeroBR = (s) => parseFloat(String(s).replace(/[^\d,.-]/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", "."));
-
-function dividirCsv(linha, d) {
-  const out = []; let cur = "", asp = false;
-  for (const ch of linha) {
-    if (ch === '"') asp = !asp;
-    else if (ch === d && !asp) { out.push(cur); cur = ""; }
-    else cur += ch;
-  }
-  out.push(cur);
-  return out;
-}
-
-const ehNumeroBR = (s) => /^\s*[\d.,]+\s*$/.test(String(s));
-
-// Aceita JSON ({"0165": 9.9} ou [{codigo, preco}]) ou CSV (código; descrição; valor do quilo)
-function lerPrecos(texto) {
-  const t = texto.replace(/^\uFEFF/, "").trim();
-  const bruto = [];
-  if (t.startsWith("{") || t.startsWith("[")) {
-    const dados = JSON.parse(t);
-    if (Array.isArray(dados)) dados.forEach((x) => bruto.push([x.codigo ?? x.cod, x.preco ?? x.valor]));
-    else Object.entries(dados).forEach(([c, v]) => bruto.push([c, v]));
-  } else {
-    const linhas = t.split(/\r?\n/).filter((l) => l.trim());
-    const d = (linhas[0] || "").includes(";") ? ";" : ",";
-    for (const l of linhas) { const c = dividirCsv(l, d); bruto.push([c[0], c[c.length - 1]]); }
-  }
-  const mapa = {}; let ignoradas = 0;
-  for (const [c, v] of bruto) {
-    const m = /^\s*(\d+)/.exec(String(c ?? ""));         // "0379 / 91444042" vale como 0379
-    const id = m && normalizarCodigo(m[1]);
-    const preco = typeof v === "number" ? v : numeroBR(v ?? "");
-    if (!id || !Number.isFinite(preco) || preco < 0 || preco > 100000) { ignoradas++; continue; }
-    mapa[id] = preco;
-  }
-  return { mapa, ignoradas };
-}
-
-// Substitui o valor antigo pelo novo, código a código (valor 0 remove)
-async function gravarPrecos(mapa) {
-  const p = {};
-  for (const [id, v] of Object.entries(mapa)) p["c" + id] = v > 0 ? Math.round(v * 100) / 100 : deleteField();
-  await setDoc(doc(db, "busca", "precos"), { p, atualizadoEm: serverTimestamp() }, { merge: true });
-  invalidarPrecos();
-}
-
-function erroPrecos(e) {
-  return e && e.code === "permission-denied" ? "Sem permissão: só a conta de cadastro de valores pode gravar." : erroTexto(e);
-}
-
-$("vImportar").addEventListener("click", async () => {
-  const arq = $("vArquivo").files[0];
-  if (!arq) return mostrar($("vMsgEscrita"), "Escolha o arquivo (CSV ou JSON).", true);
-  const btn = $("vImportar");
-  btn.disabled = true;
-  try {
-    const { mapa, ignoradas } = lerPrecos(await arq.text());
-    const n = Object.keys(mapa).length;
-    if (!n) throw new Error("Nenhum valor válido encontrado no arquivo.");
-    await gravarPrecos(mapa);
-    $("vArquivo").value = "";
-    mostrar($("vMsgEscrita"), `${n} valores gravados (os antigos foram substituídos).${ignoradas ? ` ${ignoradas} linha(s) ignorada(s).` : ""}`);
-  } catch (err) {
-    console.error(err);
-    mostrar($("vMsgEscrita"), erroPrecos(err), true);
-  } finally {
-    btn.disabled = false;
-  }
-});
-
-$("vFormAdd").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const id = normalizarCodigo($("vCod").value);
-  const preco = numeroBR($("vPreco").value);
-  if (!id || !Number.isFinite(preco) || preco < 0 || preco > 100000) return mostrar($("vMsgEscrita"), "Informe um código e um valor por quilo válidos.", true);
-  try {
-    await gravarPrecos({ [id]: preco });
-    $("vFormAdd").reset();
-    mostrar($("vMsgEscrita"), preco > 0 ? `Valor da ração ${id} atualizado para ${brl.format(preco)}/kg.` : `Valor da ração ${id} removido.`);
-  } catch (err) {
-    console.error(err);
-    mostrar($("vMsgEscrita"), erroPrecos(err), true);
-  }
-});
-
-/* ----- registro dos pacotes (maior e menor) pelo leitor de código de barras da balança ----- */
-// Campo "Maior": lê a etiqueta, guarda o peso, limpa o campo e pula para "Menor". Campo "Menor": guarda,
-// limpa e volta para "Maior". Etiqueta de OUTRA ração (código diferente da atual): apaga os dois pesos
-// antigos dessa ração e registra o novo.
-let registro = { id: "", a: 0, b: 0 };
-let filaRegistro = Promise.resolve();
-
-async function mostrarRegistro() {
-  const box = $("vRegistro");
-  box.replaceChildren();
-  let nome = "";
-  try { nome = (await obterIndice()).find((x) => x.c === registro.id)?.d || ""; } catch (_) {}
-  const preco = precoDe(await obterPrecos(true), registro.id);
-  box.append(linhaEl("ve-nome", nome || `Código ${registro.id}`));
-  box.append(linhaEl("ve-linha", `Código ${registro.id}${preco > 0 ? ` · ${brl.format(preco)}/kg` : " · sem valor do quilo cadastrado"}`));
-  for (const [rot, kg] of [["Maior", registro.a], ["Menor", registro.b]]) {
-    box.append(linhaEl("ve-linha", kg > 0
-      ? `${rot}: ${nfPeso.format(kg)} kg${preco > 0 ? ` = ${brl.format(totalDe(preco, kg))}` : ""}`
-      : `${rot}: aguardando leitura`));
-  }
-  box.hidden = false;
-}
-
-async function registrarPacote(slot, texto) { // slot "a" = maior, "b" = menor
-  const entrada = $(slot === "a" ? "vLeitorMaior" : "vLeitorMenor");
-  const proximo = $(slot === "a" ? "vLeitorMenor" : "vLeitorMaior");
-  const t = texto.trim();
-  entrada.value = ""; // limpa o campo lido
-  const msg = (m, erro) => mostrar($("vMsgRegistro"), m, erro);
-  if (!/^\d{13}$/.test(t)) { msg("Leia o código de barras da balança (13 dígitos).", true); entrada.focus(); return; }
-  const b = lerBarras(t);
-  if (b.erro) { msg(b.erro, true); entrada.focus(); return; }
-  if (!(b.kg > 0)) { msg("A etiqueta lida está com peso zero.", true); entrada.focus(); return; }
-  if (b.id !== registro.id) registro = { id: b.id, a: 0, b: 0 }; // outra ração: começa do zero
-  registro[slot] = b.kg;
-  try {
-    const par = {};
-    for (const s of ["a", "b"]) par[s] = registro[s] > 0 ? registro[s] : deleteField();
-    await setDoc(doc(db, "busca", "precos"), { m: { ["c" + registro.id]: par }, atualizadoEm: serverTimestamp() }, { merge: true });
-    invalidarPrecos();
-    msg(registro.a > 0 && registro.b > 0 && registro.a < registro.b ? "Atenção: o peso do Maior está menor que o do Menor." : "", true);
-    await mostrarRegistro();
-  } catch (err) {
-    console.error(err);
-    msg(erroPrecos(err), true);
-  }
-  proximo.focus(); // Maior -> Menor, Menor -> Maior
-}
-
-for (const [id, slot] of [["vLeitorMaior", "a"], ["vLeitorMenor", "b"]]) {
-  const el = $(id);
-  const enviar = () => { const v = el.value; if (v) filaRegistro = filaRegistro.then(() => registrarPacote(slot, v)); };
-  el.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); enviar(); } });
-  el.addEventListener("input", () => { if (/^\d{13}$/.test(el.value.trim())) enviar(); }); // leitores que não enviam Enter
-}
 
 /* ----- validação (usada no formulário e na importação) ----- */
 function montarRegistro(codigo, descricao, imagem, n, composicao, qualidade, especie) {
