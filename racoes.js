@@ -1253,56 +1253,92 @@ async function excluir(id) {
   }
 }
 
-/* ----- importação do JSON gerado a partir da planilha ----- */
+/* ----- importação da planilha da balança (.xls/.xlsx): só código (coluna B) e descrição (coluna C) ----- */
+const XLSX_URL = "https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js";
+
+function carregarXlsx() {
+  if (window.XLSX) return Promise.resolve(window.XLSX);
+  return new Promise((ok, erro) => {
+    const s = document.createElement("script");
+    s.src = XLSX_URL;
+    s.onload = () => ok(window.XLSX);
+    s.onerror = () => { s.remove(); erro(new Error("Não foi possível carregar o leitor de Excel. Verifique a conexão.")); };
+    document.head.append(s);
+  });
+}
+
+// "RAÇAS PEQUENAS" -> "Raças Pequenas"; também após hífen, barra e parêntese ("Trinca-Ferro")
+const capitalizar = (t) => t.toLocaleLowerCase("pt-BR")
+  .replace(/(^|[\s\-/(+])(\p{L})/gu, (_, antes, letra) => antes + letra.toLocaleUpperCase("pt-BR"));
+
+// linhas = matriz da planilha; coluna B = índice 1, coluna C = índice 2
+function itensDaPlanilha(linhas) {
+  const itens = new Map();
+  let ignoradas = 0;
+  linhas.slice(1).forEach((l) => { // a primeira linha é o cabeçalho
+    const id = normalizarCodigo(String(l[1] ?? "").split("/")[0]); // "0379 / 91444042" -> 0379
+    const nome = capitalizar(String(l[2] ?? "").replace(/\s+/g, " ").trim());
+    if (!id || !nome || nome.length > 120) { if (l[1] || l[2]) ignoradas++; return; }
+    if (itens.has(id)) throw new Error(`Código repetido na planilha: ${id}.`);
+    itens.set(id, nome);
+  });
+  return { itens, ignoradas };
+}
+
 $("btnImportar").addEventListener("click", async () => {
   const msg = $("msgImport");
+  const btn = $("btnImportar");
   mostrar(msg, "");
   const arq = $("arquivoImport").files[0];
-  if (!arq) { mostrar(msg, "Escolha o arquivo racoes-dados.json primeiro.", true); return; }
-  if (arq.size > 2 * 1024 * 1024) { mostrar(msg, "Arquivo grande demais.", true); return; }
-
-  let registros;
-  try {
-    const lista = JSON.parse(await arq.text());
-    if (!Array.isArray(lista) || !lista.length) throw new Error("O arquivo deve conter uma lista de rações.");
-    if (lista.length > 2000) throw new Error("Rações demais em um único arquivo.");
-    registros = lista.map((r) => {
-      const atual = cache.get(normalizarCodigo(r.codigo));
-      const comp = r.composicao !== undefined ? r.composicao : (atual ? atual.composicao : "");
-      const qual = r.qualidade !== undefined ? r.qualidade : (atual ? atual.qualidade : "");
-      const esp = r.especie !== undefined ? r.especie : (atual ? atual.especie : "");
-      return montarRegistro(r.codigo, r.descricao, r.imagem, r.n, comp, qual, esp);
-    });
-    const ids = new Set(registros.map((r) => r.id));
-    if (ids.size !== registros.length) throw new Error("Há códigos repetidos no arquivo.");
-  } catch (e) {
-    mostrar(msg, e instanceof SyntaxError ? "Arquivo JSON inválido." : e.message, true);
-    return;
-  }
-  if (!confirm(`Importar ${registros.length} rações? As que já existem com o mesmo código serão substituídas.`)) return;
-
-  const btn = $("btnImportar");
+  if (!arq) { mostrar(msg, "Escolha a planilha primeiro.", true); return; }
+  if (arq.size > 5 * 1024 * 1024) { mostrar(msg, "Arquivo grande demais.", true); return; }
   btn.disabled = true;
   try {
-    for (let i = 0; i < registros.length; i += 400) {
-      const lote = writeBatch(db);
-      for (const r of registros.slice(i, i + 400)) lote.set(doc(db, "racoes", r.id), r.dados);
-      await lote.commit();
-      mostrar(msg, `Importando… ${Math.min(i + 400, registros.length)} de ${registros.length}`);
+    mostrar(msg, "Lendo a planilha…");
+    const XLSX = await carregarXlsx();
+    const livro = XLSX.read(await arq.arrayBuffer(), { type: "array" });
+    const linhas = XLSX.utils.sheet_to_json(livro.Sheets[livro.SheetNames[0]], { header: 1, raw: false, defval: "" });
+    const { itens, ignoradas } = itensDaPlanilha(linhas);
+    if (!itens.size) throw new Error("Nenhum item encontrado nas colunas B e C.");
+    if (itens.size > 2000) throw new Error("Itens demais em um único arquivo.");
+
+    // Lê o que já existe direto do servidor, para nunca apagar dados preenchidos no painel
+    const existentes = new Map((await getDocs(collection(db, "racoes"))).docs.map((d) => [d.id, d.data()]));
+    const novas = [...itens.keys()].filter((id) => !existentes.has(id)).length;
+    if (!confirm(`Importar ${itens.size} itens? ${novas} novos e ${itens.size - novas} já cadastrados (só o nome será atualizado).`)) {
+      mostrar(msg, "");
+      return;
     }
-    mostrar(msg, `${registros.length} rações importadas com sucesso.`);
+
+    const todos = [...itens];
+    for (let i = 0; i < todos.length; i += 400) {
+      const lote = writeBatch(db);
+      for (const [id, nome] of todos.slice(i, i + 400)) {
+        const atual = existentes.get(id) || {};
+        const dados = { codigo: id, descricao: nome, atualizadoEm: serverTimestamp() };
+        // campos exigidos pelas regras: criados vazios somente quando ainda não existem
+        if (atual.imagem === undefined) dados.imagem = "";
+        if (atual.composicao === undefined) dados.composicao = "";
+        if (atual.n === undefined) dados.n = {};
+        lote.set(doc(db, "racoes", id), dados, { merge: true });
+      }
+      await lote.commit();
+      mostrar(msg, `Importando… ${Math.min(i + 400, todos.length)} de ${todos.length}`);
+    }
+
+    const resumo = `${todos.length} itens importados.${ignoradas ? ` ${ignoradas} linha(s) ignorada(s).` : ""}`;
     $("arquivoImport").value = "";
-    await carregarLista();
+    await carregarLista(true);
     try {
       await atualizarIndiceBusca();
-      mostrar(msg, `${registros.length} rações importadas e índice de busca atualizado.`);
+      mostrar(msg, `${resumo} Índice de busca atualizado.`);
     } catch (e2) {
       console.error(e2);
-      mostrar(msg, `${registros.length} rações importadas, mas o índice de busca não foi atualizado: ${erroTexto(e2)}`, true);
+      mostrar(msg, `${resumo} O índice de busca não foi atualizado: ${erroTexto(e2)}`, true);
     }
   } catch (e) {
     console.error(e);
-    mostrar(msg, mensagemErroFirebase(e), true);
+    mostrar(msg, e.code ? mensagemErroFirebase(e) : e.message, true);
   } finally {
     btn.disabled = false;
   }

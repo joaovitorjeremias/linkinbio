@@ -7,7 +7,7 @@
     - conexões: apenas Firestore/Auth do Google
     - imagens: do próprio site (joaovitorjeremias.github.io)
   -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; connect-src https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; img-src 'self' https://joaovitorjeremias.github.io; media-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src https://racoes-f0291.firebaseapp.com; object-src 'none'; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://cdn.sheetjs.com; connect-src https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; img-src 'self' https://joaovitorjeremias.github.io; media-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src https://racoes-f0291.firebaseapp.com; object-src 'none'; base-uri 'none'; form-action 'none';">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="referrer" content="no-referrer">
@@ -534,9 +534,9 @@
 
         <section>
           <h3>Importar planilha</h3>
-          <p class="dica">Selecione o arquivo <strong>racoes-dados.json</strong>. Rações com o mesmo código serão substituídas.</p>
-          <label for="arquivoImport">Arquivo JSON</label>
-          <input type="file" id="arquivoImport" accept="application/json,.json">
+          <p class="dica">Selecione a planilha exportada do sistema (.xls ou .xlsx). Só o código (coluna B) e a descrição (coluna C) são importados; imagem, composição, qualidade, espécie e níveis não são alterados.</p>
+          <label for="arquivoImport">Arquivo Excel</label>
+          <input type="file" id="arquivoImport" accept=".xls,.xlsx,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
           <div class="linha-botoes"><button type="button" id="btnImportar">Importar</button></div>
           <div class="msg" id="msgImport" hidden></div>
         </section>
