@@ -1285,6 +1285,59 @@ function itensDaPlanilha(linhas) {
   return { itens, ignoradas };
 }
 
+// Compara a planilha com o banco: o que é novo, o que muda de nome e o que parece ter trocado de código
+function compararImportacao(itens, existentes) {
+  const chave = (t) => String(t ?? "").toLocaleLowerCase("pt-BR").replace(/\s+/g, " ").trim();
+  const porNome = new Map([...existentes].map(([id, d]) => [chave(d.descricao), id]));
+  const novos = [], nomes = [], codigos = [];
+  for (const [id, nome] of itens) {
+    const atual = existentes.get(id);
+    if (atual) {
+      if (atual.descricao !== nome) nomes.push({ id, nome, texto: `${id}: ${atual.descricao} → ${nome}` });
+      continue;
+    }
+    const antigo = porNome.get(chave(nome));
+    if (antigo && !itens.has(antigo)) codigos.push({ id, nome, texto: `${nome}: código ${antigo} → ${id}` });
+    else novos.push({ id, nome, texto: `${id}: ${nome}` });
+  }
+  return { novos, nomes, codigos };
+}
+
+// Mostra as mudanças e só devolve true se a pessoa confirmar
+function revisarImportacao({ novos, nomes, codigos }, iguais) {
+  const box = $("revisao");
+  const el = (tag, texto) => Object.assign(document.createElement(tag), { textContent: texto || "" });
+  box.replaceChildren(el("h4", "Confira antes de salvar"));
+  const grupo = (titulo, lista, aviso) => {
+    if (!lista.length) return;
+    const d = el("details"), ul = el("ul");
+    d.open = true;
+    ul.className = "lista";
+    lista.forEach((x) => ul.append(el("li", x.texto)));
+    d.append(el("summary", `${titulo} (${lista.length})`));
+    if (aviso) d.append(el("p", aviso));
+    d.append(ul);
+    box.append(d);
+  };
+  grupo("Itens novos", novos);
+  grupo("O que mudou", [...nomes, ...codigos], codigos.length ? "Onde o código mudou, o novo é cadastrado sem imagem e níveis, e o antigo continua no banco até você excluir." : "");
+  box.append(el("p", `${iguais} item(ns) sem mudança. Está tudo correto?`));
+  const botoes = el("div");
+  botoes.className = "linha-botoes";
+  const sim = el("button", "Sim, salvar"), nao = el("button", "Cancelar");
+  sim.type = nao.type = "button";
+  nao.className = "sec";
+  botoes.append(sim, nao);
+  box.append(botoes);
+  box.hidden = false;
+  box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  return new Promise((resolver) => {
+    const fim = (ok) => { box.hidden = true; box.replaceChildren(); resolver(ok); };
+    sim.onclick = () => fim(true);
+    nao.onclick = () => fim(false);
+  });
+}
+
 $("btnImportar").addEventListener("click", async () => {
   const msg = $("msgImport");
   const btn = $("btnImportar");
@@ -1304,13 +1357,15 @@ $("btnImportar").addEventListener("click", async () => {
 
     // Lê o que já existe direto do servidor, para nunca apagar dados preenchidos no painel
     const existentes = new Map((await getDocs(collection(db, "racoes"))).docs.map((d) => [d.id, d.data()]));
-    const novas = [...itens.keys()].filter((id) => !existentes.has(id)).length;
-    if (!confirm(`Importar ${itens.size} itens? ${novas} novos e ${itens.size - novas} já cadastrados (só o nome será atualizado).`)) {
-      mostrar(msg, "");
+    const mudancas = compararImportacao(itens, existentes);
+    const todos = [...mudancas.nomes, ...mudancas.codigos, ...mudancas.novos].map((x) => [x.id, x.nome]);
+    if (!todos.length) { mostrar(msg, "Nada mudou: o banco já está igual à planilha."); return; }
+    mostrar(msg, "Aguardando sua confirmação…");
+    if (!(await revisarImportacao(mudancas, itens.size - todos.length))) {
+      mostrar(msg, "Importação cancelada. Nada foi salvo.");
       return;
     }
 
-    const todos = [...itens];
     for (let i = 0; i < todos.length; i += 400) {
       const lote = writeBatch(db);
       for (const [id, nome] of todos.slice(i, i + 400)) {

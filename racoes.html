@@ -29,6 +29,11 @@
 
     *{ box-sizing: border-box; padding: 0; margin: 0; font-family: var(--font1); }
     [hidden]{ display: none !important; }
+    #revisao{ margin-top: 14px; text-align: left; }
+    #revisao summary{ cursor: pointer; font-weight: bolder; margin-top: 12px; }
+    #revisao .lista{ max-height: 220px; }
+    #revisao li{ padding: 7px 10px; font-size: 14px; overflow-wrap: anywhere; }
+    #revisao p{ font-size: 13px; margin-top: 8px; }
 
     body{
       padding: 20px;
@@ -539,12 +544,13 @@
           <input type="file" id="arquivoImport" accept=".xls,.xlsx,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
           <div class="linha-botoes"><button type="button" id="btnImportar">Importar</button></div>
           <div class="msg" id="msgImport" hidden></div>
+          <div id="revisao" hidden></div>
         </section>
       </div>
 
     </div>
   </div>
 
-  <script type="module" src="racoes.js"></script>
+  <script type="module" src="racoes.js?v=3"></script>
 </body>
 </html>
